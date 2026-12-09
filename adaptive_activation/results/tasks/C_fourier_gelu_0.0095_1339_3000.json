@@ -1,0 +1,1 @@
+{"run_id": "C|fourier_gelu|0.0095|1339|3000", "phase": "C", "act": "fourier_gelu", "lr": 0.0095, "seed": 1339, "steps": 3000, "warmup": 100, "best_val": 1.5360492062568665, "diverged": 0, "seconds": 1211.7}

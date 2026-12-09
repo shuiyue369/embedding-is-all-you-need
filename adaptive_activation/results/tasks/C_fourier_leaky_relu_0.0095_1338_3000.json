@@ -1,0 +1,1 @@
+{"run_id": "C|fourier_leaky_relu|0.0095|1338|3000", "phase": "C", "act": "fourier_leaky_relu", "lr": 0.0095, "seed": 1338, "steps": 3000, "warmup": 100, "best_val": 1.5320914435386657, "diverged": 0, "seconds": 1198.6}

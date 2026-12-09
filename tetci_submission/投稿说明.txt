@@ -1,0 +1,18 @@
+﻿T-ETCI 投稿说明（Short Paper）
+
+【稿件】main_ieee.pdf  3 页（Short Paper 上限 6 页，无需超长费）
+【类型】Short Paper
+【双盲】已去除所有作者信息（PDF 内无 Shibo Jiang）
+【摘要】233 词，单段（要求 150-250）
+【关键词】Transformer architectures; model width; structured linear layers; block-diagonal projections; parameter sharing
+【图】2 张，均已内嵌在 PDF 内（不单独上传）
+
+【投稿入口】https://ieee.atyponrex.com/journal/tetci-ieee
+【流程】注册 IEEE 账号 → 新建投稿 → 选 Short Paper → 上传 main_ieee.pdf → 填标题/摘要/关键词 → 提交
+
+【费用】
+- 不选 OA：0 元（版面费 110 美元/页为自愿，不付也能发表）
+- 选 OA：2800 美元（可选，学生无折扣）
+- 超长费：超过 6 页才收，200 美元/页；本稿 3 页，无此项
+
+【后续】录用后需提交 LaTeX 源码 zip（main_ieee.tex + 两张 png）

@@ -1,0 +1,71 @@
+{
+ "arch": "axial_split",
+ "seed": 1234,
+ "steps": 1200,
+ "batch": 32,
+ "block": 256,
+ "lr": 0.0006,
+ "n_layer": 4,
+ "d_model": 512,
+ "n_slot": 4,
+ "params_total": 9870912,
+ "params_no_emb": 9706560,
+ "wall_s": 150.08317828178406,
+ "tokens_seen": 9830400,
+ "tok_per_s": 65499.67899495862,
+ "step_time_ms": 125.06931523482005,
+ "final_val_loss": 1.6422994191619171,
+ "best_val_loss": 1.6422994191619171,
+ "curve": [
+  {
+   "step": 150,
+   "val_loss": 2.460352262957343,
+   "train_loss": 2.58555977929548,
+   "elapsed_s": 19.38007879257202
+  },
+  {
+   "step": 300,
+   "val_loss": 2.25353795522931,
+   "train_loss": 2.2820563296320104,
+   "elapsed_s": 37.97063398361206
+  },
+  {
+   "step": 450,
+   "val_loss": 2.0667829371046746,
+   "train_loss": 2.043729386618181,
+   "elapsed_s": 56.54597306251526
+  },
+  {
+   "step": 600,
+   "val_loss": 1.9179378460193504,
+   "train_loss": 1.8299397593559013,
+   "elapsed_s": 75.17434334754944
+  },
+  {
+   "step": 750,
+   "val_loss": 1.7959788070327933,
+   "train_loss": 1.6712834536166694,
+   "elapsed_s": 93.78797125816345
+  },
+  {
+   "step": 900,
+   "val_loss": 1.7174743167285262,
+   "train_loss": 1.5561012584016833,
+   "elapsed_s": 112.35774731636047
+  },
+  {
+   "step": 1050,
+   "val_loss": 1.6669549851581968,
+   "train_loss": 1.4900662583253812,
+   "elapsed_s": 131.44620537757874
+  },
+  {
+   "step": 1200,
+   "val_loss": 1.6422994191619171,
+   "train_loss": 1.449074247141287,
+   "elapsed_s": 150.08311700820923
+  }
+ ],
+ "sample": "\nCitizen:\nIs think of the hates follows Gremand,\nThat how thousand as be seed steel hath royal,\nThere may atter them too speak a fame\nWhere boy in his fair what here aw. There's daughters\nAnd unders and stongue bear with kidle him,\nSo my hour say the aume and in ot.\n\nROMEO:\nWell, what's name we curcu",
+ "ckpt": "C:\\Users\\34318\\Desktop\\embedding is all you need\\axial_block_lab\\results\\axial_split_s1234.pt"
+}

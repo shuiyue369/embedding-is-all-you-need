@@ -1,0 +1,159 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+
+% =====================================================================
+%  Polished T-ETCI Short Paper version (generated 2026-11-30).
+%  Changes vs. the workspace original are documented in 检查报告.md.
+%  IMPORTANT: the baseline per-layer compute is corrected from 6.4M to
+%  3.17M MAC (the original 6.4M is FLOPs = 2x MAC, inconsistent with the
+%  7.65M / 11.97M MAC used for the other two arms). Please confirm.
+%  Figures fig_arch_en.png / fig_curve_en.png are English re-drawings.
+% =====================================================================
+
+\begin{document}
+
+\title{Laned Width: Block-Diagonal Width Factorization for Language Models}
+
+\author{}% double-anonymous review: no author information
+
+\maketitle
+
+\begin{abstract}
+Widening a transformer is the most direct way to add capacity, but attention projections and the feed-forward network scale quadratically with width. This paper studies a different way to obtain width. A token's representation is expanded to $S\cdot d$ and split into $S$ lanes; each lane carries its own query, key, value, and output projections and its own causal attention history, and the lanes exchange information only inside a single token, through an attention over $S$ elements. The feed-forward network is shared across lanes, so its parameters do not grow with $S$. Structurally, the model differs from a dense model of width $S\cdot d$ only in having block-diagonal projections and lane-tied feed-forward weights. At the 26M-parameter baseline scale, on 862M training tokens, with three seeds and paired comparison, the $S{=}2$ laned model (44.9M parameters) lowers validation loss by $0.0371\pm0.0082$ relative to a standard 512-wide baseline (25.8M), with all three seeds agreeing in sign; per-token per-layer compute is 7.65M versus 3.17M multiply-accumulates. A dense 1024-wide model (96.7M, 11.97M) reaches 0.155 below the baseline; the laned model therefore recovers roughly a quarter of dense widening's benefit at under half its parameters and 64 percent of its per-layer compute. The design is not free: fragmented operators make it 27 percent slower than the dense model in wall-clock despite lower floating-point cost, and its per-lane output projections contradict the recently argued requirement that aggregation points remain full-rank.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Transformer architectures, model width, structured linear layers, block-diagonal projections, parameter sharing.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Increasing width is expensive in a specific way: the projection and feed-forward costs grow quadratically with the width $d$, so a fixed parameter or FLOP budget buys progressively less additional width. A natural question is whether one can obtain a wider \emph{nominal} token representation without paying the full quadratic price.
+
+We study a simple factorization. Let the token representation have width $S\cdot d$ and be partitioned into $S$ contiguous lanes of width $d$. Each lane's context attention and feed-forward network mirror the baseline block, so every matrix multiply still operates on $d$ dimensions; an additional intra-token attention sublayer mixes the lanes. Lanes do not share attention history; they interact only through a length-$S$ attention computed within each token. The feed-forward weights are shared across lanes.
+
+This differs from dense widening in exactly two ways: (i) projections become block-diagonal instead of dense, and (ii) the feed-forward network is weight-tied across lanes. It differs from compression-oriented block-diagonal work in intent: there, block-diagonality makes a fixed-width model cheaper; here, it makes a wider model cost like a narrow one.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_arch_en.png}
+\caption{One block of the laned-width decoder ($S=2$): per-lane projections, a length-$S$ intra-token attention, per-lane causal context attention, and a shared SwiGLU feed-forward network.}
+\label{fig:arch}
+\end{figure}
+
+The contributions are a laned-width decoder with per-lane projections, per-lane causal attention, a length-$S$ intra-token attention and a shared feed-forward network (Fig.~\ref{fig:arch}); a controlled three-seed comparison at 26M scale including both a narrow baseline and a dense model of the same nominal width; and an accounting of the engineering cost and of a structural tension with recent block-diagonal findings.
+
+\section{Related Work}
+
+\textbf{Block-diagonal layers.} Structured linear layers date back to grouped convolutions and have been revisited for transformers. Monarch Mixer~\cite{monarch} combines block-diagonal factors with a fixed permutation to recover cross-block mixing and argues that block-diagonality alone is insufficient. SCHEME~\cite{scheme} applies block-diagonal feed-forward networks to vision transformers with a parameter-free channel-covariance path to mix groups. HDPL~\cite{hdpl} replaces the query/key/value/gate/up projections of a Llama-style model with a block-diagonal plus low-rank variational operator, reporting a 6.8 percent parameter reduction with a 0.0368 nat lower validation loss on a 4-layer, 512-wide model at roughly 44 percent throughput cost. All of these use block-diagonality for compression. HDPL further argues that output and down projections must stay dense so that residual aggregation points retain full rank, a claim our architecture deliberately violates (Section~\ref{sec:rank}).
+
+\textbf{Multi-stream and width partitioning.} Multi-Stream Transformers~\cite{multistream} run several parallel encoder streams that merge only at the end; Hyper-Connections~\cite{hyper} widen the residual stream into $n$ routed streams; Crossformer~\cite{crossformer} alternates per-variate cross-time attention with within-step cross-dimension attention and shares the feed-forward network across variates, the closest published architecture to ours, though in forecasting and without a width-scaling motivation. SliceMoE~\cite{slicemoe} partitions a token's hidden vector into $S$ slices and routes each slice to top-$k$ experts; that is, it slices width but assigns slices to different parameters. Here all lanes are processed by the same feed-forward network.
+
+\textbf{Intra-token attention.} Channel mixing within a position appears in MLP-Mixer~\cite{mixer}, DaViT channel group attention~\cite{davit} and Restormer transposed attention~\cite{restormer}. DaViT's channel tokens aggregate over all spatial positions; our intra-token attention is strictly per-position with sequence length $S$.
+
+\textbf{Parameter sharing.} Cross-layer sharing (ALBERT~\cite{albert}, Universal Transformer~\cite{ut}) and shared experts in mixture-of-experts models~\cite{dsmoe} tie parameters across depth or across experts. Tying a feed-forward network across width partitions of one token, while keeping per-partition attention unshared, is not covered by these lines.
+
+\textbf{Relation to mixture of experts.} The design is not conditional computation: there is no router and no top-$k$, and every token uses every parameter. What is sparse is the weight matrix, not the activation.
+
+\section{Method}
+
+A token id is embedded into $\mathbb{R}^{S\cdot d}$ and reshaped to $(S,d)$. Each block has three pre-LN residual sublayers with no gates; every RMSNorm computes its statistic over the full $S\cdot d$ vector. First, \emph{intra-token attention}: the $S$ lane vectors of the same token attend to each other with sequence length $S$ and no causal mask, each lane having its own $W_q,W_k,W_v$ and output projection. Second, \emph{context attention}: each lane performs causal self-attention over its own history only, with RoPE, again with per-lane projections. Both attention sublayers use grouped-query attention (8 query heads, 2 key/value heads, head dimension 64). Third, \emph{feed-forward network}: one SwiGLU MLP mapping $d\to 2.75d\to d$ (hidden width 1408 at $d{=}512$), shared across lanes and applied to each lane independently. The output and down projections are zero-initialized, so each residual branch starts at zero. At the output the lanes are concatenated to $S\cdot d$, normalized over the full vector with RMSNorm, projected onto the vocabulary through the tied embedding, and the logits are scaled by $1/S$.
+
+\begin{table}[t]
+\centering
+\caption{Parameters and per-token, per-layer multiply-accumulates (MAC; $d=512$, $S=2$, 8 layers, vocabulary 6400, sequence length 340). One MAC counts one multiply--add.}
+\label{tab:cost}
+\begin{tabular}{lcc}
+\toprule
+Model & Parameters & MAC per layer \\
+\midrule
+Narrow baseline ($d{=}512$) & 25.8M & 3.17M \\
+Laned ($S{=}2$) & 44.9M & 7.65M \\
+Dense ($d{=}1024$) & 96.7M & 11.97M \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The laned model processes 1024-wide tokens at 2.42 times the baseline's per-token compute and 1.74 times its parameters, whereas dense widening costs 3.78 times compute and 3.75 times parameters (Table~\ref{tab:cost}). Relative to the dense model of the same nominal width, however, the laned model uses only 64 percent of the per-layer compute and 46 percent of the parameters. The saving comes from block-diagonal projections and from a single shared feed-forward network instead of two.
+
+\emph{Initialization.} With tied embeddings and RMSNorm before the logits, the self-token logit at initialization scales as $d_{\mathrm{eff}}\cdot\sigma$, where $\sigma$ is the embedding standard deviation. At $d_{\mathrm{eff}}=1024$ and $\sigma=0.02$ this gives an initial cross-entropy near 20 instead of the 8.76 of a uniform predictor. We therefore initialize embeddings with $\sigma=0.02\cdot(512/d)$ for every arm, which places the initial loss near 10 and removes a large discrepancy in early optimization.
+
+\section{Experimental Setup}
+
+All arms use the same document corpus (1,268,238 documents over two epochs; 6,400-token vocabulary), sequence length 340 (including special and padding tokens), an effective batch of 256 documents or 87,040 padded token positions per step, 9,908 steps, AdamW with learning rate $5\times10^{-4}$ and cosine decay of the learning-rate multiplier from 1.0 to 0.1 without warmup, gradient clipping at 1.0, bf16 precision, and a fixed validation set of 2000 documents (426,825 non-padding tokens). Seeds 101, 202 and 303 are used with identical per-step document order derived from a deterministic seed sequence, so every comparison is paired. All runs use a single RTX 4090.
+
+\section{Results}
+
+\begin{table}[t]
+\centering
+\caption{Final validation loss at step 9,908 (mean $\pm$ standard deviation across the three seeds).}
+\label{tab:main}
+\begin{tabular}{lccc}
+\toprule
+Model & seed 101 & seed 202 & seed 303 \\
+\midrule
+Narrow (512) & 2.0432 & 2.0444 & 2.0370 \\
+Laned ($2\times512$) & 2.0005 & 2.0012 & 2.0116 \\
+Dense (1024) & 1.8862 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_curve_en.png}
+\caption{Validation loss against training tokens. Dark lines are seed 101; light lines are seeds 202 and 303.}
+\label{fig:curve}
+\end{figure}
+
+The narrow baseline reaches $2.0415\pm0.0033$ and the laned model $2.0044\pm0.0051$ (Table~\ref{tab:main}). Paired differences are $-0.0427$, $-0.0432$ and $-0.0254$ for the three seeds, a mean of $-0.0371\pm0.0082$. All three seeds agree in sign; a paired $t$-test gives $t(2)=6.34$, $p=0.024$, and the mean difference is about eleven times the baseline's seed-to-seed standard deviation. Perplexity falls from 7.70 to 7.42 and top-1 accuracy rises from 55.48 to 55.98 percent. For seed 101 the gap is negative at every one of the nine evaluation points and grows monotonically from $-0.003$ at 100M tokens to $-0.043$ at 862M tokens (Fig.~\ref{fig:curve}).
+
+\section{Discussion}
+
+\subsection{Cost of the Gain}
+
+Relative to the narrow baseline the laned model spends 1.74 times the parameters and 2.42 times the per-token operations for 0.037 nats, while the dense model spends 3.75 and 3.78 times for 0.155. The trade-off reverses on wall-clock: the laned model takes 0.99 s per step against 0.51 s for the narrow baseline and 0.78 s for the larger dense model, and 8.53 GB against 2.11 GB and 4.57 GB of memory, respectively. Because each lane multiplies 512-wide matrices instead of one 1024-wide matrix, and because there are three sublayers instead of two, hardware efficiency drops. The laned model is cheaper in parameters and operations than the dense model, but more expensive in time and memory than both references.
+
+\subsection{Full-Rank Aggregation}
+\label{sec:rank}
+
+HDPL~\cite{hdpl} argues that output and down projections must stay dense because they are where branch signals are summed back into the residual stream. Our architecture does the opposite: each lane has its own output projection, so the attention write-back is block-diagonal (and zero-initialized). A plausible reconciliation is that mixing need not happen at the write-back, only before the next read: the first sublayer of every block is a cross-lane attention, so lane signals are re-mixed before any lane-specific computation consumes them. Whether a dense output projection would help further is left open.
+
+\subsection{Number of Lanes}
+
+An earlier version with $S=4$, but also with an incorrect structure (a learned scalar gate on the cross-lane branch, and cross-lane attention applied after rather than before context attention), underperformed the baseline at several checkpoints. The corrected structure was validated at $S=2$ only, so the effect of $S$ cannot be separated from the effect of the structural fix, and no claim about the optimal number of lanes is made.
+
+\section{Limitations}
+
+All results are at 26M parameters on a 6,400-token vocabulary; persistence at larger scale is untested. The laned model has 1.74 times the baseline's parameters and the dense model 3.75 times, so the comparison is between design points on a cost-quality curve rather than at equal cost. No ablation isolates the intra-token attention from the factorization, there is no sweep over $S$, only one dataset and one task are used, and the dense reference is single-seed.
+
+\section{Conclusion}
+
+Splitting a token's width into lanes that share a feed-forward network but not their attention projections yields a model nominally as wide as a dense model of twice the width, at under half its parameters and 64 percent of its per-layer operations. At 26M scale it improves validation loss by $0.037\pm0.008$ over a narrow baseline across three seeds and recovers about a quarter of what dense widening buys. It is slower and more memory-hungry than the dense model, and it violates a recently argued constraint on where block-diagonal operators may be placed; both are the most important directions for future work.
+
+% IEEE policy requires disclosure of AI-assisted text. Fill in the actual
+% tool name/version before submission; keep this section in the camera-ready.
+\section*{Acknowledgment}
+The authors used an AI language model (\textit{[tool name and version]}) to assist with language editing and polishing of the manuscript. All technical content, experiments, and conclusions were produced and verified by the authors.
+
+\begin{thebibliography}{13}
+\bibitem{monarch} D. Fu \emph{et al.}, ``Monarch mixer: A simple sub-quadratic GEMM-based architecture,'' in \emph{Proc. NeurIPS}, 2023.
+\bibitem{scheme} D. Sridhar, Y. Li, and N. Vasconcelos, ``SCHEME: Scalable channel mixer for vision transformers,'' arXiv:2312.00412, 2023.
+\bibitem{hdpl} V. Khasia, ``Hybrid dual-path linear transformations for efficient transformer architectures,'' arXiv:2602.07070, 2026.
+\bibitem{multistream} M. Burtsev and A. Rumshisky, ``Multi-stream transformers,'' arXiv:2107.10342, 2021.
+\bibitem{hyper} D. Zhu \emph{et al.}, ``Hyper-connections,'' arXiv:2409.19606, 2024.
+\bibitem{crossformer} Y. Zhang and J. Yan, ``Crossformer: Transformer utilizing cross-dimension dependency for multivariate time series forecasting,'' in \emph{Proc. ICLR}, 2023.
+\bibitem{slicemoe} H. Vejendla, ``SliceMoE: Routing embedding slices instead of tokens for fine-grained and balanced transformer scaling,'' in \emph{Proc. EMNLP}, 2025.
+\bibitem{mixer} I. Tolstikhin \emph{et al.}, ``MLP-Mixer: An all-MLP architecture for vision,'' arXiv:2105.01601, 2021.
+\bibitem{davit} M. Ding \emph{et al.}, ``DaViT: Dual attention vision transformers,'' in \emph{Proc. ECCV}, 2022.
+\bibitem{restormer} S. W. Zamir \emph{et al.}, ``Restormer: Efficient transformer for high-resolution image restoration,'' arXiv:2111.09881, 2021.
+\bibitem{albert} Z. Lan \emph{et al.}, ``ALBERT: A lite BERT for self-supervised learning of language representations,'' arXiv:1909.11942, 2019.
+\bibitem{ut} M. Dehghani \emph{et al.}, ``Universal transformers,'' arXiv:1807.03819, 2018.
+\bibitem{dsmoe} D. Dai \emph{et al.}, ``DeepSeekMoE: Towards ultimate expert specialization in mixture-of-experts language models,'' in \emph{Proc. ACL}, 2024.
+\end{thebibliography}
+
+\end{document}

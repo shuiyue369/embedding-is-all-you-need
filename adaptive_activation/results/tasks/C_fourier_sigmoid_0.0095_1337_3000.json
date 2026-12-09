@@ -1,0 +1,1 @@
+{"run_id": "C|fourier_sigmoid|0.0095|1337|3000", "phase": "C", "act": "fourier_sigmoid", "lr": 0.0095, "seed": 1337, "steps": 3000, "warmup": 100, "best_val": 1.515556185245514, "diverged": 0, "seconds": 1200.4}

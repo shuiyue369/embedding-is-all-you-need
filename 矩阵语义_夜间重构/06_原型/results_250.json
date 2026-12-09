@@ -1,0 +1,65 @@
+[
+  {
+    "task": "flipflop",
+    "model": "transformer",
+    "acc": 0.9995073676109314,
+    "params": 60100,
+    "sec": 3.1
+  },
+  {
+    "task": "flipflop",
+    "model": "linear",
+    "acc": 1.0,
+    "params": 4094,
+    "sec": 5.3
+  },
+  {
+    "task": "flipflop",
+    "model": "orbit",
+    "acc": 0.9241379499435425,
+    "params": 2714,
+    "sec": 18.6
+  },
+  {
+    "task": "parity",
+    "model": "transformer",
+    "acc": 0.5902099609375,
+    "params": 59906,
+    "sec": 3.2
+  },
+  {
+    "task": "parity",
+    "model": "linear",
+    "acc": 0.5274658203125,
+    "params": 3900,
+    "sec": 5.2
+  },
+  {
+    "task": "parity",
+    "model": "orbit",
+    "acc": 0.5050048828125,
+    "params": 2520,
+    "sec": 17.2
+  },
+  {
+    "task": "dyck",
+    "model": "transformer",
+    "acc": 0.6754150390625,
+    "params": 60003,
+    "sec": 4.3
+  },
+  {
+    "task": "dyck",
+    "model": "linear",
+    "acc": 0.60205078125,
+    "params": 3997,
+    "sec": 6.2
+  },
+  {
+    "task": "dyck",
+    "model": "orbit",
+    "acc": 0.6302490234375,
+    "params": 2617,
+    "sec": 27.5
+  }
+]

@@ -1,0 +1,376 @@
+﻿# -*- coding: utf-8 -*-
+"""生成**独立的一页摘要**（Word），供导师阅读。
+
+原则：
+  · 只陈述事实与数字，不含结论/评价/建议
+  · 能算的都从原始文件算（jsonl / json / npy 形状），不手抄
+  · 篇幅控制在 2 页内
+
+数据来源：
+  data/full_stats.json            全量语料统计
+  data/docs_mini.npy / docs_full2.npy   两轮训练数组（用来算篇数与真实 token）
+  results/r1_round2.jsonl / r4_round2.jsonl   第 2 轮全部评估点
+  results/three_ways.jsonl        三模型 × 四口径终值
+  results/wa_r4_final.json        r=4 最终权重与逐层秩
+
+用法: python build_summary_docx.py
+"""
+import json
+import math
+import os
+import statistics as st
+
+import numpy as np
+from docx import Document
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml.ns import qn
+from docx.shared import Cm, Pt, RGBColor
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, ".."))
+RES = os.path.join(ROOT, "results")
+DATA = os.path.join(ROOT, "data")
+OUT = os.path.join(RES, "摘要_小模型对照_r4完成版.docx")
+
+CJK = "微软雅黑"
+OFF1, OFF4, STEP_TOK = 10134, 9884, 87040
+
+
+# ---------------------------------------------------------------- 工具
+def set_cjk(run, size=None, bold=None, color=None):
+    run.font.name = CJK
+    run._element.rPr.rFonts.set(qn("w:eastAsia"), CJK)
+    if size:
+        run.font.size = Pt(size)
+    if bold is not None:
+        run.bold = bold
+    if color:
+        run.font.color.rgb = RGBColor(*color)
+
+
+def para(doc, text, size=9.5, bold=False, align=None, after=2, color=None):
+    p = doc.add_paragraph()
+    r = p.add_run(text)
+    set_cjk(r, size, bold, color)
+    p.paragraph_format.space_after = Pt(after)
+    p.paragraph_format.space_before = Pt(0)
+    p.paragraph_format.line_spacing = 1.05
+    if align:
+        p.alignment = align
+    return p
+
+
+def heading(doc, text, size=11.2):
+    p = doc.add_paragraph()
+    r = p.add_run(text)
+    set_cjk(r, size, True, (0x1F, 0x3A, 0x5F))
+    p.paragraph_format.space_before = Pt(3.5)
+    p.paragraph_format.space_after = Pt(1.5)
+    return p
+
+
+def table(doc, header, rows, widths, font=8.2, first_left=True):
+    t = doc.add_table(rows=1, cols=len(header))
+    t.style = "Table Grid"
+    t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    for i, h in enumerate(header):
+        c = t.rows[0].cells[i]
+        c.text = ""
+        p = c.paragraphs[0]
+        r = p.add_run(str(h))
+        set_cjk(r, font, True, (0xFF, 0xFF, 0xFF))
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.space_after = Pt(0)
+        shd = c._tc.get_or_add_tcPr().makeelement(
+            qn("w:shd"), {qn("w:val"): "clear", qn("w:color"): "auto",
+                          qn("w:fill"): "25405F"})
+        c._tc.get_or_add_tcPr().append(shd)
+    for row in rows:
+        cells = t.add_row().cells
+        for i, v in enumerate(row):
+            cells[i].text = ""
+            p = cells[i].paragraphs[0]
+            r = p.add_run(str(v))
+            set_cjk(r, font)
+            p.alignment = (WD_ALIGN_PARAGRAPH.LEFT if (i == 0 and first_left)
+                           else WD_ALIGN_PARAGRAPH.CENTER)
+            p.paragraph_format.space_after = Pt(0)
+    for i, w in enumerate(widths):
+        for row in t.rows:
+            row.cells[i].width = Cm(w)
+    return t
+
+
+def load_jsonl(name):
+    rows = [json.loads(l) for l in
+            open(os.path.join(RES, name), encoding="utf-8-sig") if l.strip()]
+    return sorted(rows, key=lambda z: z["step"])
+
+
+def nonpad_count(path, chunk=200000):
+    """精确统计非 pad 元素数（分块读，避免一次性载入）。"""
+    a = np.load(path, mmap_mode="r")
+    n = a.shape[0]
+    tot = 0
+    for s in range(0, n, chunk):
+        seg = np.asarray(a[s:s + chunk])
+        tot += int(np.count_nonzero(seg))
+    return n, a.shape[1], tot
+
+
+def ols(xs, ys):
+    n = len(xs)
+    mx, my = st.mean(xs), st.mean(ys)
+    sxx = sum((x - mx) ** 2 for x in xs)
+    sxy = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    sl = sxy / sxx
+    b = my - sl * mx
+    resid = [y - (b + sl * x) for x, y in zip(xs, ys)]
+    se = math.sqrt(sum(r * r for r in resid) / (n - 2) / sxx)
+    return sl, se
+
+
+# ---------------------------------------------------------------- 主流程
+def main():
+    full = json.load(open(os.path.join(DATA, "full_stats.json"), encoding="utf-8"))
+    N_CORPUS = full["docs"]
+
+    # 两轮数据（精确篇数与非 pad）
+    n1_tr, L, np1 = nonpad_count(os.path.join(DATA, "docs_mini.npy"))
+    n1_va = np.load(os.path.join(DATA, "docs_mini_val.npy"), mmap_mode="r").shape[0]
+    n2_tr, _, np2 = nonpad_count(os.path.join(DATA, "docs_full2.npy"))
+    n2_va = np.load(os.path.join(DATA, "docs_full2_val.npy"), mmap_mode="r").shape[0]
+    n_read1 = n1_tr + n1_va          # 第 1 轮读入的篇数
+    n_read2 = n2_tr + n2_va          # 第 2 轮读入的篇数
+    # 语料覆盖区间：第 1 轮 [0, n_read1)，第 2 轮紧接其后 [n_read1, n_read1+n_read2)
+    P_START = n_read1 / N_CORPUS * 100
+    P_SPAN = n_read2 / N_CORPUS * 100
+    P_END = (n_read1 + n_read2) / N_CORPUS * 100
+
+    # 真实 token（2 epochs，只算非 pad）
+    tok1 = 2 * np1
+    tok2 = 2 * np2
+
+    r1 = [z for z in load_jsonl("r1_round2.jsonl") if z["step"] >= OFF1]
+    r4 = [z for z in load_jsonl("r4_round2.jsonl") if z["step"] >= OFF4]
+    f1, f4 = r1[-1], r4[-1]
+    wa = json.load(open(os.path.join(RES, "wa_r4_final.json"), encoding="utf-8"))
+
+    three = {}
+    for l in open(os.path.join(RES, "three_ways.jsonl"), encoding="utf-8-sig"):
+        if l.strip():
+            d = json.loads(l)
+            three[d["ckpt"]] = d["results"]
+    off_, r1w, r4w = (three["pretrain_512.pth"], three["r1_round2.pt"],
+                      three["r4_round2.pt"])
+    SETS = ["混合留出(960)", "混合留出全量(2000)", "纯中文留出", "训练见过(200)"]
+
+    # 配对：相同新数据量，±4M，剔除 <100M
+    def mm(z, off):
+        return (z["step"] - off) * STEP_TOK / 1e6
+
+    pairs = []
+    for z in r4:
+        t = mm(z, OFF4)
+        a = min(r1, key=lambda q: abs(mm(q, OFF1) - t))
+        if abs(mm(a, OFF1) - t) <= 4:
+            pairs.append((t, a, z))
+    warm = [p for p in pairs if p[0] >= 100]
+    dp = [z["ppl"] - a["ppl"] for _, a, z in warm]
+    d1 = [(z["top1"] - a["top1"]) * 100 for _, a, z in warm]
+    d5 = [(z["top5"] - a["top5"]) * 100 for _, a, z in warm]
+    xs = [t for t, _, _ in warm]
+    slp, sep = ols(xs, dp)
+    sl1, se1 = ols(xs, d1)
+
+    # 时长（secs 两端点差分）
+    sp1 = (r1[-1]["secs"] - r1[0]["secs"]) / (r1[-1]["step"] - r1[0]["step"])
+    sp4 = (r4[-1]["secs"] - r4[0]["secs"]) / (r4[-1]["step"] - r4[0]["step"])
+
+    # 算力（每 token MACs）
+    d, Lm, H, G, hd, inter, V = 512, 340, 8, 2, 64, 1408, 6400
+
+    def macs(r):
+        return (3 * d * inter * r + (d * d + 2 * d * G * hd + d * d) * r
+                + 2 * Lm * H * hd * r * r + r * d * V)
+    m1, m4 = macs(1), macs(4)
+    tps1, tps4 = STEP_TOK / sp1, STEP_TOK / sp4
+    mfu1 = 2 * m1 * tps1 / 1e12 / 125 * 100
+    mfu4 = 2 * m4 * tps4 / 1e12 / 125 * 100
+
+    # ============================================================ 文档
+    doc = Document()
+    s = doc.sections[0]
+    s.top_margin = s.bottom_margin = Cm(1.6)
+    s.left_margin = s.right_margin = Cm(1.9)
+    stn = doc.styles["Normal"]
+    stn.font.name = CJK
+    stn.font.size = Pt(9.5)
+    stn.element.rPr.rFonts.set(qn("w:eastAsia"), CJK)
+
+    t = doc.add_paragraph()
+    t.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    r = t.add_run("r×d 多行语义状态 vs 加宽 d：实验摘要")
+    set_cjk(r, 15, True, (0x1F, 0x3A, 0x5F))
+    t.paragraph_format.space_after = Pt(1)
+    sub = doc.add_paragraph()
+    sub.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    r = sub.add_run("与 MiniMind2-Small 官方预训练配方逐项对齐 · 唯一自由变量 r · "
+                    "本页仅列事实与数字，不含结论")
+    set_cjk(r, 8.5, False, (0x66, 0x66, 0x66))
+    sub.paragraph_format.space_after = Pt(2)
+
+    # 1 目的
+    heading(doc, "1  目的")
+    para(doc, "检验「把每个 token 的语义状态从 1 行 ×512 维扩展为 r 行 ×512 维"
+              "（r 行并行过同一套权重，读出时按行组合）」与「加宽 d」的差别。"
+              "d、blocks、heads、GQA、SwiGLU、RoPE、eps、vocab、tokenizer、数据分布、"
+              "优化器与学习率调度均与官方一致，唯一变化是 r。本次只做了 r=1 与 r=4 两个点。")
+
+    # 2 模型结构
+    heading(doc, "2  模型结构")
+    para(doc, "每个 token 的状态是一个 r × 512 的矩阵，r 行并行通过同一套权重；"
+              "行身份由 row_emb 注入。注意力部分对每个 head、每对行 (i, j) 各产生一张 L×L 图，"
+              "softmax 严格沿 token 轴，对 j 聚合后 ÷ r。读出时每行各得一套 logits，"
+              "再按残差形式组合成最终 logits。", size=8.8)
+    p = os.path.join(RES, "fig_arch.png")
+    if os.path.exists(p):
+        doc.add_picture(p, width=Cm(16.9))
+        doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+        doc.paragraphs[-1].paragraph_format.space_after = Pt(3)
+        para(doc, "图 1  模型结构（与 code/smallmodel.py 的实现逐项对应；r=1 时退化为单行、等权读出）",
+             size=7.8, align=WD_ALIGN_PARAGRAPH.CENTER, color=(0x66, 0x66, 0x66), after=2)
+
+    # 3 训练规模
+    heading(doc, "3  训练规模与数据划分")
+    table(doc,
+          ["项", "r=1", "r=4"],
+          [["可训练参数", "{:,}".format(f1["params"]), "{:,}".format(f4["params"])],
+           ["第 1 轮数据", "语料前 {:.1f}%（{:,} 篇）×2 epochs".format(P_START, n_read1),
+            "同左"],
+           ["第 2 轮数据", "语料 {:.1f}%→{:.1f}%（{:,} 篇）×2 epochs".format(
+               P_START, P_END, n_read2), "同左"],
+           ["第 2 轮步数", "{:,}".format(f1["step"]), "{:,}".format(f4["step"])]],
+          widths=[3.0, 6.6, 6.6])
+    # 在§3 内断页：把「两轮数据」表整体放到第 2 页，避免表格被拆
+    doc.add_page_break()
+    para(doc, "全量语料 {:,} 篇（{:.2f}B 字符）。两轮各 2 epochs、文档完全不重叠；"
+              "验证集为各轮段内随机 2,000 篇（不参与训练）。"
+              "编码：官方 tokenizer（vocab 6400），BOS+ids[:338]+EOS，补 pad 至 L=340。".format(
+                  N_CORPUS, full["chars"] / 1e9), size=8.5, color=(0x44, 0x44, 0x44))
+    table(doc,
+          ["轮次", "训练数组", "验证集", "2 epochs 真实 token（非 pad）", "占全量语料"],
+          [["第 1 轮", "{:,} 篇".format(n1_tr), "{:,} 篇".format(n1_va),
+            "{:.0f} M".format(tok1 / 1e6), "{:.1f}%（0→{:.1f}%）".format(
+                P_START, P_START)],
+           ["第 2 轮", "{:,} 篇".format(n2_tr), "{:,} 篇".format(n2_va),
+            "{:.0f} M".format(tok2 / 1e6), "{:.1f}%（{:.1f}%→{:.1f}%）".format(
+                P_SPAN, P_START, P_END)]],
+          widths=[2.0, 3.4, 2.6, 5.0, 4.4])
+
+    # 3 评测
+    heading(doc, "4  评测口径与终值")
+    para(doc, "四套口径，同一脚本、同一批文档、同一协议（单篇 / BOS…EOS / 补 pad 到 340 / "
+              "pad 位不计入）。官方 pretrain_512 用同一脚本重测，其纯中文留出复现值 "
+              "{:.3f}。训练期只看混合留出前 960 篇（111,802 个非 pad token）。".format(
+                  off_["纯中文留出"]["ppl"]), size=8.5)
+    rows = []
+    for nm in SETS:
+        o, a, b = off_[nm], r1w[nm], r4w[nm]
+        rows.append([nm,
+                     "{:.3f}".format(o["ppl"]),
+                     "{:.3f} / {:.2f}% / {:.2f}%".format(a["ppl"], a["top1"] * 100, a["top5"] * 100),
+                     "{:.3f} / {:.2f}% / {:.2f}%".format(b["ppl"], b["top1"] * 100, b["top5"] * 100)])
+    table(doc, ["口径", "官方 ppl", "r=1  ppl / top-1 / top-5", "r=4  ppl / top-1 / top-5"],
+          rows, widths=[4.0, 2.2, 5.0, 5.0])
+    para(doc, "官方模型只有 ppl（原脚本未输出 top-k）。", size=8, color=(0x66, 0x66, 0x66))
+
+    # 4 配对
+    heading(doc, "5  逐点配对差值（Δ = r=4 − r=1）")
+    para(doc, "按「相同新数据量」配对（容差 ±4M）：可配对 {} 点；剔除热重启后前 100M 的 "
+              "{} 个冷启动点，余 {} 点。ppl 无量纲，top-k 单位为百分点（pp）。".format(
+                  len(pairs), len(pairs) - len(warm), len(warm)), size=8.5)
+    table(doc, ["指标", "均值", "中位", "最小", "最大", "负值数", "正值数"],
+          [["Δppl", "{:+.4f}".format(st.mean(dp)), "{:+.4f}".format(st.median(dp)),
+            "{:+.4f}".format(min(dp)), "{:+.4f}".format(max(dp)),
+            str(sum(1 for x in dp if x < 0)), str(sum(1 for x in dp if x > 0))],
+           ["Δtop-1", "{:+.4f}".format(st.mean(d1)), "{:+.4f}".format(st.median(d1)),
+            "{:+.4f}".format(min(d1)), "{:+.4f}".format(max(d1)),
+            str(sum(1 for x in d1 if x < 0)), str(sum(1 for x in d1 if x > 0))],
+           ["Δtop-5", "{:+.4f}".format(st.mean(d5)), "{:+.4f}".format(st.median(d5)),
+            "{:+.4f}".format(min(d5)), "{:+.4f}".format(max(d5)),
+            str(sum(1 for x in d5 if x < 0)), str(sum(1 for x in d5 if x > 0))]],
+          widths=[2.4, 2.4, 2.4, 2.4, 2.4, 2.2, 2.2])
+    para(doc, "对「新数据量」的一元线性回归：Δppl 斜率 {:+.5f} /100M"
+              "（SE {:.5f}，t {:+.2f}）；Δtop-1 斜率 {:+.5f} pp/100M"
+              "（SE {:.5f}，t {:+.2f}）。".format(
+                  slp * 100, sep * 100, slp / sep, sl1 * 100, se1 * 100, sl1 / se1), size=8.5)
+
+    # 5 机制量
+    heading(doc, "6  残差读出与行有效秩（r=4 最终，step {}）".format(wa["step"]))
+    table(doc, ["量", "数值"],
+          [["读出权重 w", "[{:+.5f}, {:+.5f}, {:+.5f}, {:+.5f}]".format(*wa["w"])],
+           ["‖w‖（等权时为 0.5000）", "{:.4f}".format(wa["w_norm"])],
+           ["α / β / γ", "{:.5f} / {:.5f} / {:.5f}".format(
+               wa["alpha"], wa["beta"], wa["gamma"])],
+           ["逐层行有效秩（上限 4）",
+            " / ".join("{:.3f}".format(z["effrank"]) for z in wa["layers"])],
+           ["行有效秩均值 / 行间余弦均值",
+            "{:.4f} / {:.4f}".format(wa["row_effrank_mean"],
+                                     st.mean([z["cos"] for z in wa["layers"]]))],
+           ["嵌入矩阵有效秩 / row_emb / 第 4 层 B",
+            "{:.1f}/512 · {:.3f}/4 · {:.3f}/4".format(
+                wa["emb_effrank"], wa["row_emb_effrank"], wa["B_effrank"])]],
+          widths=[5.2, 11.0])
+    para(doc, "行有效秩 = (Σσ)²/Σσ²，σ 为该 token 上 r×d 激活矩阵的奇异值；"
+              "取 4 篇验证文档、每篇约 100 个位置平均。", size=8, color=(0x66, 0x66, 0x66))
+
+
+    # 7 已知限制
+    heading(doc, "7  已知限制（事实陈述）")
+    for s_ in [
+        "只测了 r=1 与 r=4，未测 r=2 / r=3 / r=8，无中间点。",
+        "纯中文留出 200 篇（中文占比 81.5%）的筛选脚本不在代码库中，只有结果文件，"
+        "筛选规则无法复核。",
+        "两个模型的最终权重已丢失（服务器实例被释放，本地无副本）。评估记录与权重派生量"
+        "（w / α / β / γ、秩）仍在本地。",
+    ]:
+        p = doc.add_paragraph(style="List Bullet")
+        r = p.add_run(s_)
+        set_cjk(r, 8.5)
+        p.paragraph_format.space_after = Pt(1)
+
+    # 8 未做的对照
+    heading(doc, "8  未做的对照")
+    for s_ in [
+        "同参数加宽的对照（r=4 只多得 0.72% 参数）。",
+        "只保留 r 张对角注意力图、行间不交互的简化变体。",
+    ]:
+        p = doc.add_paragraph(style="List Bullet")
+        r = p.add_run(s_)
+        set_cjk(r, 8.5)
+        p.paragraph_format.space_after = Pt(1)
+
+    foot = para(doc, "数据来源：results/r1_round2.jsonl、r4_round2.jsonl（各 {} 个评估点）、"
+                     "three_ways.jsonl、wa_r4_final.json；本页数字均由 build_summary_docx.py 现算。".format(len(r4)),
+                size=7.5, color=(0x77, 0x77, 0x77), after=0)
+    foot.paragraph_format.space_before = Pt(5)
+
+    doc.save(OUT)
+    print("  已保存 ->", OUT)
+
+    # 同时写到桌面（用户要求把结构图加进他复制到桌面的那份）
+    desk = os.path.join(os.path.expanduser("~"), "Desktop", os.path.basename(OUT))
+    try:
+        doc.save(desk)
+        print("  已写到桌面 ->", desk)
+    except Exception as e:
+        print("  写桌面失败:", e)
+    print("  段落 {} · 表格 {} · 图片 {}".format(
+        len(doc.paragraphs), len(doc.tables), len(doc.inline_shapes)))
+    print("  （第 1 轮真实 token {:.0f}M / 第 2 轮 {:.0f}M）".format(tok1 / 1e6, tok2 / 1e6))
+
+
+if __name__ == "__main__":
+    main()

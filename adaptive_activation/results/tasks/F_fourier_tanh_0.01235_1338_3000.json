@@ -1,0 +1,1 @@
+{"run_id": "F|fourier_tanh|0.01235|1338|3000", "phase": "F", "act": "fourier_tanh", "lr": 0.01235, "seed": 1338, "steps": 3000, "warmup": 100, "best_val": 1.547379913330078, "diverged": 0, "seconds": 806.5}

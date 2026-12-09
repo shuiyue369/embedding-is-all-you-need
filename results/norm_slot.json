@@ -1,0 +1,24 @@
+[
+ {
+  "mode": "d",
+  "r": 8,
+  "d": 128,
+  "ratio_r_over_d": 0.0625,
+  "sem_dim": 1024,
+  "emb_rank": 333,
+  "params": 3336240,
+  "blocks": 3,
+  "norm": "slot",
+  "seed": 0,
+  "steps": 4000,
+  "tokens_seen": 32768000,
+  "token_param_ratio": 9.8,
+  "epochs_over_data": 2.33,
+  "train_loss": 2.0312,
+  "val_loss": 1.3129,
+  "val_ppl": 3.72,
+  "bits_per_char": 1.8941,
+  "secs": 711.5,
+  "params_target": 3000000.0
+ }
+]

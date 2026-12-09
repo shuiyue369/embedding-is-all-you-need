@@ -1,0 +1,433 @@
+{
+  "meta": {
+    "model": "LOOM-0",
+    "n": 8,
+    "r": 8,
+    "d": 48,
+    "B": 32,
+    "T": 32,
+    "lr": 0.003,
+    "wd": 0.01,
+    "seed": 0,
+    "torch": "2.14.0+cpu",
+    "time": "2026-11-21 00:37:46",
+    "note": "W 用左乘 (I-βqq^T)W+βqf^T（与读出唯一自洽）；η 经 f 通道参与写入"
+  },
+  "runs": [
+    {
+      "task": "flipflop",
+      "model": "loom0",
+      "acc": 1.0,
+      "params": 1894,
+      "sec": 20.3,
+      "nan": false,
+      "max_cond": 8007.43,
+      "final_loss_ema": 0.0227,
+      "cfg": {},
+      "steps": 250
+    },
+    {
+      "task": "flipflop",
+      "model": "no_eta",
+      "acc": 0.9995,
+      "params": 1894,
+      "sec": 16.6,
+      "nan": false,
+      "max_cond": 8008.12,
+      "final_loss_ema": 0.0121,
+      "cfg": {
+        "use_eta": false
+      },
+      "steps": 250
+    },
+    {
+      "task": "flipflop",
+      "model": "no_whiten",
+      "acc": 1.0,
+      "params": 1894,
+      "sec": 13.9,
+      "nan": false,
+      "max_cond": 1000000000000.0,
+      "final_loss_ema": 0.0651,
+      "cfg": {
+        "use_whiten": false
+      },
+      "steps": 250
+    },
+    {
+      "task": "flipflop",
+      "model": "no_erase",
+      "acc": 1.0,
+      "params": 1894,
+      "sec": 18.4,
+      "nan": false,
+      "max_cond": 8008.65,
+      "final_loss_ema": 0.0171,
+      "cfg": {
+        "fixed_beta": 1.0
+      },
+      "steps": 250
+    },
+    {
+      "task": "flipflop",
+      "model": "closed_loop",
+      "acc": 1.0,
+      "params": 1966,
+      "sec": 26.2,
+      "nan": false,
+      "max_cond": 8008.93,
+      "final_loss_ema": 0.0779,
+      "cfg": {
+        "closed_loop": true
+      },
+      "steps": 250
+    },
+    {
+      "task": "flipflop",
+      "model": "wide16",
+      "acc": 0.999,
+      "params": 3494,
+      "sec": 21.9,
+      "nan": false,
+      "max_cond": 16020.46,
+      "final_loss_ema": 0.0306,
+      "cfg": {
+        "n": 16,
+        "r": 16
+      },
+      "steps": 250
+    },
+    {
+      "task": "flipflop",
+      "model": "logdet",
+      "acc": 1.0,
+      "params": 1894,
+      "sec": 19.5,
+      "nan": false,
+      "max_cond": 8008.38,
+      "final_loss_ema": -2.3017,
+      "cfg": {
+        "logdet": 0.05
+      },
+      "steps": 250
+    },
+    {
+      "task": "parity",
+      "model": "loom0",
+      "acc": 0.5195,
+      "params": 1780,
+      "sec": 19.1,
+      "nan": false,
+      "max_cond": 8008.27,
+      "final_loss_ema": 0.69,
+      "cfg": {},
+      "steps": 250
+    },
+    {
+      "task": "parity",
+      "model": "no_eta",
+      "acc": 0.505,
+      "params": 1780,
+      "sec": 15.3,
+      "nan": false,
+      "max_cond": 8006.97,
+      "final_loss_ema": 0.6933,
+      "cfg": {
+        "use_eta": false
+      },
+      "steps": 250
+    },
+    {
+      "task": "parity",
+      "model": "no_whiten",
+      "acc": 0.5648,
+      "params": 1780,
+      "sec": 13.9,
+      "nan": false,
+      "max_cond": 1000000000000.0,
+      "final_loss_ema": 0.6513,
+      "cfg": {
+        "use_whiten": false
+      },
+      "steps": 250
+    },
+    {
+      "task": "parity",
+      "model": "no_erase",
+      "acc": 0.5227,
+      "params": 1780,
+      "sec": 17.7,
+      "nan": false,
+      "max_cond": 8006.44,
+      "final_loss_ema": 0.6566,
+      "cfg": {
+        "fixed_beta": 1.0
+      },
+      "steps": 250
+    },
+    {
+      "task": "parity",
+      "model": "closed_loop",
+      "acc": 0.5032,
+      "params": 1852,
+      "sec": 25.8,
+      "nan": false,
+      "max_cond": 8006.11,
+      "final_loss_ema": 0.6929,
+      "cfg": {
+        "closed_loop": true
+      },
+      "steps": 250
+    },
+    {
+      "task": "parity",
+      "model": "wide16",
+      "acc": 0.5042,
+      "params": 3364,
+      "sec": 22.5,
+      "nan": false,
+      "max_cond": 16022.78,
+      "final_loss_ema": 0.693,
+      "cfg": {
+        "n": 16,
+        "r": 16
+      },
+      "steps": 250
+    },
+    {
+      "task": "parity",
+      "model": "logdet",
+      "acc": 0.5648,
+      "params": 1780,
+      "sec": 18.7,
+      "nan": false,
+      "max_cond": 8009.35,
+      "final_loss_ema": -1.6501,
+      "cfg": {
+        "logdet": 0.05
+      },
+      "steps": 250
+    },
+    {
+      "task": "dyck",
+      "model": "loom0",
+      "acc": 0.6045,
+      "params": 1837,
+      "sec": 19.2,
+      "nan": false,
+      "max_cond": 8006.03,
+      "final_loss_ema": 0.6989,
+      "cfg": {},
+      "steps": 250
+    },
+    {
+      "task": "dyck",
+      "model": "no_eta",
+      "acc": 0.6023,
+      "params": 1837,
+      "sec": 16.5,
+      "nan": false,
+      "max_cond": 8007.91,
+      "final_loss_ema": 0.7718,
+      "cfg": {
+        "use_eta": false
+      },
+      "steps": 250
+    },
+    {
+      "task": "dyck",
+      "model": "no_whiten",
+      "acc": 0.5947,
+      "params": 1837,
+      "sec": 14.3,
+      "nan": false,
+      "max_cond": 1000000000000.0,
+      "final_loss_ema": 0.732,
+      "cfg": {
+        "use_whiten": false
+      },
+      "steps": 250
+    },
+    {
+      "task": "dyck",
+      "model": "no_erase",
+      "acc": 0.594,
+      "params": 1837,
+      "sec": 17.2,
+      "nan": false,
+      "max_cond": 8007.83,
+      "final_loss_ema": 0.7013,
+      "cfg": {
+        "fixed_beta": 1.0
+      },
+      "steps": 250
+    },
+    {
+      "task": "dyck",
+      "model": "closed_loop",
+      "acc": 0.6108,
+      "params": 1909,
+      "sec": 25.8,
+      "nan": false,
+      "max_cond": 8005.58,
+      "final_loss_ema": 0.6879,
+      "cfg": {
+        "closed_loop": true
+      },
+      "steps": 250
+    },
+    {
+      "task": "dyck",
+      "model": "wide16",
+      "acc": 0.6123,
+      "params": 3429,
+      "sec": 22.0,
+      "nan": false,
+      "max_cond": 16024.47,
+      "final_loss_ema": 0.7135,
+      "cfg": {
+        "n": 16,
+        "r": 16
+      },
+      "steps": 250
+    },
+    {
+      "task": "dyck",
+      "model": "logdet",
+      "acc": 0.6053,
+      "params": 1837,
+      "sec": 18.9,
+      "nan": false,
+      "max_cond": 8010.87,
+      "final_loss_ema": -1.6047,
+      "cfg": {
+        "logdet": 0.05
+      },
+      "steps": 250
+    },
+    {
+      "task": "flipflop",
+      "model": "loom0_400",
+      "acc": 1.0,
+      "params": 1894,
+      "sec": 28.8,
+      "nan": false,
+      "max_cond": 8007.43,
+      "final_loss_ema": 0.0104,
+      "cfg": {},
+      "steps": 400
+    },
+    {
+      "task": "parity",
+      "model": "loom0_400",
+      "acc": 0.5533,
+      "params": 1780,
+      "sec": 28.7,
+      "nan": false,
+      "max_cond": 8008.27,
+      "final_loss_ema": 0.6335,
+      "cfg": {},
+      "steps": 400
+    },
+    {
+      "task": "dyck",
+      "model": "loom0_400",
+      "acc": 0.6179,
+      "params": 1837,
+      "sec": 29.1,
+      "nan": false,
+      "max_cond": 8007.98,
+      "final_loss_ema": 0.6659,
+      "cfg": {},
+      "steps": 400
+    }
+  ],
+  "baseline_250": [
+    {
+      "task": "flipflop",
+      "model": "transformer",
+      "acc": 0.9995073676109314,
+      "params": 60100,
+      "sec": 3.1
+    },
+    {
+      "task": "flipflop",
+      "model": "linear",
+      "acc": 1.0,
+      "params": 4094,
+      "sec": 5.3
+    },
+    {
+      "task": "flipflop",
+      "model": "orbit",
+      "acc": 0.9241379499435425,
+      "params": 2714,
+      "sec": 18.6
+    },
+    {
+      "task": "parity",
+      "model": "transformer",
+      "acc": 0.5902099609375,
+      "params": 59906,
+      "sec": 3.2
+    },
+    {
+      "task": "parity",
+      "model": "linear",
+      "acc": 0.5274658203125,
+      "params": 3900,
+      "sec": 5.2
+    },
+    {
+      "task": "parity",
+      "model": "orbit",
+      "acc": 0.5050048828125,
+      "params": 2520,
+      "sec": 17.2
+    },
+    {
+      "task": "dyck",
+      "model": "transformer",
+      "acc": 0.6754150390625,
+      "params": 60003,
+      "sec": 4.3
+    },
+    {
+      "task": "dyck",
+      "model": "linear",
+      "acc": 0.60205078125,
+      "params": 3997,
+      "sec": 6.2
+    },
+    {
+      "task": "dyck",
+      "model": "orbit",
+      "acc": 0.6302490234375,
+      "params": 2617,
+      "sec": 27.5
+    }
+  ],
+  "delta_250": {
+    "flipflop/loom0": 1.0,
+    "flipflop/no_eta": 0.9995,
+    "flipflop/no_whiten": 1.0,
+    "flipflop/no_erase": 1.0,
+    "flipflop/closed_loop": 1.0,
+    "flipflop/wide16": 0.999,
+    "flipflop/logdet": 1.0,
+    "parity/loom0": 0.5195,
+    "parity/no_eta": 0.505,
+    "parity/no_whiten": 0.5648,
+    "parity/no_erase": 0.5227,
+    "parity/closed_loop": 0.5032,
+    "parity/wide16": 0.5042,
+    "parity/logdet": 0.5648,
+    "dyck/loom0": 0.6045,
+    "dyck/no_eta": 0.6023,
+    "dyck/no_whiten": 0.5947,
+    "dyck/no_erase": 0.594,
+    "dyck/closed_loop": 0.6108,
+    "dyck/wide16": 0.6123,
+    "dyck/logdet": 0.6053
+  }
+}

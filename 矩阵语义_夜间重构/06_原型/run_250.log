@@ -1,0 +1,110 @@
+﻿=== flipflop / transformer ===
+  [flipflop/transformer] step   83 loss 0.0607 acc 0.977
+  [flipflop/transformer] step  166 loss 0.0451 acc 0.995
+  [flipflop/transformer] step  249 loss 0.0110 acc 0.998
+  -> acc 1.000  params 60100  time 3.1s
+=== flipflop / linear ===
+  [flipflop/linear] step   83 loss 0.0052 acc 0.999
+  [flipflop/linear] step  166 loss 0.0004 acc 1.000
+  [flipflop/linear] step  249 loss 0.0001 acc 1.000
+  -> acc 1.000  params 4094  time 5.3s
+=== flipflop / orbit ===
+  [flipflop/orbit] step   83 loss 0.4134 acc 0.777
+  [flipflop/orbit] step  166 loss 0.4240 acc 0.898
+  [flipflop/orbit] step  249 loss 0.2140 acc 0.923
+  -> acc 0.924  params 2714  time 18.6s
+=== parity / transformer ===
+  [parity/transformer] step   83 loss 0.6197 acc 0.564
+  [parity/transformer] step  166 loss 0.5795 acc 0.591
+  [parity/transformer] step  249 loss 0.5613 acc 0.596
+  -> acc 0.590  params 59906  time 3.2s
+=== parity / linear ===
+  [parity/linear] step   83 loss 0.6821 acc 0.535
+  [parity/linear] step  166 loss 0.6744 acc 0.528
+  [parity/linear] step  249 loss 0.6762 acc 0.532
+  -> acc 0.527  params 3900  time 5.2s
+=== parity / orbit ===
+  [parity/orbit] step   83 loss 0.6927 acc 0.499
+  [parity/orbit] step  166 loss 0.6935 acc 0.505
+  [parity/orbit] step  249 loss 0.6965 acc 0.502
+  -> acc 0.505  params 2520  time 17.2s
+=== dyck / transformer ===
+  [dyck/transformer] step   83 loss 0.5552 acc 0.658
+  [dyck/transformer] step  166 loss 0.5228 acc 0.678
+  [dyck/transformer] step  249 loss 0.5218 acc 0.666
+  -> acc 0.675  params 60003  time 4.3s
+=== dyck / linear ===
+  [dyck/linear] step   83 loss 0.7745 acc 0.592
+  [dyck/linear] step  166 loss 0.7663 acc 0.613
+  [dyck/linear] step  249 loss 0.7662 acc 0.596
+  -> acc 0.602  params 3997  time 6.2s
+=== dyck / orbit ===
+  [dyck/orbit] step   83 loss 0.6870 acc 0.607
+  [dyck/orbit] step  166 loss 0.6745 acc 0.663
+  [dyck/orbit] step  249 loss 0.6121 acc 0.625
+  -> acc 0.630  params 2617  time 27.5s
+[
+  {
+    "task": "flipflop",
+    "model": "transformer",
+    "acc": 0.9995073676109314,
+    "params": 60100,
+    "sec": 3.1
+  },
+  {
+    "task": "flipflop",
+    "model": "linear",
+    "acc": 1.0,
+    "params": 4094,
+    "sec": 5.3
+  },
+  {
+    "task": "flipflop",
+    "model": "orbit",
+    "acc": 0.9241379499435425,
+    "params": 2714,
+    "sec": 18.6
+  },
+  {
+    "task": "parity",
+    "model": "transformer",
+    "acc": 0.5902099609375,
+    "params": 59906,
+    "sec": 3.2
+  },
+  {
+    "task": "parity",
+    "model": "linear",
+    "acc": 0.5274658203125,
+    "params": 3900,
+    "sec": 5.2
+  },
+  {
+    "task": "parity",
+    "model": "orbit",
+    "acc": 0.5050048828125,
+    "params": 2520,
+    "sec": 17.2
+  },
+  {
+    "task": "dyck",
+    "model": "transformer",
+    "acc": 0.6754150390625,
+    "params": 60003,
+    "sec": 4.3
+  },
+  {
+    "task": "dyck",
+    "model": "linear",
+    "acc": 0.60205078125,
+    "params": 3997,
+    "sec": 6.2
+  },
+  {
+    "task": "dyck",
+    "model": "orbit",
+    "acc": 0.6302490234375,
+    "params": 2617,
+    "sec": 27.5
+  }
+]

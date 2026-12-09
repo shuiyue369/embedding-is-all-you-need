@@ -1,0 +1,1400 @@
+  训练分片 99 个 = 9.9B token　采样顺序=seq
+  训练分片 99 个 = 9.9B token　采样顺序=seq
+  r=2  params=124,662,529  layers=12 d=768 heads=16 (hd=768/16=48)  micro=4 accum=128 tokens/step=524288
+  r=2  params=124,662,529  layers=12 d=768 heads=16 (hd=768/16=48)  micro=4 accum=128 tokens/step=524288
+  [ddp] 世界大小 2，每卡 accum 64，每步合计仍是 512 条序列（手动 all-reduce 梯度）
+NCCL version 2.21.5+cuda12.4
+  step      0/19080  loss 10.9013  lr 8.57e-07  12.68s/step  41k tok/s  0.001B tok
+  step     10/19080  loss 9.9769  lr 9.43e-06  11.68s/step  45k tok/s  0.006B tok
+       [best] 训练损失新低 10.1427 (20 步均值) → h16_10B_best.pt
+  step     20/19080  loss 9.6535  lr 1.80e-05  11.77s/step  45k tok/s  0.011B tok
+  step     30/19080  loss 9.4638  lr 2.66e-05  11.71s/step  45k tok/s  0.016B tok
+  step     40/19080  loss 9.1950  lr 3.51e-05  11.68s/step  45k tok/s  0.021B tok
+  step     50/19080  loss 8.8176  lr 4.37e-05  11.66s/step  45k tok/s  0.027B tok
+  step     60/19080  loss 8.5050  lr 5.23e-05  11.65s/step  45k tok/s  0.032B tok
+  step     70/19080  loss 8.1535  lr 6.09e-05  11.64s/step  45k tok/s  0.037B tok
+  step     80/19080  loss 7.8659  lr 6.94e-05  11.64s/step  45k tok/s  0.042B tok
+  step     90/19080  loss 7.6566  lr 7.80e-05  11.63s/step  45k tok/s  0.048B tok
+  step    100/19080  loss 7.4970  lr 8.66e-05  11.63s/step  45k tok/s  0.053B tok
+  step    110/19080  loss 7.2890  lr 9.51e-05  11.63s/step  45k tok/s  0.058B tok
+       [best] 训练损失新低 7.3226 (20 步均值) → h16_10B_best.pt
+  step    120/19080  loss 7.2390  lr 1.04e-04  11.74s/step  45k tok/s  0.063B tok
+  step    130/19080  loss 7.2256  lr 1.12e-04  11.73s/step  45k tok/s  0.069B tok
+  step    140/19080  loss 6.9744  lr 1.21e-04  11.71s/step  45k tok/s  0.074B tok
+  step    150/19080  loss 7.0499  lr 1.29e-04  11.71s/step  45k tok/s  0.079B tok
+  step    160/19080  loss 6.9100  lr 1.38e-04  11.70s/step  45k tok/s  0.084B tok
+  step    170/19080  loss 6.7606  lr 1.47e-04  11.69s/step  45k tok/s  0.090B tok
+  step    180/19080  loss 6.7436  lr 1.55e-04  11.69s/step  45k tok/s  0.095B tok
+  step    190/19080  loss 6.7082  lr 1.64e-04  11.68s/step  45k tok/s  0.100B tok
+       [eval] val 6.6455  ppl 769.34  rowrank 1.28  cos 0.951 *
+  step    200/19080  loss 6.7181  lr 1.72e-04  11.75s/step  45k tok/s  0.105B tok
+  step    210/19080  loss 6.6171  lr 1.81e-04  11.74s/step  45k tok/s  0.111B tok
+       [best] 训练损失新低 6.6453 (20 步均值) → h16_10B_best.pt
+  step    220/19080  loss 6.5831  lr 1.89e-04  11.79s/step  44k tok/s  0.116B tok
+  step    230/19080  loss 6.5176  lr 1.98e-04  11.78s/step  44k tok/s  0.121B tok
+  step    240/19080  loss 6.5388  lr 2.07e-04  11.78s/step  45k tok/s  0.126B tok
+  step    250/19080  loss 6.4669  lr 2.15e-04  11.77s/step  45k tok/s  0.132B tok
+  step    260/19080  loss 6.4077  lr 2.24e-04  11.76s/step  45k tok/s  0.137B tok
+  step    270/19080  loss 6.3936  lr 2.32e-04  11.75s/step  45k tok/s  0.142B tok
+  step    280/19080  loss 6.3631  lr 2.41e-04  11.75s/step  45k tok/s  0.147B tok
+  step    290/19080  loss 6.3875  lr 2.49e-04  11.74s/step  45k tok/s  0.153B tok
+  step    300/19080  loss 6.2517  lr 2.58e-04  11.74s/step  45k tok/s  0.158B tok
+  step    310/19080  loss 6.3022  lr 2.67e-04  11.73s/step  45k tok/s  0.163B tok
+       [best] 训练损失新低 6.2613 (20 步均值) → h16_10B_best.pt
+  step    320/19080  loss 6.2280  lr 2.75e-04  11.77s/step  45k tok/s  0.168B tok
+  step    330/19080  loss 6.2272  lr 2.84e-04  11.76s/step  45k tok/s  0.174B tok
+  step    340/19080  loss 6.1729  lr 2.92e-04  11.76s/step  45k tok/s  0.179B tok
+  step    350/19080  loss 6.0929  lr 3.01e-04  11.75s/step  45k tok/s  0.184B tok
+  step    360/19080  loss 6.2102  lr 3.09e-04  11.75s/step  45k tok/s  0.189B tok
+  step    370/19080  loss 6.1678  lr 3.18e-04  11.74s/step  45k tok/s  0.195B tok
+  step    380/19080  loss 6.0877  lr 3.27e-04  11.74s/step  45k tok/s  0.200B tok
+  step    390/19080  loss 6.0863  lr 3.35e-04  11.73s/step  45k tok/s  0.205B tok
+       [eval] val 6.0296  ppl 415.53  rowrank 1.17  cos 0.985 *
+  step    400/19080  loss 6.0274  lr 3.44e-04  11.79s/step  44k tok/s  0.210B tok
+  step    410/19080  loss 5.9740  lr 3.52e-04  11.78s/step  44k tok/s  0.215B tok
+       [best] 训练损失新低 6.0148 (20 步均值) → h16_10B_best.pt
+  step    420/19080  loss 5.9695  lr 3.61e-04  11.81s/step  44k tok/s  0.221B tok
+  step    430/19080  loss 5.9342  lr 3.69e-04  11.81s/step  44k tok/s  0.226B tok
+  step    440/19080  loss 5.9743  lr 3.78e-04  11.80s/step  44k tok/s  0.231B tok
+  step    450/19080  loss 5.8816  lr 3.87e-04  11.80s/step  44k tok/s  0.236B tok
+  step    460/19080  loss 5.9115  lr 3.95e-04  11.79s/step  44k tok/s  0.242B tok
+  step    470/19080  loss 5.8230  lr 4.04e-04  11.79s/step  44k tok/s  0.247B tok
+  step    480/19080  loss 5.8021  lr 4.12e-04  11.78s/step  45k tok/s  0.252B tok
+  step    490/19080  loss 5.7829  lr 4.21e-04  11.78s/step  45k tok/s  0.257B tok
+  step    500/19080  loss 5.7995  lr 4.29e-04  11.77s/step  45k tok/s  0.263B tok
+  step    510/19080  loss 5.6788  lr 4.38e-04  11.77s/step  45k tok/s  0.268B tok
+       [best] 训练损失新低 5.7334 (20 步均值) → h16_10B_best.pt
+  step    520/19080  loss 5.7040  lr 4.47e-04  11.79s/step  44k tok/s  0.273B tok
+  step    530/19080  loss 5.6671  lr 4.55e-04  11.79s/step  44k tok/s  0.278B tok
+  step    540/19080  loss 5.6857  lr 4.64e-04  11.78s/step  44k tok/s  0.284B tok
+  step    550/19080  loss 5.6232  lr 4.72e-04  11.78s/step  45k tok/s  0.289B tok
+  step    560/19080  loss 5.6500  lr 4.81e-04  11.78s/step  45k tok/s  0.294B tok
+  step    570/19080  loss 5.5124  lr 4.89e-04  11.77s/step  45k tok/s  0.299B tok
+  step    580/19080  loss 5.5540  lr 4.98e-04  11.77s/step  45k tok/s  0.305B tok
+  step    590/19080  loss 5.5724  lr 5.07e-04  11.77s/step  45k tok/s  0.310B tok
+       [eval] val 5.4905  ppl 242.37  rowrank 1.21  cos 0.976 *
+  step    600/19080  loss 5.4728  lr 5.15e-04  11.81s/step  44k tok/s  0.315B tok
+  step    610/19080  loss 5.4047  lr 5.24e-04  11.80s/step  44k tok/s  0.320B tok
+       [best] 训练损失新低 5.4546 (20 步均值) → h16_10B_best.pt
+  step    620/19080  loss 5.4963  lr 5.32e-04  11.82s/step  44k tok/s  0.326B tok
+  step    630/19080  loss 5.3685  lr 5.41e-04  11.82s/step  44k tok/s  0.331B tok
+  step    640/19080  loss 5.3689  lr 5.49e-04  11.81s/step  44k tok/s  0.336B tok
+  step    650/19080  loss 5.4525  lr 5.58e-04  11.81s/step  44k tok/s  0.341B tok
+  step    660/19080  loss 5.3399  lr 5.67e-04  11.81s/step  44k tok/s  0.347B tok
+  step    670/19080  loss 5.3091  lr 5.75e-04  11.80s/step  44k tok/s  0.352B tok
+  step    680/19080  loss 5.2854  lr 5.84e-04  11.80s/step  44k tok/s  0.357B tok
+  step    690/19080  loss 5.2695  lr 5.92e-04  11.80s/step  44k tok/s  0.362B tok
+  step    700/19080  loss 5.3381  lr 6.00e-04  11.79s/step  44k tok/s  0.368B tok
+  step    710/19080  loss 5.1922  lr 6.00e-04  11.79s/step  44k tok/s  0.373B tok
+       [best] 训练损失新低 5.2289 (20 步均值) → h16_10B_best.pt
+  step    720/19080  loss 5.1769  lr 6.00e-04  11.81s/step  44k tok/s  0.378B tok
+  step    730/19080  loss 5.1522  lr 6.00e-04  11.80s/step  44k tok/s  0.383B tok
+  step    740/19080  loss 5.1533  lr 6.00e-04  11.80s/step  44k tok/s  0.388B tok
+  step    750/19080  loss 5.1086  lr 6.00e-04  11.80s/step  44k tok/s  0.394B tok
+  step    760/19080  loss 5.0817  lr 6.00e-04  11.79s/step  44k tok/s  0.399B tok
+  step    770/19080  loss 5.1292  lr 6.00e-04  11.79s/step  44k tok/s  0.404B tok
+  step    780/19080  loss 5.0861  lr 6.00e-04  11.79s/step  44k tok/s  0.409B tok
+  step    790/19080  loss 5.0456  lr 6.00e-04  11.79s/step  44k tok/s  0.415B tok
+       [eval] val 5.0323  ppl 153.29  rowrank 1.27  cos 0.960 *
+  step    800/19080  loss 5.0828  lr 6.00e-04  11.82s/step  44k tok/s  0.420B tok
+  step    810/19080  loss 5.0073  lr 6.00e-04  11.81s/step  44k tok/s  0.425B tok
+       [best] 训练损失新低 5.0403 (20 步均值) → h16_10B_best.pt
+  step    820/19080  loss 4.9792  lr 6.00e-04  11.83s/step  44k tok/s  0.430B tok
+  step    830/19080  loss 4.9457  lr 6.00e-04  11.82s/step  44k tok/s  0.436B tok
+  step    840/19080  loss 4.9678  lr 6.00e-04  11.82s/step  44k tok/s  0.441B tok
+  step    850/19080  loss 4.9910  lr 6.00e-04  11.82s/step  44k tok/s  0.446B tok
+  step    860/19080  loss 4.9179  lr 6.00e-04  11.82s/step  44k tok/s  0.451B tok
+  step    870/19080  loss 4.8505  lr 6.00e-04  11.81s/step  44k tok/s  0.457B tok
+  step    880/19080  loss 4.8707  lr 6.00e-04  11.81s/step  44k tok/s  0.462B tok
+  step    890/19080  loss 4.8337  lr 6.00e-04  11.81s/step  44k tok/s  0.467B tok
+  step    900/19080  loss 4.8250  lr 6.00e-04  11.81s/step  44k tok/s  0.472B tok
+  step    910/19080  loss 4.7831  lr 6.00e-04  11.80s/step  44k tok/s  0.478B tok
+       [best] 训练损失新低 4.8016 (20 步均值) → h16_10B_best.pt
+  step    920/19080  loss 4.8416  lr 6.00e-04  11.82s/step  44k tok/s  0.483B tok
+  step    930/19080  loss 4.6845  lr 6.00e-04  11.81s/step  44k tok/s  0.488B tok
+  step    940/19080  loss 4.7254  lr 6.00e-04  11.81s/step  44k tok/s  0.493B tok
+  step    950/19080  loss 4.6598  lr 6.00e-04  11.81s/step  44k tok/s  0.499B tok
+  step    960/19080  loss 4.7495  lr 6.00e-04  11.81s/step  44k tok/s  0.504B tok
+  step    970/19080  loss 4.6804  lr 6.00e-04  11.80s/step  44k tok/s  0.509B tok
+  step    980/19080  loss 4.6174  lr 6.00e-04  11.80s/step  44k tok/s  0.514B tok
+  step    990/19080  loss 4.5747  lr 6.00e-04  11.80s/step  44k tok/s  0.520B tok
+       [eval] val 4.6279  ppl 102.29  rowrank 1.26  cos 0.960 *
+  step   1000/19080  loss 4.6304  lr 6.00e-04  11.82s/step  44k tok/s  0.525B tok
+  step   1010/19080  loss 4.5555  lr 6.00e-04  11.82s/step  44k tok/s  0.530B tok
+       [best] 训练损失新低 4.6063 (20 步均值) → h16_10B_best.pt
+  step   1020/19080  loss 4.5190  lr 6.00e-04  11.83s/step  44k tok/s  0.535B tok
+  step   1030/19080  loss 4.6000  lr 6.00e-04  11.83s/step  44k tok/s  0.541B tok
+  step   1040/19080  loss 4.5052  lr 5.99e-04  11.83s/step  44k tok/s  0.546B tok
+  step   1050/19080  loss 4.5549  lr 5.99e-04  11.82s/step  44k tok/s  0.551B tok
+  step   1060/19080  loss 4.4768  lr 5.99e-04  11.82s/step  44k tok/s  0.556B tok
+  step   1070/19080  loss 4.5079  lr 5.99e-04  11.82s/step  44k tok/s  0.562B tok
+  step   1080/19080  loss 4.4803  lr 5.99e-04  11.82s/step  44k tok/s  0.567B tok
+  step   1090/19080  loss 4.4084  lr 5.99e-04  11.82s/step  44k tok/s  0.572B tok
+  step   1100/19080  loss 4.4977  lr 5.99e-04  11.81s/step  44k tok/s  0.577B tok
+  step   1110/19080  loss 4.4626  lr 5.99e-04  11.81s/step  44k tok/s  0.582B tok
+       [best] 训练损失新低 4.4808 (20 步均值) → h16_10B_best.pt
+  step   1120/19080  loss 4.4955  lr 5.99e-04  11.82s/step  44k tok/s  0.588B tok
+  step   1130/19080  loss 4.4273  lr 5.99e-04  11.82s/step  44k tok/s  0.593B tok
+  step   1140/19080  loss 4.5058  lr 5.99e-04  11.82s/step  44k tok/s  0.598B tok
+  step   1150/19080  loss 4.4668  lr 5.99e-04  11.81s/step  44k tok/s  0.603B tok
+  step   1160/19080  loss 4.3821  lr 5.99e-04  11.81s/step  44k tok/s  0.609B tok
+  step   1170/19080  loss 4.3757  lr 5.99e-04  11.81s/step  44k tok/s  0.614B tok
+  step   1180/19080  loss 4.3883  lr 5.99e-04  11.81s/step  44k tok/s  0.619B tok
+  step   1190/19080  loss 4.3063  lr 5.99e-04  11.81s/step  44k tok/s  0.624B tok
+       [eval] val 4.3700  ppl 79.04  rowrank 1.30  cos 0.922 *
+  step   1200/19080  loss 4.4574  lr 5.99e-04  11.83s/step  44k tok/s  0.630B tok
+  step   1210/19080  loss 4.3638  lr 5.99e-04  11.82s/step  44k tok/s  0.635B tok
+       [best] 训练损失新低 4.3599 (20 步均值) → h16_10B_best.pt
+  step   1220/19080  loss 4.3466  lr 5.99e-04  11.83s/step  44k tok/s  0.640B tok
+  step   1230/19080  loss 4.3076  lr 5.99e-04  11.83s/step  44k tok/s  0.645B tok
+  step   1240/19080  loss 4.3036  lr 5.99e-04  11.83s/step  44k tok/s  0.651B tok
+  step   1250/19080  loss 4.3124  lr 5.99e-04  11.83s/step  44k tok/s  0.656B tok
+  step   1260/19080  loss 4.2633  lr 5.99e-04  11.82s/step  44k tok/s  0.661B tok
+  step   1270/19080  loss 4.2744  lr 5.99e-04  11.82s/step  44k tok/s  0.666B tok
+  step   1280/19080  loss 4.3182  lr 5.99e-04  11.82s/step  44k tok/s  0.672B tok
+  step   1290/19080  loss 4.3702  lr 5.98e-04  11.82s/step  44k tok/s  0.677B tok
+  step   1300/19080  loss 4.3347  lr 5.98e-04  11.82s/step  44k tok/s  0.682B tok
+  step   1310/19080  loss 4.2627  lr 5.98e-04  11.81s/step  44k tok/s  0.687B tok
+       [best] 训练损失新低 4.2836 (20 步均值) → h16_10B_best.pt
+  step   1320/19080  loss 4.2580  lr 5.98e-04  11.82s/step  44k tok/s  0.693B tok
+  step   1330/19080  loss 4.3033  lr 5.98e-04  11.82s/step  44k tok/s  0.698B tok
+  step   1340/19080  loss 4.2786  lr 5.98e-04  11.82s/step  44k tok/s  0.703B tok
+  step   1350/19080  loss 4.2415  lr 5.98e-04  11.82s/step  44k tok/s  0.708B tok
+  step   1360/19080  loss 4.2602  lr 5.98e-04  11.82s/step  44k tok/s  0.714B tok
+  step   1370/19080  loss 4.2628  lr 5.98e-04  11.81s/step  44k tok/s  0.719B tok
+  step   1380/19080  loss 4.2811  lr 5.98e-04  11.81s/step  44k tok/s  0.724B tok
+  step   1390/19080  loss 4.2858  lr 5.98e-04  11.81s/step  44k tok/s  0.729B tok
+       [eval] val 4.2270  ppl 68.51  rowrank 1.37  cos 0.891 *
+  step   1400/19080  loss 4.2313  lr 5.98e-04  11.83s/step  44k tok/s  0.735B tok
+  step   1410/19080  loss 4.2484  lr 5.98e-04  11.83s/step  44k tok/s  0.740B tok
+       [best] 训练损失新低 4.2178 (20 步均值) → h16_10B_best.pt
+  step   1420/19080  loss 4.1912  lr 5.98e-04  11.83s/step  44k tok/s  0.745B tok
+  step   1430/19080  loss 4.2094  lr 5.98e-04  11.83s/step  44k tok/s  0.750B tok
+  step   1440/19080  loss 4.1438  lr 5.98e-04  11.83s/step  44k tok/s  0.755B tok
+  step   1450/19080  loss 4.2389  lr 5.98e-04  11.83s/step  44k tok/s  0.761B tok
+  step   1460/19080  loss 4.1539  lr 5.97e-04  11.83s/step  44k tok/s  0.766B tok
+  step   1470/19080  loss 4.1951  lr 5.97e-04  11.82s/step  44k tok/s  0.771B tok
+  step   1480/19080  loss 4.1787  lr 5.97e-04  11.82s/step  44k tok/s  0.776B tok
+  step   1490/19080  loss 4.1582  lr 5.97e-04  11.82s/step  44k tok/s  0.782B tok
+  step   1500/19080  loss 4.1354  lr 5.97e-04  11.82s/step  44k tok/s  0.787B tok
+  step   1510/19080  loss 4.1785  lr 5.97e-04  11.82s/step  44k tok/s  0.792B tok
+       [best] 训练损失新低 4.1382 (20 步均值) → h16_10B_best.pt
+  step   1520/19080  loss 4.1842  lr 5.97e-04  11.82s/step  44k tok/s  0.797B tok
+  step   1530/19080  loss 4.1930  lr 5.97e-04  11.82s/step  44k tok/s  0.803B tok
+  step   1540/19080  loss 4.1345  lr 5.97e-04  11.82s/step  44k tok/s  0.808B tok
+  step   1550/19080  loss 4.1698  lr 5.97e-04  11.82s/step  44k tok/s  0.813B tok
+  step   1560/19080  loss 4.1318  lr 5.97e-04  11.82s/step  44k tok/s  0.818B tok
+  step   1570/19080  loss 4.1247  lr 5.97e-04  11.82s/step  44k tok/s  0.824B tok
+  step   1580/19080  loss 4.1218  lr 5.97e-04  11.82s/step  44k tok/s  0.829B tok
+  step   1590/19080  loss 4.0807  lr 5.97e-04  11.81s/step  44k tok/s  0.834B tok
+       [eval] val 4.1115  ppl 61.04  rowrank 1.44  cos 0.844 *
+  step   1600/19080  loss 4.0713  lr 5.96e-04  11.83s/step  44k tok/s  0.839B tok
+  step   1610/19080  loss 4.1642  lr 5.96e-04  11.83s/step  44k tok/s  0.845B tok
+       [best] 训练损失新低 4.1156 (20 步均值) → h16_10B_best.pt
+  step   1620/19080  loss 4.1486  lr 5.96e-04  11.83s/step  44k tok/s  0.850B tok
+  step   1630/19080  loss 4.1013  lr 5.96e-04  11.83s/step  44k tok/s  0.855B tok
+  step   1640/19080  loss 4.0983  lr 5.96e-04  11.83s/step  44k tok/s  0.860B tok
+  step   1650/19080  loss 4.0408  lr 5.96e-04  11.83s/step  44k tok/s  0.866B tok
+  step   1660/19080  loss 4.0859  lr 5.96e-04  11.83s/step  44k tok/s  0.871B tok
+  step   1670/19080  loss 4.0947  lr 5.96e-04  11.83s/step  44k tok/s  0.876B tok
+  step   1680/19080  loss 4.0770  lr 5.96e-04  11.83s/step  44k tok/s  0.881B tok
+  step   1690/19080  loss 4.0844  lr 5.96e-04  11.82s/step  44k tok/s  0.887B tok
+  step   1700/19080  loss 4.1096  lr 5.96e-04  11.82s/step  44k tok/s  0.892B tok
+  step   1710/19080  loss 4.0457  lr 5.96e-04  11.82s/step  44k tok/s  0.897B tok
+       [best] 训练损失新低 4.0764 (20 步均值) → h16_10B_best.pt
+  step   1720/19080  loss 4.0325  lr 5.95e-04  11.83s/step  44k tok/s  0.902B tok
+  step   1730/19080  loss 4.1062  lr 5.95e-04  11.83s/step  44k tok/s  0.908B tok
+  step   1740/19080  loss 4.1372  lr 5.95e-04  11.82s/step  44k tok/s  0.913B tok
+  step   1750/19080  loss 4.0689  lr 5.95e-04  11.82s/step  44k tok/s  0.918B tok
+  step   1760/19080  loss 4.0212  lr 5.95e-04  11.82s/step  44k tok/s  0.923B tok
+  step   1770/19080  loss 4.0427  lr 5.95e-04  11.82s/step  44k tok/s  0.929B tok
+  step   1780/19080  loss 4.0908  lr 5.95e-04  11.82s/step  44k tok/s  0.934B tok
+  step   1790/19080  loss 3.9609  lr 5.95e-04  11.82s/step  44k tok/s  0.939B tok
+       [eval] val 4.0303  ppl 56.28  rowrank 1.49  cos 0.820 *
+  step   1800/19080  loss 4.0786  lr 5.95e-04  11.83s/step  44k tok/s  0.944B tok
+  step   1810/19080  loss 4.0267  lr 5.95e-04  11.83s/step  44k tok/s  0.949B tok
+       [best] 训练损失新低 4.0474 (20 步均值) → h16_10B_best.pt
+  step   1820/19080  loss 3.9849  lr 5.95e-04  11.84s/step  44k tok/s  0.955B tok
+  step   1830/19080  loss 4.0332  lr 5.94e-04  11.83s/step  44k tok/s  0.960B tok
+  step   1840/19080  loss 4.0077  lr 5.94e-04  11.83s/step  44k tok/s  0.965B tok
+  step   1850/19080  loss 3.9789  lr 5.94e-04  11.83s/step  44k tok/s  0.970B tok
+  step   1860/19080  loss 4.0164  lr 5.94e-04  11.83s/step  44k tok/s  0.976B tok
+  step   1870/19080  loss 4.0199  lr 5.94e-04  11.83s/step  44k tok/s  0.981B tok
+  step   1880/19080  loss 4.0655  lr 5.94e-04  11.83s/step  44k tok/s  0.986B tok
+  step   1890/19080  loss 4.0300  lr 5.94e-04  11.83s/step  44k tok/s  0.991B tok
+  step   1900/19080  loss 3.9720  lr 5.94e-04  11.83s/step  44k tok/s  0.997B tok
+  step   1910/19080  loss 4.0371  lr 5.94e-04  11.82s/step  44k tok/s  1.002B tok
+       [best] 训练损失新低 3.9913 (20 步均值) → h16_10B_best.pt
+  step   1920/19080  loss 4.1400  lr 5.94e-04  11.83s/step  44k tok/s  1.007B tok
+  step   1930/19080  loss 4.0089  lr 5.93e-04  11.83s/step  44k tok/s  1.012B tok
+  step   1940/19080  loss 4.0144  lr 5.93e-04  11.83s/step  44k tok/s  1.018B tok
+  step   1950/19080  loss 3.9556  lr 5.93e-04  11.83s/step  44k tok/s  1.023B tok
+  step   1960/19080  loss 3.9332  lr 5.93e-04  11.83s/step  44k tok/s  1.028B tok
+  step   1970/19080  loss 3.9675  lr 5.93e-04  11.82s/step  44k tok/s  1.033B tok
+  step   1980/19080  loss 3.9126  lr 5.93e-04  11.82s/step  44k tok/s  1.039B tok
+  step   1990/19080  loss 3.9481  lr 5.93e-04  11.82s/step  44k tok/s  1.044B tok
+       [eval] val 3.9722  ppl 53.10  rowrank 1.53  cos 0.789 *
+  step   2000/19080  loss 4.0961  lr 5.93e-04  11.83s/step  44k tok/s  1.049B tok
+  step   2010/19080  loss 4.0773  lr 5.93e-04  11.83s/step  44k tok/s  1.054B tok
+       [best] 训练损失新低 3.9871 (20 步均值) → h16_10B_best.pt
+  step   2020/19080  loss 3.9725  lr 5.92e-04  11.84s/step  44k tok/s  1.060B tok
+  step   2030/19080  loss 3.9058  lr 5.92e-04  11.84s/step  44k tok/s  1.065B tok
+  step   2040/19080  loss 3.9554  lr 5.92e-04  11.84s/step  44k tok/s  1.070B tok
+  step   2050/19080  loss 3.9938  lr 5.92e-04  11.83s/step  44k tok/s  1.075B tok
+  step   2060/19080  loss 3.9439  lr 5.92e-04  11.83s/step  44k tok/s  1.081B tok
+  step   2070/19080  loss 3.9673  lr 5.92e-04  11.83s/step  44k tok/s  1.086B tok
+  step   2080/19080  loss 4.0012  lr 5.92e-04  11.83s/step  44k tok/s  1.091B tok
+  step   2090/19080  loss 3.9199  lr 5.92e-04  11.83s/step  44k tok/s  1.096B tok
+  step   2100/19080  loss 3.8874  lr 5.91e-04  11.83s/step  44k tok/s  1.102B tok
+  step   2110/19080  loss 3.8932  lr 5.91e-04  11.83s/step  44k tok/s  1.107B tok
+       [best] 训练损失新低 3.9390 (20 步均值) → h16_10B_best.pt
+  step   2120/19080  loss 3.8823  lr 5.91e-04  11.83s/step  44k tok/s  1.112B tok
+  step   2130/19080  loss 3.9119  lr 5.91e-04  11.83s/step  44k tok/s  1.117B tok
+  step   2140/19080  loss 3.8893  lr 5.91e-04  11.83s/step  44k tok/s  1.123B tok
+  step   2150/19080  loss 3.8951  lr 5.91e-04  11.83s/step  44k tok/s  1.128B tok
+  step   2160/19080  loss 3.9750  lr 5.91e-04  11.83s/step  44k tok/s  1.133B tok
+  step   2170/19080  loss 4.0167  lr 5.91e-04  11.83s/step  44k tok/s  1.138B tok
+  step   2180/19080  loss 3.9433  lr 5.90e-04  11.83s/step  44k tok/s  1.143B tok
+  step   2190/19080  loss 3.8904  lr 5.90e-04  11.82s/step  44k tok/s  1.149B tok
+       [eval] val 3.9217  ppl 50.49  rowrank 1.56  cos 0.771 *
+  step   2200/19080  loss 3.9263  lr 5.90e-04  11.83s/step  44k tok/s  1.154B tok
+  step   2210/19080  loss 3.9730  lr 5.90e-04  11.83s/step  44k tok/s  1.159B tok
+       [best] 训练损失新低 3.9302 (20 步均值) → h16_10B_best.pt
+  step   2220/19080  loss 3.8712  lr 5.90e-04  11.84s/step  44k tok/s  1.164B tok
+  step   2230/19080  loss 3.9242  lr 5.90e-04  11.84s/step  44k tok/s  1.170B tok
+  step   2240/19080  loss 3.8909  lr 5.90e-04  11.84s/step  44k tok/s  1.175B tok
+  step   2250/19080  loss 3.9175  lr 5.90e-04  11.84s/step  44k tok/s  1.180B tok
+  step   2260/19080  loss 3.8338  lr 5.89e-04  11.83s/step  44k tok/s  1.185B tok
+  step   2270/19080  loss 3.8755  lr 5.89e-04  11.83s/step  44k tok/s  1.191B tok
+  step   2280/19080  loss 3.8328  lr 5.89e-04  11.83s/step  44k tok/s  1.196B tok
+  step   2290/19080  loss 3.8763  lr 5.89e-04  11.83s/step  44k tok/s  1.201B tok
+  step   2300/19080  loss 3.8716  lr 5.89e-04  11.83s/step  44k tok/s  1.206B tok
+  step   2310/19080  loss 3.8655  lr 5.89e-04  11.83s/step  44k tok/s  1.212B tok
+       [best] 训练损失新低 3.8895 (20 步均值) → h16_10B_best.pt
+  step   2320/19080  loss 3.9073  lr 5.89e-04  11.83s/step  44k tok/s  1.217B tok
+  step   2330/19080  loss 3.9020  lr 5.88e-04  11.83s/step  44k tok/s  1.222B tok
+  step   2340/19080  loss 3.8772  lr 5.88e-04  11.83s/step  44k tok/s  1.227B tok
+  step   2350/19080  loss 3.9051  lr 5.88e-04  11.83s/step  44k tok/s  1.233B tok
+  step   2360/19080  loss 3.8812  lr 5.88e-04  11.83s/step  44k tok/s  1.238B tok
+  step   2370/19080  loss 3.8714  lr 5.88e-04  11.83s/step  44k tok/s  1.243B tok
+  step   2380/19080  loss 3.9237  lr 5.88e-04  11.83s/step  44k tok/s  1.248B tok
+  step   2390/19080  loss 3.8870  lr 5.88e-04  11.83s/step  44k tok/s  1.254B tok
+       [eval] val 3.8768  ppl 48.27  rowrank 1.60  cos 0.742 *
+  step   2400/19080  loss 3.8186  lr 5.87e-04  11.84s/step  44k tok/s  1.259B tok
+  step   2410/19080  loss 3.8914  lr 5.87e-04  11.83s/step  44k tok/s  1.264B tok
+       [best] 训练损失新低 3.8725 (20 步均值) → h16_10B_best.pt
+  step   2420/19080  loss 3.8660  lr 5.87e-04  11.84s/step  44k tok/s  1.269B tok
+  step   2430/19080  loss 3.9054  lr 5.87e-04  11.84s/step  44k tok/s  1.275B tok
+  step   2440/19080  loss 3.8868  lr 5.87e-04  11.84s/step  44k tok/s  1.280B tok
+  step   2450/19080  loss 3.8905  lr 5.87e-04  11.84s/step  44k tok/s  1.285B tok
+  step   2460/19080  loss 3.9339  lr 5.87e-04  11.84s/step  44k tok/s  1.290B tok
+  step   2470/19080  loss 3.9201  lr 5.86e-04  11.83s/step  44k tok/s  1.296B tok
+  step   2480/19080  loss 3.8862  lr 5.86e-04  11.83s/step  44k tok/s  1.301B tok
+  step   2490/19080  loss 3.9131  lr 5.86e-04  11.83s/step  44k tok/s  1.306B tok
+  step   2500/19080  loss 3.8968  lr 5.86e-04  11.83s/step  44k tok/s  1.311B tok
+  step   2510/19080  loss 3.8240  lr 5.86e-04  11.83s/step  44k tok/s  1.316B tok
+       [best] 训练损失新低 3.8681 (20 步均值) → h16_10B_best.pt
+  step   2520/19080  loss 3.8957  lr 5.86e-04  11.83s/step  44k tok/s  1.322B tok
+  step   2530/19080  loss 3.8589  lr 5.85e-04  11.83s/step  44k tok/s  1.327B tok
+  step   2540/19080  loss 3.8362  lr 5.85e-04  11.83s/step  44k tok/s  1.332B tok
+  step   2550/19080  loss 3.8981  lr 5.85e-04  11.83s/step  44k tok/s  1.337B tok
+  step   2560/19080  loss 3.8175  lr 5.85e-04  11.83s/step  44k tok/s  1.343B tok
+  step   2570/19080  loss 3.8365  lr 5.85e-04  11.83s/step  44k tok/s  1.348B tok
+  step   2580/19080  loss 3.8832  lr 5.85e-04  11.83s/step  44k tok/s  1.353B tok
+  step   2590/19080  loss 3.8320  lr 5.84e-04  11.83s/step  44k tok/s  1.358B tok
+       [eval] val 3.8446  ppl 46.74  rowrank 1.62  cos 0.725 *
+  step   2600/19080  loss 3.9045  lr 5.84e-04  11.84s/step  44k tok/s  1.364B tok
+  step   2610/19080  loss 3.8259  lr 5.84e-04  11.84s/step  44k tok/s  1.369B tok
+       [best] 训练损失新低 3.8450 (20 步均值) → h16_10B_best.pt
+  step   2620/19080  loss 3.8166  lr 5.84e-04  11.84s/step  44k tok/s  1.374B tok
+  step   2630/19080  loss 3.8469  lr 5.84e-04  11.84s/step  44k tok/s  1.379B tok
+  step   2640/19080  loss 3.8129  lr 5.84e-04  11.84s/step  44k tok/s  1.385B tok
+  step   2650/19080  loss 3.7738  lr 5.83e-04  11.84s/step  44k tok/s  1.390B tok
+  step   2660/19080  loss 3.8249  lr 5.83e-04  11.84s/step  44k tok/s  1.395B tok
+  step   2670/19080  loss 3.8571  lr 5.83e-04  11.84s/step  44k tok/s  1.400B tok
+  step   2680/19080  loss 3.8148  lr 5.83e-04  11.83s/step  44k tok/s  1.406B tok
+  step   2690/19080  loss 3.8148  lr 5.83e-04  11.83s/step  44k tok/s  1.411B tok
+  step   2700/19080  loss 3.8413  lr 5.83e-04  11.83s/step  44k tok/s  1.416B tok
+  step   2710/19080  loss 3.8399  lr 5.82e-04  11.83s/step  44k tok/s  1.421B tok
+       [best] 训练损失新低 3.8358 (20 步均值) → h16_10B_best.pt
+  step   2720/19080  loss 3.8638  lr 5.82e-04  11.84s/step  44k tok/s  1.427B tok
+  step   2730/19080  loss 3.8837  lr 5.82e-04  11.83s/step  44k tok/s  1.432B tok
+  step   2740/19080  loss 3.8281  lr 5.82e-04  11.83s/step  44k tok/s  1.437B tok
+  step   2750/19080  loss 3.8406  lr 5.82e-04  11.83s/step  44k tok/s  1.442B tok
+  step   2760/19080  loss 3.8528  lr 5.82e-04  11.83s/step  44k tok/s  1.448B tok
+  step   2770/19080  loss 3.8452  lr 5.81e-04  11.83s/step  44k tok/s  1.453B tok
+  step   2780/19080  loss 3.8660  lr 5.81e-04  11.83s/step  44k tok/s  1.458B tok
+  step   2790/19080  loss 3.7869  lr 5.81e-04  11.83s/step  44k tok/s  1.463B tok
+       [eval] val 3.8165  ppl 45.44  rowrank 1.63  cos 0.712 *
+  step   2800/19080  loss 3.7887  lr 5.81e-04  11.84s/step  44k tok/s  1.469B tok
+  step   2810/19080  loss 3.8784  lr 5.81e-04  11.84s/step  44k tok/s  1.474B tok
+       [best] 训练损失新低 3.8284 (20 步均值) → h16_10B_best.pt
+  step   2820/19080  loss 3.8426  lr 5.81e-04  11.84s/step  44k tok/s  1.479B tok
+  step   2830/19080  loss 3.8342  lr 5.80e-04  11.84s/step  44k tok/s  1.484B tok
+  step   2840/19080  loss 3.8514  lr 5.80e-04  11.84s/step  44k tok/s  1.490B tok
+  step   2850/19080  loss 3.8283  lr 5.80e-04  11.84s/step  44k tok/s  1.495B tok
+  step   2860/19080  loss 3.8121  lr 5.80e-04  11.84s/step  44k tok/s  1.500B tok
+  step   2870/19080  loss 3.7669  lr 5.80e-04  11.84s/step  44k tok/s  1.505B tok
+  step   2880/19080  loss 3.7952  lr 5.79e-04  11.84s/step  44k tok/s  1.510B tok
+  step   2890/19080  loss 3.7966  lr 5.79e-04  11.83s/step  44k tok/s  1.516B tok
+  step   2900/19080  loss 3.7706  lr 5.79e-04  11.83s/step  44k tok/s  1.521B tok
+  step   2910/19080  loss 3.8356  lr 5.79e-04  11.83s/step  44k tok/s  1.526B tok
+       [best] 训练损失新低 3.8247 (20 步均值) → h16_10B_best.pt
+  step   2920/19080  loss 3.8072  lr 5.79e-04  11.84s/step  44k tok/s  1.531B tok
+  step   2930/19080  loss 3.7431  lr 5.78e-04  11.84s/step  44k tok/s  1.537B tok
+  step   2940/19080  loss 3.8576  lr 5.78e-04  11.83s/step  44k tok/s  1.542B tok
+  step   2950/19080  loss 3.7750  lr 5.78e-04  11.83s/step  44k tok/s  1.547B tok
+  step   2960/19080  loss 3.7894  lr 5.78e-04  11.83s/step  44k tok/s  1.552B tok
+  step   2970/19080  loss 3.7829  lr 5.78e-04  11.83s/step  44k tok/s  1.558B tok
+  step   2980/19080  loss 3.7939  lr 5.78e-04  11.83s/step  44k tok/s  1.563B tok
+  step   2990/19080  loss 3.8234  lr 5.77e-04  11.83s/step  44k tok/s  1.568B tok
+       [eval] val 3.7899  ppl 44.25  rowrank 1.66  cos 0.697 *
+  step   3000/19080  loss 3.7931  lr 5.77e-04  11.84s/step  44k tok/s  1.573B tok
+  step   3010/19080  loss 3.8143  lr 5.77e-04  11.84s/step  44k tok/s  1.579B tok
+       [best] 训练损失新低 3.7883 (20 步均值) → h16_10B_best.pt
+  step   3020/19080  loss 3.8113  lr 5.77e-04  11.84s/step  44k tok/s  1.584B tok
+  step   3030/19080  loss 3.7866  lr 5.77e-04  11.84s/step  44k tok/s  1.589B tok
+  step   3040/19080  loss 3.6681  lr 5.76e-04  11.84s/step  44k tok/s  1.594B tok
+  step   3050/19080  loss 3.8014  lr 5.76e-04  11.84s/step  44k tok/s  1.600B tok
+  step   3060/19080  loss 3.7618  lr 5.76e-04  11.84s/step  44k tok/s  1.605B tok
+  step   3070/19080  loss 3.8130  lr 5.76e-04  11.84s/step  44k tok/s  1.610B tok
+  step   3080/19080  loss 3.8309  lr 5.76e-04  11.84s/step  44k tok/s  1.615B tok
+  step   3090/19080  loss 3.7266  lr 5.75e-04  11.84s/step  44k tok/s  1.621B tok
+  step   3100/19080  loss 3.7986  lr 5.75e-04  11.83s/step  44k tok/s  1.626B tok
+  step   3110/19080  loss 3.7769  lr 5.75e-04  11.83s/step  44k tok/s  1.631B tok
+       [best] 训练损失新低 3.7603 (20 步均值) → h16_10B_best.pt
+  step   3120/19080  loss 3.8039  lr 5.75e-04  11.84s/step  44k tok/s  1.636B tok
+  step   3130/19080  loss 3.7211  lr 5.74e-04  11.84s/step  44k tok/s  1.642B tok
+  step   3140/19080  loss 3.7457  lr 5.74e-04  11.84s/step  44k tok/s  1.647B tok
+  step   3150/19080  loss 3.8098  lr 5.74e-04  11.83s/step  44k tok/s  1.652B tok
+  step   3160/19080  loss 3.6945  lr 5.74e-04  11.83s/step  44k tok/s  1.657B tok
+  step   3170/19080  loss 3.7633  lr 5.74e-04  11.83s/step  44k tok/s  1.663B tok
+  step   3180/19080  loss 3.7519  lr 5.73e-04  11.83s/step  44k tok/s  1.668B tok
+  step   3190/19080  loss 3.7678  lr 5.73e-04  11.83s/step  44k tok/s  1.673B tok
+       [eval] val 3.7625  ppl 43.06  rowrank 1.67  cos 0.685 *
+  step   3200/19080  loss 3.7712  lr 5.73e-04  11.84s/step  44k tok/s  1.678B tok
+  step   3210/19080  loss 3.7446  lr 5.73e-04  11.84s/step  44k tok/s  1.683B tok
+  step   3220/19080  loss 3.7505  lr 5.73e-04  11.84s/step  44k tok/s  1.689B tok
+       [best] 训练损失新低 3.7544 (20 步均值) → h16_10B_best.pt
+  step   3230/19080  loss 3.8180  lr 5.72e-04  11.84s/step  44k tok/s  1.694B tok
+  step   3240/19080  loss 3.6868  lr 5.72e-04  11.84s/step  44k tok/s  1.699B tok
+  step   3250/19080  loss 3.7068  lr 5.72e-04  11.84s/step  44k tok/s  1.704B tok
+  step   3260/19080  loss 3.6892  lr 5.72e-04  11.84s/step  44k tok/s  1.710B tok
+  step   3270/19080  loss 3.7749  lr 5.72e-04  11.84s/step  44k tok/s  1.715B tok
+  step   3280/19080  loss 3.7635  lr 5.71e-04  11.84s/step  44k tok/s  1.720B tok
+  step   3290/19080  loss 3.7408  lr 5.71e-04  11.84s/step  44k tok/s  1.725B tok
+  step   3300/19080  loss 3.7689  lr 5.71e-04  11.84s/step  44k tok/s  1.731B tok
+  step   3310/19080  loss 3.7803  lr 5.71e-04  11.83s/step  44k tok/s  1.736B tok
+  step   3320/19080  loss 3.7195  lr 5.70e-04  11.83s/step  44k tok/s  1.741B tok
+  step   3330/19080  loss 3.7398  lr 5.70e-04  11.83s/step  44k tok/s  1.746B tok
+  step   3340/19080  loss 3.7219  lr 5.70e-04  11.83s/step  44k tok/s  1.752B tok
+       [best] 训练损失新低 3.7510 (20 步均值) → h16_10B_best.pt
+  step   3350/19080  loss 3.7514  lr 5.70e-04  11.84s/step  44k tok/s  1.757B tok
+  step   3360/19080  loss 3.7605  lr 5.70e-04  11.83s/step  44k tok/s  1.762B tok
+  step   3370/19080  loss 3.7334  lr 5.69e-04  11.83s/step  44k tok/s  1.767B tok
+  step   3380/19080  loss 3.8046  lr 5.69e-04  11.83s/step  44k tok/s  1.773B tok
+  step   3390/19080  loss 3.8870  lr 5.69e-04  11.83s/step  44k tok/s  1.778B tok
+       [eval] val 3.7534  ppl 42.67  rowrank 1.68  cos 0.662 *
+  step   3400/19080  loss 3.7107  lr 5.69e-04  11.84s/step  44k tok/s  1.783B tok
+  step   3410/19080  loss 3.6536  lr 5.68e-04  11.84s/step  44k tok/s  1.788B tok
+  step   3420/19080  loss 3.7380  lr 5.68e-04  11.84s/step  44k tok/s  1.794B tok
+  step   3430/19080  loss 3.7373  lr 5.68e-04  11.84s/step  44k tok/s  1.799B tok
+  step   3440/19080  loss 3.6982  lr 5.68e-04  11.84s/step  44k tok/s  1.804B tok
+       [best] 训练损失新低 3.7366 (20 步均值) → h16_10B_best.pt
+  step   3450/19080  loss 3.7418  lr 5.67e-04  11.84s/step  44k tok/s  1.809B tok
+  step   3460/19080  loss 3.7392  lr 5.67e-04  11.84s/step  44k tok/s  1.815B tok
+  step   3470/19080  loss 3.7510  lr 5.67e-04  11.84s/step  44k tok/s  1.820B tok
+  step   3480/19080  loss 3.7622  lr 5.67e-04  11.84s/step  44k tok/s  1.825B tok
+  step   3490/19080  loss 3.7649  lr 5.67e-04  11.84s/step  44k tok/s  1.830B tok
+  step   3500/19080  loss 3.6823  lr 5.66e-04  11.84s/step  44k tok/s  1.836B tok
+  step   3510/19080  loss 3.7536  lr 5.66e-04  11.84s/step  44k tok/s  1.841B tok
+  step   3520/19080  loss 3.7353  lr 5.66e-04  11.83s/step  44k tok/s  1.846B tok
+  step   3530/19080  loss 3.7425  lr 5.66e-04  11.83s/step  44k tok/s  1.851B tok
+  step   3540/19080  loss 3.6591  lr 5.65e-04  11.83s/step  44k tok/s  1.857B tok
+       [best] 训练损失新低 3.7278 (20 步均值) → h16_10B_best.pt
+  step   3550/19080  loss 3.7474  lr 5.65e-04  11.84s/step  44k tok/s  1.862B tok
+  step   3560/19080  loss 3.6625  lr 5.65e-04  11.84s/step  44k tok/s  1.867B tok
+  step   3570/19080  loss 3.7818  lr 5.65e-04  11.83s/step  44k tok/s  1.872B tok
+  step   3580/19080  loss 3.6703  lr 5.64e-04  11.83s/step  44k tok/s  1.877B tok
+  step   3590/19080  loss 3.7434  lr 5.64e-04  11.83s/step  44k tok/s  1.883B tok
+       [eval] val 3.7257  ppl 41.50  rowrank 1.68  cos 0.665 *
+  step   3600/19080  loss 3.7726  lr 5.64e-04  11.84s/step  44k tok/s  1.888B tok
+  step   3610/19080  loss 3.7408  lr 5.64e-04  11.84s/step  44k tok/s  1.893B tok
+  step   3620/19080  loss 3.7530  lr 5.63e-04  11.84s/step  44k tok/s  1.898B tok
+  step   3630/19080  loss 3.8180  lr 5.63e-04  11.84s/step  44k tok/s  1.904B tok
+  step   3640/19080  loss 3.7654  lr 5.63e-04  11.84s/step  44k tok/s  1.909B tok
+  step   3650/19080  loss 3.7253  lr 5.63e-04  11.84s/step  44k tok/s  1.914B tok
+  step   3660/19080  loss 3.7255  lr 5.62e-04  11.84s/step  44k tok/s  1.919B tok
+       [best] 训练损失新低 3.7228 (20 步均值) → h16_10B_best.pt
+  step   3670/19080  loss 3.6879  lr 5.62e-04  11.84s/step  44k tok/s  1.925B tok
+  step   3680/19080  loss 3.6387  lr 5.62e-04  11.84s/step  44k tok/s  1.930B tok
+  step   3690/19080  loss 3.6867  lr 5.62e-04  11.84s/step  44k tok/s  1.935B tok
+  step   3700/19080  loss 3.6589  lr 5.61e-04  11.84s/step  44k tok/s  1.940B tok
+  step   3710/19080  loss 3.6352  lr 5.61e-04  11.84s/step  44k tok/s  1.946B tok
+  step   3720/19080  loss 3.7012  lr 5.61e-04  11.83s/step  44k tok/s  1.951B tok
+  step   3730/19080  loss 3.6770  lr 5.61e-04  11.83s/step  44k tok/s  1.956B tok
+  step   3740/19080  loss 3.7051  lr 5.60e-04  11.83s/step  44k tok/s  1.961B tok
+  step   3750/19080  loss 3.7688  lr 5.60e-04  11.83s/step  44k tok/s  1.967B tok
+  step   3760/19080  loss 3.6825  lr 5.60e-04  11.83s/step  44k tok/s  1.972B tok
+       [best] 训练损失新低 3.7210 (20 步均值) → h16_10B_best.pt
+  step   3770/19080  loss 3.9858  lr 5.60e-04  11.83s/step  44k tok/s  1.977B tok
+  step   3780/19080  loss 3.6751  lr 5.59e-04  11.83s/step  44k tok/s  1.982B tok
+  step   3790/19080  loss 3.6183  lr 5.59e-04  11.83s/step  44k tok/s  1.988B tok
+       [eval] val 3.7099  ppl 40.85  rowrank 1.69  cos 0.656 *
+  step   3800/19080  loss 3.7124  lr 5.59e-04  11.84s/step  44k tok/s  1.993B tok
+  step   3810/19080  loss 3.7293  lr 5.59e-04  11.84s/step  44k tok/s  1.998B tok
+  step   3820/19080  loss 3.7219  lr 5.58e-04  11.84s/step  44k tok/s  2.003B tok
+  step   3830/19080  loss 3.6742  lr 5.58e-04  11.84s/step  44k tok/s  2.009B tok
+  step   3840/19080  loss 3.7285  lr 5.58e-04  11.84s/step  44k tok/s  2.014B tok
+  step   3850/19080  loss 3.6859  lr 5.58e-04  11.84s/step  44k tok/s  2.019B tok
+  step   3860/19080  loss 3.6726  lr 5.57e-04  11.84s/step  44k tok/s  2.024B tok
+       [best] 训练损失新低 3.7180 (20 步均值) → h16_10B_best.pt
+  step   3870/19080  loss 3.6801  lr 5.57e-04  11.84s/step  44k tok/s  2.030B tok
+  step   3880/19080  loss 3.7528  lr 5.57e-04  11.84s/step  44k tok/s  2.035B tok
+  step   3890/19080  loss 3.6771  lr 5.56e-04  11.84s/step  44k tok/s  2.040B tok
+  step   3900/19080  loss 3.7647  lr 5.56e-04  11.84s/step  44k tok/s  2.045B tok
+  step   3910/19080  loss 3.6835  lr 5.56e-04  11.84s/step  44k tok/s  2.050B tok
+  step   3920/19080  loss 3.7006  lr 5.56e-04  11.84s/step  44k tok/s  2.056B tok
+  step   3930/19080  loss 3.8037  lr 5.55e-04  11.83s/step  44k tok/s  2.061B tok
+  step   3940/19080  loss 3.7472  lr 5.55e-04  11.83s/step  44k tok/s  2.066B tok
+  step   3950/19080  loss 3.7666  lr 5.55e-04  11.83s/step  44k tok/s  2.071B tok
+  step   3960/19080  loss 3.7480  lr 5.55e-04  11.83s/step  44k tok/s  2.077B tok
+       [best] 训练损失新低 3.7030 (20 步均值) → h16_10B_best.pt
+  step   3970/19080  loss 3.6448  lr 5.54e-04  11.84s/step  44k tok/s  2.082B tok
+  step   3980/19080  loss 3.6814  lr 5.54e-04  11.83s/step  44k tok/s  2.087B tok
+  step   3990/19080  loss 3.7262  lr 5.54e-04  11.83s/step  44k tok/s  2.092B tok
+       [eval] val 3.6926  ppl 40.15  rowrank 1.71  cos 0.633 *
+  step   4000/19080  loss 3.7511  lr 5.54e-04  11.84s/step  44k tok/s  2.098B tok
+  step   4010/19080  loss 3.7094  lr 5.53e-04  11.84s/step  44k tok/s  2.103B tok
+  step   4020/19080  loss 3.6657  lr 5.53e-04  11.84s/step  44k tok/s  2.108B tok
+  step   4030/19080  loss 3.7582  lr 5.53e-04  11.84s/step  44k tok/s  2.113B tok
+  step   4040/19080  loss 3.6844  lr 5.52e-04  11.84s/step  44k tok/s  2.119B tok
+  step   4050/19080  loss 3.6533  lr 5.52e-04  11.84s/step  44k tok/s  2.124B tok
+  step   4060/19080  loss 3.7387  lr 5.52e-04  11.84s/step  44k tok/s  2.129B tok
+       [best] 训练损失新低 3.7016 (20 步均值) → h16_10B_best.pt
+  step   4070/19080  loss 3.7377  lr 5.52e-04  11.84s/step  44k tok/s  2.134B tok
+  step   4080/19080  loss 3.7273  lr 5.51e-04  11.84s/step  44k tok/s  2.140B tok
+  step   4090/19080  loss 3.6871  lr 5.51e-04  11.84s/step  44k tok/s  2.145B tok
+  step   4100/19080  loss 3.6719  lr 5.51e-04  11.84s/step  44k tok/s  2.150B tok
+  step   4110/19080  loss 3.7150  lr 5.50e-04  11.84s/step  44k tok/s  2.155B tok
+  step   4120/19080  loss 3.7533  lr 5.50e-04  11.84s/step  44k tok/s  2.161B tok
+  step   4130/19080  loss 3.7437  lr 5.50e-04  11.84s/step  44k tok/s  2.166B tok
+  step   4140/19080  loss 3.7065  lr 5.50e-04  11.83s/step  44k tok/s  2.171B tok
+  step   4150/19080  loss 3.7431  lr 5.49e-04  11.83s/step  44k tok/s  2.176B tok
+  step   4160/19080  loss 3.6082  lr 5.49e-04  11.83s/step  44k tok/s  2.182B tok
+       [best] 训练损失新低 3.6827 (20 步均值) → h16_10B_best.pt
+  step   4170/19080  loss 3.7083  lr 5.49e-04  11.84s/step  44k tok/s  2.187B tok
+  step   4180/19080  loss 3.6448  lr 5.48e-04  11.84s/step  44k tok/s  2.192B tok
+  step   4190/19080  loss 3.6629  lr 5.48e-04  11.83s/step  44k tok/s  2.197B tok
+       [eval] val 3.6759  ppl 39.48  rowrank 1.71  cos 0.634 *
+  step   4200/19080  loss 3.7084  lr 5.48e-04  11.84s/step  44k tok/s  2.203B tok
+  step   4210/19080  loss 3.7468  lr 5.48e-04  11.84s/step  44k tok/s  2.208B tok
+  step   4220/19080  loss 3.7152  lr 5.47e-04  11.84s/step  44k tok/s  2.213B tok
+  step   4230/19080  loss 3.6727  lr 5.47e-04  11.84s/step  44k tok/s  2.218B tok
+  step   4240/19080  loss 3.7678  lr 5.47e-04  11.84s/step  44k tok/s  2.224B tok
+  step   4250/19080  loss 3.6797  lr 5.46e-04  11.84s/step  44k tok/s  2.229B tok
+  step   4260/19080  loss 3.6397  lr 5.46e-04  11.84s/step  44k tok/s  2.234B tok
+  step   4270/19080  loss 3.7520  lr 5.46e-04  11.84s/step  44k tok/s  2.239B tok
+  step   4280/19080  loss 3.6524  lr 5.46e-04  11.84s/step  44k tok/s  2.244B tok
+  step   4290/19080  loss 3.6846  lr 5.45e-04  11.83s/step  44k tok/s  2.250B tok
+       [best] 训练损失新低 3.6813 (20 步均值) → h16_10B_best.pt
+  step   4300/19080  loss 3.6642  lr 5.45e-04  11.84s/step  44k tok/s  2.255B tok
+  step   4310/19080  loss 3.6995  lr 5.45e-04  11.84s/step  44k tok/s  2.260B tok
+  step   4320/19080  loss 3.6465  lr 5.44e-04  11.84s/step  44k tok/s  2.265B tok
+  step   4330/19080  loss 3.6263  lr 5.44e-04  11.84s/step  44k tok/s  2.271B tok
+  step   4340/19080  loss 3.6875  lr 5.44e-04  11.84s/step  44k tok/s  2.276B tok
+  step   4350/19080  loss 3.7230  lr 5.43e-04  11.83s/step  44k tok/s  2.281B tok
+  step   4360/19080  loss 3.7143  lr 5.43e-04  11.83s/step  44k tok/s  2.286B tok
+  step   4370/19080  loss 3.5604  lr 5.43e-04  11.83s/step  44k tok/s  2.292B tok
+  step   4380/19080  loss 3.7403  lr 5.43e-04  11.83s/step  44k tok/s  2.297B tok
+  step   4390/19080  loss 3.6931  lr 5.42e-04  11.83s/step  44k tok/s  2.302B tok
+       [eval] val 3.6633  ppl 38.99  rowrank 1.73  cos 0.618 *
+       [best] 训练损失新低 3.6760 (20 步均值) → h16_10B_best.pt
+  step   4400/19080  loss 3.6457  lr 5.42e-04  11.84s/step  44k tok/s  2.307B tok
+  step   4410/19080  loss 3.6852  lr 5.42e-04  11.84s/step  44k tok/s  2.313B tok
+  step   4420/19080  loss 3.6774  lr 5.41e-04  11.84s/step  44k tok/s  2.318B tok
+  step   4430/19080  loss 3.6435  lr 5.41e-04  11.84s/step  44k tok/s  2.323B tok
+  step   4440/19080  loss 3.6922  lr 5.41e-04  11.84s/step  44k tok/s  2.328B tok
+  step   4450/19080  loss 3.6697  lr 5.40e-04  11.84s/step  44k tok/s  2.334B tok
+  step   4460/19080  loss 3.7208  lr 5.40e-04  11.84s/step  44k tok/s  2.339B tok
+  step   4470/19080  loss 3.6379  lr 5.40e-04  11.84s/step  44k tok/s  2.344B tok
+  step   4480/19080  loss 3.7074  lr 5.40e-04  11.84s/step  44k tok/s  2.349B tok
+  step   4490/19080  loss 3.5800  lr 5.39e-04  11.84s/step  44k tok/s  2.355B tok
+       [best] 训练损失新低 3.6698 (20 步均值) → h16_10B_best.pt
+  step   4500/19080  loss 3.6860  lr 5.39e-04  11.84s/step  44k tok/s  2.360B tok
+  step   4510/19080  loss 3.6499  lr 5.39e-04  11.84s/step  44k tok/s  2.365B tok
+  step   4520/19080  loss 3.6656  lr 5.38e-04  11.84s/step  44k tok/s  2.370B tok
+  step   4530/19080  loss 3.6394  lr 5.38e-04  11.84s/step  44k tok/s  2.376B tok
+  step   4540/19080  loss 3.6782  lr 5.38e-04  11.84s/step  44k tok/s  2.381B tok
+  step   4550/19080  loss 3.6393  lr 5.37e-04  11.83s/step  44k tok/s  2.386B tok
+  step   4560/19080  loss 3.6697  lr 5.37e-04  11.83s/step  44k tok/s  2.391B tok
+  step   4570/19080  loss 3.6079  lr 5.37e-04  11.83s/step  44k tok/s  2.397B tok
+  step   4580/19080  loss 3.6607  lr 5.36e-04  11.83s/step  44k tok/s  2.402B tok
+  step   4590/19080  loss 3.7541  lr 5.36e-04  11.83s/step  44k tok/s  2.407B tok
+       [eval] val 3.6514  ppl 38.53  rowrank 1.75  cos 0.594 *
+       [best] 训练损失新低 3.6634 (20 步均值) → h16_10B_best.pt
+  step   4600/19080  loss 3.6272  lr 5.36e-04  11.84s/step  44k tok/s  2.412B tok
+  step   4610/19080  loss 3.6437  lr 5.35e-04  11.84s/step  44k tok/s  2.417B tok
+  step   4620/19080  loss 3.6237  lr 5.35e-04  11.84s/step  44k tok/s  2.423B tok
+  step   4630/19080  loss 3.6785  lr 5.35e-04  11.84s/step  44k tok/s  2.428B tok
+  step   4640/19080  loss 3.6331  lr 5.35e-04  11.84s/step  44k tok/s  2.433B tok
+  step   4650/19080  loss 3.6995  lr 5.34e-04  11.84s/step  44k tok/s  2.438B tok
+  step   4660/19080  loss 3.6688  lr 5.34e-04  11.84s/step  44k tok/s  2.444B tok
+  step   4670/19080  loss 3.6424  lr 5.34e-04  11.84s/step  44k tok/s  2.449B tok
+  step   4680/19080  loss 3.6434  lr 5.33e-04  11.84s/step  44k tok/s  2.454B tok
+  step   4690/19080  loss 3.6933  lr 5.33e-04  11.84s/step  44k tok/s  2.459B tok
+       [best] 训练损失新低 3.6471 (20 步均值) → h16_10B_best.pt
+  step   4700/19080  loss 3.6785  lr 5.33e-04  11.84s/step  44k tok/s  2.465B tok
+  step   4710/19080  loss 3.6325  lr 5.32e-04  11.84s/step  44k tok/s  2.470B tok
+  step   4720/19080  loss 3.5904  lr 5.32e-04  11.84s/step  44k tok/s  2.475B tok
+  step   4730/19080  loss 3.6381  lr 5.32e-04  11.84s/step  44k tok/s  2.480B tok
+  step   4740/19080  loss 3.5592  lr 5.31e-04  11.84s/step  44k tok/s  2.486B tok
+  step   4750/19080  loss 3.6213  lr 5.31e-04  11.84s/step  44k tok/s  2.491B tok
+  step   4760/19080  loss 3.6265  lr 5.31e-04  11.84s/step  44k tok/s  2.496B tok
+  step   4770/19080  loss 3.6483  lr 5.30e-04  11.84s/step  44k tok/s  2.501B tok
+  step   4780/19080  loss 3.6435  lr 5.30e-04  11.83s/step  44k tok/s  2.507B tok
+  step   4790/19080  loss 3.6120  lr 5.30e-04  11.83s/step  44k tok/s  2.512B tok
+       [eval] val 3.6369  ppl 37.97  rowrank 1.75  cos 0.588 *
+       [best] 训练损失新低 3.6331 (20 步均值) → h16_10B_best.pt
+  step   4800/19080  loss 3.6549  lr 5.29e-04  11.84s/step  44k tok/s  2.517B tok
+  step   4810/19080  loss 3.6671  lr 5.29e-04  11.84s/step  44k tok/s  2.522B tok
+  step   4820/19080  loss 3.6092  lr 5.29e-04  11.84s/step  44k tok/s  2.528B tok
+  step   4830/19080  loss 3.6700  lr 5.28e-04  11.84s/step  44k tok/s  2.533B tok
+  step   4840/19080  loss 3.6420  lr 5.28e-04  11.84s/step  44k tok/s  2.538B tok
+  step   4850/19080  loss 3.5749  lr 5.28e-04  11.84s/step  44k tok/s  2.543B tok
+  step   4860/19080  loss 3.5888  lr 5.27e-04  11.84s/step  44k tok/s  2.549B tok
+  step   4870/19080  loss 3.5808  lr 5.27e-04  11.84s/step  44k tok/s  2.554B tok
+  step   4880/19080  loss 3.6229  lr 5.27e-04  11.84s/step  44k tok/s  2.559B tok
+  step   4890/19080  loss 3.6232  lr 5.26e-04  11.84s/step  44k tok/s  2.564B tok
+       [best] 训练损失新低 3.6153 (20 步均值) → h16_10B_best.pt
+  step   4900/19080  loss 3.6036  lr 5.26e-04  11.84s/step  44k tok/s  2.570B tok
+  step   4910/19080  loss 3.6189  lr 5.26e-04  11.84s/step  44k tok/s  2.575B tok
+  step   4920/19080  loss 3.5659  lr 5.25e-04  11.84s/step  44k tok/s  2.580B tok
+  step   4930/19080  loss 3.6381  lr 5.25e-04  11.84s/step  44k tok/s  2.585B tok
+  step   4940/19080  loss 3.5969  lr 5.25e-04  11.84s/step  44k tok/s  2.591B tok
+  step   4950/19080  loss 3.5253  lr 5.24e-04  11.84s/step  44k tok/s  2.596B tok
+  step   4960/19080  loss 3.6034  lr 5.24e-04  11.84s/step  44k tok/s  2.601B tok
+  step   4970/19080  loss 3.6536  lr 5.24e-04  11.84s/step  44k tok/s  2.606B tok
+  step   4980/19080  loss 3.6479  lr 5.23e-04  11.84s/step  44k tok/s  2.611B tok
+  step   4990/19080  loss 3.5943  lr 5.23e-04  11.83s/step  44k tok/s  2.617B tok
+       [eval] val 3.6296  ppl 37.70  rowrank 1.75  cos 0.595 *
+  step   5000/19080  loss 3.6049  lr 5.23e-04  11.84s/step  44k tok/s  2.622B tok
+  step   5010/19080  loss 3.5937  lr 5.22e-04  11.84s/step  44k tok/s  2.627B tok
+  step   5020/19080  loss 3.6043  lr 5.22e-04  11.84s/step  44k tok/s  2.632B tok
+  step   5030/19080  loss 3.5815  lr 5.22e-04  11.84s/step  44k tok/s  2.638B tok
+  step   5040/19080  loss 3.6317  lr 5.21e-04  11.84s/step  44k tok/s  2.643B tok
+  step   5050/19080  loss 3.6514  lr 5.21e-04  11.84s/step  44k tok/s  2.648B tok
+  step   5060/19080  loss 3.5855  lr 5.20e-04  11.84s/step  44k tok/s  2.653B tok
+       [best] 训练损失新低 3.6143 (20 步均值) → h16_10B_best.pt
+  step   5070/19080  loss 3.5794  lr 5.20e-04  11.84s/step  44k tok/s  2.659B tok
+  step   5080/19080  loss 3.6082  lr 5.20e-04  11.84s/step  44k tok/s  2.664B tok
+  step   5090/19080  loss 3.6100  lr 5.19e-04  11.84s/step  44k tok/s  2.669B tok
+  step   5100/19080  loss 3.5475  lr 5.19e-04  11.84s/step  44k tok/s  2.674B tok
+  step   5110/19080  loss 3.6842  lr 5.19e-04  11.84s/step  44k tok/s  2.680B tok
+  step   5120/19080  loss 3.5607  lr 5.18e-04  11.84s/step  44k tok/s  2.685B tok
+  step   5130/19080  loss 3.5990  lr 5.18e-04  11.84s/step  44k tok/s  2.690B tok
+  step   5140/19080  loss 3.6333  lr 5.18e-04  11.84s/step  44k tok/s  2.695B tok
+  step   5150/19080  loss 3.6335  lr 5.17e-04  11.83s/step  44k tok/s  2.701B tok
+  step   5160/19080  loss 3.6392  lr 5.17e-04  11.83s/step  44k tok/s  2.706B tok
+  step   5170/19080  loss 3.5988  lr 5.17e-04  11.83s/step  44k tok/s  2.711B tok
+  step   5180/19080  loss 3.6226  lr 5.16e-04  11.83s/step  44k tok/s  2.716B tok
+  step   5190/19080  loss 3.6123  lr 5.16e-04  11.83s/step  44k tok/s  2.722B tok
+       [best] 训练损失新低 3.6109 (20 步均值) → h16_10B_best.pt
+       [eval] val 3.6194  ppl 37.32  rowrank 1.75  cos 0.586 *
+  step   5200/19080  loss 3.6001  lr 5.16e-04  11.84s/step  44k tok/s  2.727B tok
+  step   5210/19080  loss 3.6412  lr 5.15e-04  11.84s/step  44k tok/s  2.732B tok
+  step   5220/19080  loss 3.6126  lr 5.15e-04  11.84s/step  44k tok/s  2.737B tok
+  step   5230/19080  loss 3.6125  lr 5.14e-04  11.84s/step  44k tok/s  2.743B tok
+  step   5240/19080  loss 3.6319  lr 5.14e-04  11.84s/step  44k tok/s  2.748B tok
+  step   5250/19080  loss 3.5481  lr 5.14e-04  11.84s/step  44k tok/s  2.753B tok
+  step   5260/19080  loss 3.6153  lr 5.13e-04  11.84s/step  44k tok/s  2.758B tok
+  step   5270/19080  loss 3.5632  lr 5.13e-04  11.84s/step  44k tok/s  2.764B tok
+  step   5280/19080  loss 3.6355  lr 5.13e-04  11.84s/step  44k tok/s  2.769B tok
+  step   5290/19080  loss 3.6164  lr 5.12e-04  11.84s/step  44k tok/s  2.774B tok
+       [best] 训练损失新低 3.6086 (20 步均值) → h16_10B_best.pt
+  step   5300/19080  loss 3.6033  lr 5.12e-04  11.84s/step  44k tok/s  2.779B tok
+  step   5310/19080  loss 3.6075  lr 5.12e-04  11.84s/step  44k tok/s  2.784B tok
+  step   5320/19080  loss 3.6137  lr 5.11e-04  11.84s/step  44k tok/s  2.790B tok
+  step   5330/19080  loss 3.5657  lr 5.11e-04  11.84s/step  44k tok/s  2.795B tok
+  step   5340/19080  loss 3.5726  lr 5.10e-04  11.84s/step  44k tok/s  2.800B tok
+  step   5350/19080  loss 3.5372  lr 5.10e-04  11.84s/step  44k tok/s  2.805B tok
+  step   5360/19080  loss 3.6570  lr 5.10e-04  11.83s/step  44k tok/s  2.811B tok
+  step   5370/19080  loss 3.6520  lr 5.09e-04  11.83s/step  44k tok/s  2.816B tok
+  step   5380/19080  loss 3.5961  lr 5.09e-04  11.83s/step  44k tok/s  2.821B tok
+  step   5390/19080  loss 3.6055  lr 5.09e-04  11.83s/step  44k tok/s  2.826B tok
+       [best] 训练损失新低 3.6007 (20 步均值) → h16_10B_best.pt
+       [eval] val 3.6122  ppl 37.05  rowrank 1.76  cos 0.571 *
+  step   5400/19080  loss 3.6269  lr 5.08e-04  11.84s/step  44k tok/s  2.832B tok
+  step   5410/19080  loss 3.6657  lr 5.08e-04  11.84s/step  44k tok/s  2.837B tok
+  step   5420/19080  loss 3.6016  lr 5.08e-04  11.84s/step  44k tok/s  2.842B tok
+  step   5430/19080  loss 3.5902  lr 5.07e-04  11.84s/step  44k tok/s  2.847B tok
+  step   5440/19080  loss 3.5898  lr 5.07e-04  11.84s/step  44k tok/s  2.853B tok
+  step   5450/19080  loss 3.5766  lr 5.06e-04  11.84s/step  44k tok/s  2.858B tok
+  step   5460/19080  loss 3.5558  lr 5.06e-04  11.84s/step  44k tok/s  2.863B tok
+  step   5470/19080  loss 3.6914  lr 5.06e-04  11.84s/step  44k tok/s  2.868B tok
+  step   5480/19080  loss 3.7604  lr 5.05e-04  11.84s/step  44k tok/s  2.874B tok
+  step   5490/19080  loss 3.6237  lr 5.05e-04  11.84s/step  44k tok/s  2.879B tok
+  step   5500/19080  loss 3.6747  lr 5.05e-04  11.84s/step  44k tok/s  2.884B tok
+  step   5510/19080  loss 3.6688  lr 5.04e-04  11.84s/step  44k tok/s  2.889B tok
+  step   5520/19080  loss 3.6268  lr 5.04e-04  11.83s/step  44k tok/s  2.895B tok
+  step   5530/19080  loss 3.7131  lr 5.03e-04  11.83s/step  44k tok/s  2.900B tok
+  step   5540/19080  loss 3.5191  lr 5.03e-04  11.83s/step  44k tok/s  2.905B tok
+       [best] 训练损失新低 3.5983 (20 步均值) → h16_10B_best.pt
+  step   5550/19080  loss 3.5592  lr 5.03e-04  11.84s/step  44k tok/s  2.910B tok
+  step   5560/19080  loss 3.5827  lr 5.02e-04  11.84s/step  44k tok/s  2.916B tok
+  step   5570/19080  loss 3.6192  lr 5.02e-04  11.84s/step  44k tok/s  2.921B tok
+  step   5580/19080  loss 3.5933  lr 5.02e-04  11.83s/step  44k tok/s  2.926B tok
+  step   5590/19080  loss 3.6453  lr 5.01e-04  11.83s/step  44k tok/s  2.931B tok
+       [eval] val 3.6061  ppl 36.82  rowrank 1.76  cos 0.573 *
+  step   5600/19080  loss 3.5801  lr 5.01e-04  11.84s/step  44k tok/s  2.937B tok
+  step   5610/19080  loss 3.5771  lr 5.00e-04  11.84s/step  44k tok/s  2.942B tok
+  step   5620/19080  loss 3.6081  lr 5.00e-04  11.84s/step  44k tok/s  2.947B tok
+  step   5630/19080  loss 3.6364  lr 5.00e-04  11.84s/step  44k tok/s  2.952B tok
+  step   5640/19080  loss 3.6361  lr 4.99e-04  11.84s/step  44k tok/s  2.958B tok
+  step   5650/19080  loss 3.5145  lr 4.99e-04  11.84s/step  44k tok/s  2.963B tok
+  step   5660/19080  loss 3.5672  lr 4.98e-04  11.84s/step  44k tok/s  2.968B tok
+       [best] 训练损失新低 3.5959 (20 步均值) → h16_10B_best.pt
+  step   5670/19080  loss 3.6204  lr 4.98e-04  11.84s/step  44k tok/s  2.973B tok
+  step   5680/19080  loss 3.6152  lr 4.98e-04  11.84s/step  44k tok/s  2.978B tok
+  step   5690/19080  loss 3.6060  lr 4.97e-04  11.84s/step  44k tok/s  2.984B tok
+  step   5700/19080  loss 3.5704  lr 4.97e-04  11.84s/step  44k tok/s  2.989B tok
+  step   5710/19080  loss 3.6262  lr 4.97e-04  11.84s/step  44k tok/s  2.994B tok
+  step   5720/19080  loss 3.6564  lr 4.96e-04  11.84s/step  44k tok/s  2.999B tok
+  step   5730/19080  loss 3.5477  lr 4.96e-04  11.84s/step  44k tok/s  3.005B tok
+  step   5740/19080  loss 3.5677  lr 4.95e-04  11.83s/step  44k tok/s  3.010B tok
+  step   5750/19080  loss 3.6245  lr 4.95e-04  11.83s/step  44k tok/s  3.015B tok
+  step   5760/19080  loss 3.5255  lr 4.95e-04  11.83s/step  44k tok/s  3.020B tok
+  step   5770/19080  loss 3.6393  lr 4.94e-04  11.83s/step  44k tok/s  3.026B tok
+  step   5780/19080  loss 3.5615  lr 4.94e-04  11.83s/step  44k tok/s  3.031B tok
+  step   5790/19080  loss 3.5553  lr 4.93e-04  11.83s/step  44k tok/s  3.036B tok
+       [eval] val 3.5925  ppl 36.32  rowrank 1.76  cos 0.576 *
+  step   5800/19080  loss 3.6154  lr 4.93e-04  11.84s/step  44k tok/s  3.041B tok
+  step   5810/19080  loss 3.5478  lr 4.93e-04  11.84s/step  44k tok/s  3.047B tok
+       [best] 训练损失新低 3.5905 (20 步均值) → h16_10B_best.pt
+  step   5820/19080  loss 3.5958  lr 4.92e-04  11.84s/step  44k tok/s  3.052B tok
+  step   5830/19080  loss 3.5103  lr 4.92e-04  11.84s/step  44k tok/s  3.057B tok
+  step   5840/19080  loss 3.6085  lr 4.91e-04  11.84s/step  44k tok/s  3.062B tok
+  step   5850/19080  loss 3.5920  lr 4.91e-04  11.84s/step  44k tok/s  3.068B tok
+  step   5860/19080  loss 3.6203  lr 4.91e-04  11.84s/step  44k tok/s  3.073B tok
+  step   5870/19080  loss 3.6060  lr 4.90e-04  11.84s/step  44k tok/s  3.078B tok
+  step   5880/19080  loss 3.6175  lr 4.90e-04  11.84s/step  44k tok/s  3.083B tok
+  step   5890/19080  loss 3.5735  lr 4.89e-04  11.83s/step  44k tok/s  3.089B tok
+  step   5900/19080  loss 3.6119  lr 4.89e-04  11.83s/step  44k tok/s  3.094B tok
+  step   5910/19080  loss 3.5510  lr 4.89e-04  11.83s/step  44k tok/s  3.099B tok
+  step   5920/19080  loss 3.5882  lr 4.88e-04  11.83s/step  44k tok/s  3.104B tok
+  step   5930/19080  loss 3.5549  lr 4.88e-04  11.83s/step  44k tok/s  3.110B tok
+  step   5940/19080  loss 3.5410  lr 4.88e-04  11.83s/step  44k tok/s  3.115B tok
+       [best] 训练损失新低 3.5887 (20 步均值) → h16_10B_best.pt
+  step   5950/19080  loss 3.6235  lr 4.87e-04  11.83s/step  44k tok/s  3.120B tok
+  step   5960/19080  loss 3.6234  lr 4.87e-04  11.83s/step  44k tok/s  3.125B tok
+  step   5970/19080  loss 3.5804  lr 4.86e-04  11.83s/step  44k tok/s  3.131B tok
+  step   5980/19080  loss 3.5777  lr 4.86e-04  11.83s/step  44k tok/s  3.136B tok
+  step   5990/19080  loss 3.5489  lr 4.85e-04  11.83s/step  44k tok/s  3.141B tok
+       [eval] val 3.5828  ppl 35.97  rowrank 1.77  cos 0.557 *
+  step   6000/19080  loss 3.5332  lr 4.85e-04  11.84s/step  44k tok/s  3.146B tok
+  step   6010/19080  loss 3.6185  lr 4.85e-04  11.84s/step  44k tok/s  3.151B tok
+  step   6020/19080  loss 3.6067  lr 4.84e-04  11.84s/step  44k tok/s  3.157B tok
+  step   6030/19080  loss 3.6438  lr 4.84e-04  11.84s/step  44k tok/s  3.162B tok
+  step   6040/19080  loss 3.6366  lr 4.83e-04  11.84s/step  44k tok/s  3.167B tok
+       [best] 训练损失新低 3.5769 (20 步均值) → h16_10B_best.pt
+  step   6050/19080  loss 3.5877  lr 4.83e-04  11.84s/step  44k tok/s  3.172B tok
+  step   6060/19080  loss 3.6435  lr 4.83e-04  11.84s/step  44k tok/s  3.178B tok
+  step   6070/19080  loss 3.5595  lr 4.82e-04  11.84s/step  44k tok/s  3.183B tok
+  step   6080/19080  loss 3.5258  lr 4.82e-04  11.84s/step  44k tok/s  3.188B tok
+  step   6090/19080  loss 3.5826  lr 4.81e-04  11.84s/step  44k tok/s  3.193B tok
+  step   6100/19080  loss 3.6451  lr 4.81e-04  11.84s/step  44k tok/s  3.199B tok
+  step   6110/19080  loss 3.6506  lr 4.81e-04  11.83s/step  44k tok/s  3.204B tok
+  step   6120/19080  loss 3.5562  lr 4.80e-04  11.83s/step  44k tok/s  3.209B tok
+  step   6130/19080  loss 3.6074  lr 4.80e-04  11.83s/step  44k tok/s  3.214B tok
+  step   6140/19080  loss 3.6178  lr 4.79e-04  11.83s/step  44k tok/s  3.220B tok
+  step   6150/19080  loss 3.5905  lr 4.79e-04  11.83s/step  44k tok/s  3.225B tok
+  step   6160/19080  loss 3.5564  lr 4.79e-04  11.83s/step  44k tok/s  3.230B tok
+  step   6170/19080  loss 3.5299  lr 4.78e-04  11.83s/step  44k tok/s  3.235B tok
+  step   6180/19080  loss 3.5988  lr 4.78e-04  11.83s/step  44k tok/s  3.241B tok
+       [best] 训练损失新低 3.5757 (20 步均值) → h16_10B_best.pt
+  step   6190/19080  loss 3.5557  lr 4.77e-04  11.83s/step  44k tok/s  3.246B tok
+       [eval] val 3.5742  ppl 35.66  rowrank 1.79  cos 0.540 *
+  step   6200/19080  loss 3.5573  lr 4.77e-04  11.84s/step  44k tok/s  3.251B tok
+  step   6210/19080  loss 3.5859  lr 4.77e-04  11.84s/step  44k tok/s  3.256B tok
+  step   6220/19080  loss 3.5741  lr 4.76e-04  11.84s/step  44k tok/s  3.262B tok
+  step   6230/19080  loss 3.5948  lr 4.76e-04  11.84s/step  44k tok/s  3.267B tok
+  step   6240/19080  loss 3.5908  lr 4.75e-04  11.84s/step  44k tok/s  3.272B tok
+  step   6250/19080  loss 3.5130  lr 4.75e-04  11.84s/step  44k tok/s  3.277B tok
+  step   6260/19080  loss 3.6079  lr 4.74e-04  11.84s/step  44k tok/s  3.283B tok
+  step   6270/19080  loss 3.6037  lr 4.74e-04  11.83s/step  44k tok/s  3.288B tok
+  step   6280/19080  loss 3.5323  lr 4.74e-04  11.83s/step  44k tok/s  3.293B tok
+  step   6290/19080  loss 3.5815  lr 4.73e-04  11.83s/step  44k tok/s  3.298B tok
+       [best] 训练损失新低 3.5698 (20 步均值) → h16_10B_best.pt
+  step   6300/19080  loss 3.5650  lr 4.73e-04  11.84s/step  44k tok/s  3.304B tok
+  step   6310/19080  loss 3.5337  lr 4.72e-04  11.84s/step  44k tok/s  3.309B tok
+  step   6320/19080  loss 3.6155  lr 4.72e-04  11.83s/step  44k tok/s  3.314B tok
+  step   6330/19080  loss 3.4806  lr 4.71e-04  11.83s/step  44k tok/s  3.319B tok
+  step   6340/19080  loss 3.5512  lr 4.71e-04  11.83s/step  44k tok/s  3.325B tok
+  step   6350/19080  loss 3.5797  lr 4.71e-04  11.83s/step  44k tok/s  3.330B tok
+  step   6360/19080  loss 3.5852  lr 4.70e-04  11.83s/step  44k tok/s  3.335B tok
+  step   6370/19080  loss 3.5613  lr 4.70e-04  11.83s/step  44k tok/s  3.340B tok
+  step   6380/19080  loss 3.5145  lr 4.69e-04  11.83s/step  44k tok/s  3.345B tok
+  step   6390/19080  loss 3.5679  lr 4.69e-04  11.83s/step  44k tok/s  3.351B tok
+       [best] 训练损失新低 3.5467 (20 步均值) → h16_10B_best.pt
+       [eval] val 3.5698  ppl 35.51  rowrank 1.77  cos 0.556 *
+  step   6400/19080  loss 3.5628  lr 4.69e-04  11.84s/step  44k tok/s  3.356B tok
+  step   6410/19080  loss 3.5197  lr 4.68e-04  11.84s/step  44k tok/s  3.361B tok
+  step   6420/19080  loss 3.5445  lr 4.68e-04  11.84s/step  44k tok/s  3.366B tok
+  step   6430/19080  loss 3.5915  lr 4.67e-04  11.84s/step  44k tok/s  3.372B tok
+  step   6440/19080  loss 3.4981  lr 4.67e-04  11.84s/step  44k tok/s  3.377B tok
+  step   6450/19080  loss 3.5191  lr 4.66e-04  11.84s/step  44k tok/s  3.382B tok
+  step   6460/19080  loss 3.5523  lr 4.66e-04  11.84s/step  44k tok/s  3.387B tok
+  step   6470/19080  loss 3.5382  lr 4.66e-04  11.84s/step  44k tok/s  3.393B tok
+  step   6480/19080  loss 3.6732  lr 4.65e-04  11.83s/step  44k tok/s  3.398B tok
+  step   6490/19080  loss 3.5258  lr 4.65e-04  11.83s/step  44k tok/s  3.403B tok
+  step   6500/19080  loss 3.6464  lr 4.64e-04  11.83s/step  44k tok/s  3.408B tok
+  step   6510/19080  loss 3.5219  lr 4.64e-04  11.83s/step  44k tok/s  3.414B tok
+       [best] 训练损失新低 3.5435 (20 步均值) → h16_10B_best.pt
+  step   6520/19080  loss 3.4571  lr 4.63e-04  11.84s/step  44k tok/s  3.419B tok
+  step   6530/19080  loss 3.6338  lr 4.63e-04  11.83s/step  44k tok/s  3.424B tok
+  step   6540/19080  loss 3.5265  lr 4.63e-04  11.83s/step  44k tok/s  3.429B tok
+  step   6550/19080  loss 3.5347  lr 4.62e-04  11.83s/step  44k tok/s  3.435B tok
+  step   6560/19080  loss 3.5963  lr 4.62e-04  11.83s/step  44k tok/s  3.440B tok
+  step   6570/19080  loss 3.5660  lr 4.61e-04  11.83s/step  44k tok/s  3.445B tok
+  step   6580/19080  loss 3.5033  lr 4.61e-04  11.83s/step  44k tok/s  3.450B tok
+  step   6590/19080  loss 3.5457  lr 4.60e-04  11.83s/step  44k tok/s  3.456B tok
+       [eval] val 3.5602  ppl 35.17  rowrank 1.79  cos 0.538 *
+  step   6600/19080  loss 3.5313  lr 4.60e-04  11.84s/step  44k tok/s  3.461B tok
+  step   6610/19080  loss 3.5096  lr 4.60e-04  11.84s/step  44k tok/s  3.466B tok
+       [best] 训练损失新低 3.5336 (20 步均值) → h16_10B_best.pt
+  step   6620/19080  loss 3.5223  lr 4.59e-04  11.84s/step  44k tok/s  3.471B tok
+  step   6630/19080  loss 3.5188  lr 4.59e-04  11.84s/step  44k tok/s  3.477B tok
+  step   6640/19080  loss 3.5306  lr 4.58e-04  11.84s/step  44k tok/s  3.482B tok
+  step   6650/19080  loss 3.6436  lr 4.58e-04  11.84s/step  44k tok/s  3.487B tok
+  step   6660/19080  loss 3.5265  lr 4.57e-04  11.84s/step  44k tok/s  3.492B tok
+  step   6670/19080  loss 3.5550  lr 4.57e-04  11.84s/step  44k tok/s  3.498B tok
+  step   6680/19080  loss 3.5838  lr 4.56e-04  11.84s/step  44k tok/s  3.503B tok
+  step   6690/19080  loss 3.6141  lr 4.56e-04  11.83s/step  44k tok/s  3.508B tok
+  step   6700/19080  loss 3.5632  lr 4.56e-04  11.83s/step  44k tok/s  3.513B tok
+  step   6710/19080  loss 3.5695  lr 4.55e-04  11.83s/step  44k tok/s  3.518B tok
+  step   6720/19080  loss 3.5300  lr 4.55e-04  11.83s/step  44k tok/s  3.524B tok
+  step   6730/19080  loss 3.6864  lr 4.54e-04  11.83s/step  44k tok/s  3.529B tok
+  step   6740/19080  loss 3.5572  lr 4.54e-04  11.83s/step  44k tok/s  3.534B tok
+  step   6750/19080  loss 3.6651  lr 4.53e-04  11.83s/step  44k tok/s  3.539B tok
+  step   6760/19080  loss 3.6242  lr 4.53e-04  11.83s/step  44k tok/s  3.545B tok
+       [best] 训练损失新低 3.5256 (20 步均值) → h16_10B_best.pt
+  step   6770/19080  loss 3.4731  lr 4.53e-04  11.83s/step  44k tok/s  3.550B tok
+  step   6780/19080  loss 3.5331  lr 4.52e-04  11.83s/step  44k tok/s  3.555B tok
+  step   6790/19080  loss 3.5151  lr 4.52e-04  11.83s/step  44k tok/s  3.560B tok
+       [eval] val 3.5490  ppl 34.78  rowrank 1.79  cos 0.536 *
+  step   6800/19080  loss 3.5298  lr 4.51e-04  11.84s/step  44k tok/s  3.566B tok
+  step   6810/19080  loss 3.5348  lr 4.51e-04  11.84s/step  44k tok/s  3.571B tok
+  step   6820/19080  loss 3.5512  lr 4.50e-04  11.84s/step  44k tok/s  3.576B tok
+  step   6830/19080  loss 3.5366  lr 4.50e-04  11.84s/step  44k tok/s  3.581B tok
+  step   6840/19080  loss 3.6314  lr 4.49e-04  11.84s/step  44k tok/s  3.587B tok
+  step   6850/19080  loss 3.5918  lr 4.49e-04  11.83s/step  44k tok/s  3.592B tok
+  step   6860/19080  loss 3.5844  lr 4.49e-04  11.83s/step  44k tok/s  3.597B tok
+  step   6870/19080  loss 3.5327  lr 4.48e-04  11.83s/step  44k tok/s  3.602B tok
+  step   6880/19080  loss 3.4839  lr 4.48e-04  11.83s/step  44k tok/s  3.608B tok
+  step   6890/19080  loss 3.5500  lr 4.47e-04  11.83s/step  44k tok/s  3.613B tok
+  step   6900/19080  loss 3.4900  lr 4.47e-04  11.83s/step  44k tok/s  3.618B tok
+  step   6910/19080  loss 3.6362  lr 4.46e-04  11.83s/step  44k tok/s  3.623B tok
+  step   6920/19080  loss 3.5251  lr 4.46e-04  11.83s/step  44k tok/s  3.629B tok
+  step   6930/19080  loss 3.4809  lr 4.45e-04  11.83s/step  44k tok/s  3.634B tok
+  step   6940/19080  loss 3.6044  lr 4.45e-04  11.83s/step  44k tok/s  3.639B tok
+  step   6950/19080  loss 3.5150  lr 4.44e-04  11.83s/step  44k tok/s  3.644B tok
+  step   6960/19080  loss 3.5694  lr 4.44e-04  11.83s/step  44k tok/s  3.650B tok
+  step   6970/19080  loss 3.5114  lr 4.44e-04  11.83s/step  44k tok/s  3.655B tok
+  step   6980/19080  loss 3.5366  lr 4.43e-04  11.83s/step  44k tok/s  3.660B tok
+  step   6990/19080  loss 3.5890  lr 4.43e-04  11.83s/step  44k tok/s  3.665B tok
+       [eval] val 3.5443  ppl 34.62  rowrank 1.79  cos 0.526 *
+  step   7000/19080  loss 3.5453  lr 4.42e-04  11.83s/step  44k tok/s  3.671B tok
+  step   7010/19080  loss 3.4989  lr 4.42e-04  11.83s/step  44k tok/s  3.676B tok
+  step   7020/19080  loss 3.5542  lr 4.41e-04  11.83s/step  44k tok/s  3.681B tok
+  step   7030/19080  loss 3.4936  lr 4.41e-04  11.83s/step  44k tok/s  3.686B tok
+  step   7040/19080  loss 3.5320  lr 4.40e-04  11.83s/step  44k tok/s  3.692B tok
+       [best] 训练损失新低 3.5246 (20 步均值) → h16_10B_best.pt
+  step   7050/19080  loss 3.4647  lr 4.40e-04  11.83s/step  44k tok/s  3.697B tok
+  step   7060/19080  loss 3.5958  lr 4.40e-04  11.83s/step  44k tok/s  3.702B tok
+  step   7070/19080  loss 3.5399  lr 4.39e-04  11.83s/step  44k tok/s  3.707B tok
+  step   7080/19080  loss 3.5607  lr 4.39e-04  11.83s/step  44k tok/s  3.712B tok
+  step   7090/19080  loss 3.5954  lr 4.38e-04  11.83s/step  44k tok/s  3.718B tok
+  step   7100/19080  loss 3.5182  lr 4.38e-04  11.83s/step  44k tok/s  3.723B tok
+  step   7110/19080  loss 3.6098  lr 4.37e-04  11.83s/step  44k tok/s  3.728B tok
+  step   7120/19080  loss 3.6068  lr 4.37e-04  11.83s/step  44k tok/s  3.733B tok
+  step   7130/19080  loss 3.5171  lr 4.36e-04  11.83s/step  44k tok/s  3.739B tok
+  step   7140/19080  loss 3.4685  lr 4.36e-04  11.83s/step  44k tok/s  3.744B tok
+       [best] 训练损失新低 3.5099 (20 步均值) → h16_10B_best.pt
+  step   7150/19080  loss 3.5698  lr 4.35e-04  11.83s/step  44k tok/s  3.749B tok
+  step   7160/19080  loss 3.4783  lr 4.35e-04  11.83s/step  44k tok/s  3.754B tok
+  step   7170/19080  loss 3.5303  lr 4.35e-04  11.83s/step  44k tok/s  3.760B tok
+  step   7180/19080  loss 3.5561  lr 4.34e-04  11.83s/step  44k tok/s  3.765B tok
+  step   7190/19080  loss 3.5139  lr 4.34e-04  11.83s/step  44k tok/s  3.770B tok
+       [eval] val 3.5350  ppl 34.29  rowrank 1.79  cos 0.539 *
+  step   7200/19080  loss 3.5523  lr 4.33e-04  11.83s/step  44k tok/s  3.775B tok
+  step   7210/19080  loss 3.4987  lr 4.33e-04  11.83s/step  44k tok/s  3.781B tok
+  step   7220/19080  loss 3.5786  lr 4.32e-04  11.83s/step  44k tok/s  3.786B tok
+  step   7230/19080  loss 3.4882  lr 4.32e-04  11.83s/step  44k tok/s  3.791B tok
+  step   7240/19080  loss 3.5367  lr 4.31e-04  11.83s/step  44k tok/s  3.796B tok
+  step   7250/19080  loss 3.5342  lr 4.31e-04  11.83s/step  44k tok/s  3.802B tok
+  step   7260/19080  loss 3.4994  lr 4.30e-04  11.83s/step  44k tok/s  3.807B tok
+  step   7270/19080  loss 3.5180  lr 4.30e-04  11.83s/step  44k tok/s  3.812B tok
+  step   7280/19080  loss 3.4807  lr 4.29e-04  11.83s/step  44k tok/s  3.817B tok
+  step   7290/19080  loss 3.5292  lr 4.29e-04  11.83s/step  44k tok/s  3.823B tok
+  step   7300/19080  loss 3.5316  lr 4.29e-04  11.83s/step  44k tok/s  3.828B tok
+  step   7310/19080  loss 3.5053  lr 4.28e-04  11.83s/step  44k tok/s  3.833B tok
+  step   7320/19080  loss 3.4517  lr 4.28e-04  11.83s/step  44k tok/s  3.838B tok
+  step   7330/19080  loss 3.5360  lr 4.27e-04  11.83s/step  44k tok/s  3.844B tok
+  step   7340/19080  loss 3.5114  lr 4.27e-04  11.83s/step  44k tok/s  3.849B tok
+  step   7350/19080  loss 3.5363  lr 4.26e-04  11.83s/step  44k tok/s  3.854B tok
+  step   7360/19080  loss 3.5114  lr 4.26e-04  11.83s/step  44k tok/s  3.859B tok
+  step   7370/19080  loss 3.5165  lr 4.25e-04  11.83s/step  44k tok/s  3.865B tok
+  step   7380/19080  loss 3.5004  lr 4.25e-04  11.83s/step  44k tok/s  3.870B tok
+  step   7390/19080  loss 3.5661  lr 4.24e-04  11.83s/step  44k tok/s  3.875B tok
+       [eval] val 3.5302  ppl 34.13  rowrank 1.79  cos 0.535 *
+  step   7400/19080  loss 3.5059  lr 4.24e-04  11.83s/step  44k tok/s  3.880B tok
+  step   7410/19080  loss 3.5083  lr 4.23e-04  11.83s/step  44k tok/s  3.885B tok
+  step   7420/19080  loss 3.5225  lr 4.23e-04  11.83s/step  44k tok/s  3.891B tok
+  step   7430/19080  loss 3.5243  lr 4.22e-04  11.83s/step  44k tok/s  3.896B tok
+  step   7440/19080  loss 3.4959  lr 4.22e-04  11.83s/step  44k tok/s  3.901B tok
+  step   7450/19080  loss 3.4805  lr 4.22e-04  11.83s/step  44k tok/s  3.906B tok
+  step   7460/19080  loss 3.5611  lr 4.21e-04  11.83s/step  44k tok/s  3.912B tok
+  step   7470/19080  loss 3.5347  lr 4.21e-04  11.83s/step  44k tok/s  3.917B tok
+       [best] 训练损失新低 3.5077 (20 步均值) → h16_10B_best.pt
+  step   7480/19080  loss 3.5032  lr 4.20e-04  11.83s/step  44k tok/s  3.922B tok
+  step   7490/19080  loss 3.5482  lr 4.20e-04  11.83s/step  44k tok/s  3.927B tok
+  step   7500/19080  loss 3.5325  lr 4.19e-04  11.83s/step  44k tok/s  3.933B tok
+  step   7510/19080  loss 3.5036  lr 4.19e-04  11.83s/step  44k tok/s  3.938B tok
+  step   7520/19080  loss 3.5244  lr 4.18e-04  11.83s/step  44k tok/s  3.943B tok
+  step   7530/19080  loss 3.5694  lr 4.18e-04  11.83s/step  44k tok/s  3.948B tok
+  step   7540/19080  loss 3.6234  lr 4.17e-04  11.83s/step  44k tok/s  3.954B tok
+  step   7550/19080  loss 3.4978  lr 4.17e-04  11.83s/step  44k tok/s  3.959B tok
+  step   7560/19080  loss 3.5633  lr 4.16e-04  11.83s/step  44k tok/s  3.964B tok
+  step   7570/19080  loss 3.5251  lr 4.16e-04  11.83s/step  44k tok/s  3.969B tok
+  step   7580/19080  loss 3.5587  lr 4.15e-04  11.83s/step  44k tok/s  3.975B tok
+  step   7590/19080  loss 3.6697  lr 4.15e-04  11.83s/step  44k tok/s  3.980B tok
+       [eval] val 3.5231  ppl 33.89  rowrank 1.79  cos 0.528 *
+  step   7600/19080  loss 3.5096  lr 4.14e-04  11.83s/step  44k tok/s  3.985B tok
+  step   7610/19080  loss 3.5128  lr 4.14e-04  11.83s/step  44k tok/s  3.990B tok
+  step   7620/19080  loss 3.4974  lr 4.14e-04  11.83s/step  44k tok/s  3.996B tok
+  step   7630/19080  loss 3.4774  lr 4.13e-04  11.83s/step  44k tok/s  4.001B tok
+  step   7640/19080  loss 3.5281  lr 4.13e-04  11.83s/step  44k tok/s  4.006B tok
+  step   7650/19080  loss 3.5355  lr 4.12e-04  11.83s/step  44k tok/s  4.011B tok
+  step   7660/19080  loss 3.4750  lr 4.12e-04  11.83s/step  44k tok/s  4.017B tok
+       [best] 训练损失新低 3.5039 (20 步均值) → h16_10B_best.pt
+  step   7670/19080  loss 3.5762  lr 4.11e-04  11.83s/step  44k tok/s  4.022B tok
+  step   7680/19080  loss 3.5644  lr 4.11e-04  11.83s/step  44k tok/s  4.027B tok
+  step   7690/19080  loss 3.4463  lr 4.10e-04  11.83s/step  44k tok/s  4.032B tok
+  step   7700/19080  loss 3.5395  lr 4.10e-04  11.83s/step  44k tok/s  4.038B tok
+  step   7710/19080  loss 3.4988  lr 4.09e-04  11.83s/step  44k tok/s  4.043B tok
+  step   7720/19080  loss 3.5416  lr 4.09e-04  11.83s/step  44k tok/s  4.048B tok
+  step   7730/19080  loss 3.4934  lr 4.08e-04  11.83s/step  44k tok/s  4.053B tok
+  step   7740/19080  loss 3.4878  lr 4.08e-04  11.83s/step  44k tok/s  4.059B tok
+  step   7750/19080  loss 3.5232  lr 4.07e-04  11.83s/step  44k tok/s  4.064B tok
+  step   7760/19080  loss 3.4693  lr 4.07e-04  11.83s/step  44k tok/s  4.069B tok
+  step   7770/19080  loss 3.4793  lr 4.06e-04  11.83s/step  44k tok/s  4.074B tok
+  step   7780/19080  loss 3.4737  lr 4.06e-04  11.83s/step  44k tok/s  4.079B tok
+  step   7790/19080  loss 3.5093  lr 4.05e-04  11.82s/step  44k tok/s  4.085B tok
+       [best] 训练损失新低 3.5022 (20 步均值) → h16_10B_best.pt
+       [eval] val 3.5149  ppl 33.61  rowrank 1.80  cos 0.525 *
+  step   7800/19080  loss 3.5119  lr 4.05e-04  11.83s/step  44k tok/s  4.090B tok
+  step   7810/19080  loss 3.4312  lr 4.04e-04  11.83s/step  44k tok/s  4.095B tok
+  step   7820/19080  loss 3.4834  lr 4.04e-04  11.83s/step  44k tok/s  4.100B tok
+  step   7830/19080  loss 3.5107  lr 4.03e-04  11.83s/step  44k tok/s  4.106B tok
+  step   7840/19080  loss 3.4908  lr 4.03e-04  11.83s/step  44k tok/s  4.111B tok
+  step   7850/19080  loss 3.5372  lr 4.02e-04  11.83s/step  44k tok/s  4.116B tok
+  step   7860/19080  loss 3.5094  lr 4.02e-04  11.83s/step  44k tok/s  4.121B tok
+  step   7870/19080  loss 3.4887  lr 4.02e-04  11.83s/step  44k tok/s  4.127B tok
+  step   7880/19080  loss 3.4935  lr 4.01e-04  11.83s/step  44k tok/s  4.132B tok
+  step   7890/19080  loss 3.5387  lr 4.01e-04  11.83s/step  44k tok/s  4.137B tok
+  step   7900/19080  loss 3.5214  lr 4.00e-04  11.83s/step  44k tok/s  4.142B tok
+  step   7910/19080  loss 3.5251  lr 4.00e-04  11.83s/step  44k tok/s  4.148B tok
+  step   7920/19080  loss 3.4908  lr 3.99e-04  11.83s/step  44k tok/s  4.153B tok
+  step   7930/19080  loss 3.5299  lr 3.99e-04  11.83s/step  44k tok/s  4.158B tok
+  step   7940/19080  loss 3.4751  lr 3.98e-04  11.83s/step  44k tok/s  4.163B tok
+  step   7950/19080  loss 3.4814  lr 3.98e-04  11.82s/step  44k tok/s  4.169B tok
+  step   7960/19080  loss 3.5653  lr 3.97e-04  11.82s/step  44k tok/s  4.174B tok
+  step   7970/19080  loss 3.5132  lr 3.97e-04  11.82s/step  44k tok/s  4.179B tok
+  step   7980/19080  loss 3.5455  lr 3.96e-04  11.82s/step  44k tok/s  4.184B tok
+       [best] 训练损失新低 3.5010 (20 步均值) → h16_10B_best.pt
+  step   7990/19080  loss 3.5594  lr 3.96e-04  11.83s/step  44k tok/s  4.190B tok
+       [eval] val 3.5120  ppl 33.52  rowrank 1.79  cos 0.523 *
+  step   8000/19080  loss 3.5142  lr 3.95e-04  11.83s/step  44k tok/s  4.195B tok
+  step   8010/19080  loss 3.5039  lr 3.95e-04  11.83s/step  44k tok/s  4.200B tok
+  step   8020/19080  loss 3.4926  lr 3.94e-04  11.83s/step  44k tok/s  4.205B tok
+  step   8030/19080  loss 3.5694  lr 3.94e-04  11.83s/step  44k tok/s  4.211B tok
+  step   8040/19080  loss 3.4559  lr 3.93e-04  11.83s/step  44k tok/s  4.216B tok
+  step   8050/19080  loss 3.4972  lr 3.93e-04  11.83s/step  44k tok/s  4.221B tok
+  step   8060/19080  loss 3.4959  lr 3.92e-04  11.83s/step  44k tok/s  4.226B tok
+  step   8070/19080  loss 3.4800  lr 3.92e-04  11.83s/step  44k tok/s  4.232B tok
+  step   8080/19080  loss 3.4698  lr 3.91e-04  11.83s/step  44k tok/s  4.237B tok
+       [best] 训练损失新低 3.4921 (20 步均值) → h16_10B_best.pt
+  step   8090/19080  loss 3.4932  lr 3.91e-04  11.83s/step  44k tok/s  4.242B tok
+  step   8100/19080  loss 3.4575  lr 3.90e-04  11.83s/step  44k tok/s  4.247B tok
+  step   8110/19080  loss 3.4641  lr 3.90e-04  11.83s/step  44k tok/s  4.252B tok
+  step   8120/19080  loss 3.4467  lr 3.89e-04  11.83s/step  44k tok/s  4.258B tok
+  step   8130/19080  loss 3.5394  lr 3.89e-04  11.83s/step  44k tok/s  4.263B tok
+  step   8140/19080  loss 3.4519  lr 3.88e-04  11.83s/step  44k tok/s  4.268B tok
+  step   8150/19080  loss 3.5834  lr 3.88e-04  11.83s/step  44k tok/s  4.273B tok
+  step   8160/19080  loss 3.5045  lr 3.87e-04  11.83s/step  44k tok/s  4.279B tok
+  step   8170/19080  loss 3.4182  lr 3.87e-04  11.82s/step  44k tok/s  4.284B tok
+  step   8180/19080  loss 3.5769  lr 3.86e-04  11.82s/step  44k tok/s  4.289B tok
+       [best] 训练损失新低 3.4795 (20 步均值) → h16_10B_best.pt
+  step   8190/19080  loss 3.4269  lr 3.86e-04  11.83s/step  44k tok/s  4.294B tok
+       [eval] val 3.5052  ppl 33.29  rowrank 1.79  cos 0.534 *
+  step   8200/19080  loss 3.4746  lr 3.85e-04  11.83s/step  44k tok/s  4.300B tok
+  step   8210/19080  loss 3.5003  lr 3.85e-04  11.83s/step  44k tok/s  4.305B tok
+  step   8220/19080  loss 3.5014  lr 3.84e-04  11.83s/step  44k tok/s  4.310B tok
+  step   8230/19080  loss 3.3977  lr 3.84e-04  11.83s/step  44k tok/s  4.315B tok
+  step   8240/19080  loss 3.6892  lr 3.83e-04  11.83s/step  44k tok/s  4.321B tok
+  step   8250/19080  loss 3.4781  lr 3.83e-04  11.83s/step  44k tok/s  4.326B tok
+  step   8260/19080  loss 3.4694  lr 3.83e-04  11.83s/step  44k tok/s  4.331B tok
+  step   8270/19080  loss 3.5122  lr 3.82e-04  11.83s/step  44k tok/s  4.336B tok
+  step   8280/19080  loss 3.5766  lr 3.82e-04  11.83s/step  44k tok/s  4.342B tok
+  step   8290/19080  loss 3.4744  lr 3.81e-04  11.83s/step  44k tok/s  4.347B tok
+  step   8300/19080  loss 3.4480  lr 3.81e-04  11.83s/step  44k tok/s  4.352B tok
+  step   8310/19080  loss 3.5011  lr 3.80e-04  11.83s/step  44k tok/s  4.357B tok
+  step   8320/19080  loss 3.4867  lr 3.80e-04  11.83s/step  44k tok/s  4.363B tok
+  step   8330/19080  loss 3.5568  lr 3.79e-04  11.82s/step  44k tok/s  4.368B tok
+  step   8340/19080  loss 3.5024  lr 3.79e-04  11.82s/step  44k tok/s  4.373B tok
+  step   8350/19080  loss 3.5204  lr 3.78e-04  11.82s/step  44k tok/s  4.378B tok
+  step   8360/19080  loss 3.4536  lr 3.78e-04  11.82s/step  44k tok/s  4.384B tok
+  step   8370/19080  loss 3.4163  lr 3.77e-04  11.82s/step  44k tok/s  4.389B tok
+  step   8380/19080  loss 3.5680  lr 3.77e-04  11.82s/step  44k tok/s  4.394B tok
+       [best] 训练损失新低 3.4773 (20 步均值) → h16_10B_best.pt
+  step   8390/19080  loss 3.5384  lr 3.76e-04  11.82s/step  44k tok/s  4.399B tok
+       [eval] val 3.5043  ppl 33.26  rowrank 1.79  cos 0.539 *
+  step   8400/19080  loss 3.4974  lr 3.76e-04  11.83s/step  44k tok/s  4.405B tok
+  step   8410/19080  loss 3.5071  lr 3.75e-04  11.83s/step  44k tok/s  4.410B tok
+  step   8420/19080  loss 3.5023  lr 3.75e-04  11.83s/step  44k tok/s  4.415B tok
+  step   8430/19080  loss 3.4484  lr 3.74e-04  11.83s/step  44k tok/s  4.420B tok
+  step   8440/19080  loss 3.5028  lr 3.74e-04  11.83s/step  44k tok/s  4.426B tok
+  step   8450/19080  loss 3.4827  lr 3.73e-04  11.83s/step  44k tok/s  4.431B tok
+  step   8460/19080  loss 3.4925  lr 3.73e-04  11.83s/step  44k tok/s  4.436B tok
+  step   8470/19080  loss 3.7305  lr 3.72e-04  11.83s/step  44k tok/s  4.441B tok
+  step   8480/19080  loss 3.4563  lr 3.72e-04  11.83s/step  44k tok/s  4.446B tok
+  step   8490/19080  loss 3.4602  lr 3.71e-04  11.83s/step  44k tok/s  4.452B tok
+  step   8500/19080  loss 3.4887  lr 3.71e-04  11.82s/step  44k tok/s  4.457B tok
+  step   8510/19080  loss 3.5030  lr 3.70e-04  11.82s/step  44k tok/s  4.462B tok
+  step   8520/19080  loss 3.3813  lr 3.70e-04  11.82s/step  44k tok/s  4.467B tok
+       [best] 训练损失新低 3.4660 (20 步均值) → h16_10B_best.pt
+  step   8530/19080  loss 3.5291  lr 3.69e-04  11.83s/step  44k tok/s  4.473B tok
+  step   8540/19080  loss 3.5614  lr 3.69e-04  11.83s/step  44k tok/s  4.478B tok
+  step   8550/19080  loss 3.4422  lr 3.68e-04  11.82s/step  44k tok/s  4.483B tok
+  step   8560/19080  loss 3.4905  lr 3.68e-04  11.82s/step  44k tok/s  4.488B tok
+  step   8570/19080  loss 3.5044  lr 3.67e-04  11.82s/step  44k tok/s  4.494B tok
+  step   8580/19080  loss 3.5268  lr 3.67e-04  11.82s/step  44k tok/s  4.499B tok
+  step   8590/19080  loss 3.5214  lr 3.66e-04  11.82s/step  44k tok/s  4.504B tok
+       [eval] val 3.4943  ppl 32.93  rowrank 1.79  cos 0.525 *
+  step   8600/19080  loss 3.4301  lr 3.66e-04  11.83s/step  44k tok/s  4.509B tok
+  step   8610/19080  loss 3.5328  lr 3.65e-04  11.83s/step  44k tok/s  4.515B tok
+  step   8620/19080  loss 3.4568  lr 3.65e-04  11.83s/step  44k tok/s  4.520B tok
+  step   8630/19080  loss 3.4973  lr 3.64e-04  11.83s/step  44k tok/s  4.525B tok
+  step   8640/19080  loss 3.4623  lr 3.64e-04  11.83s/step  44k tok/s  4.530B tok
+  step   8650/19080  loss 3.4507  lr 3.63e-04  11.83s/step  44k tok/s  4.536B tok
+  step   8660/19080  loss 3.4770  lr 3.63e-04  11.82s/step  44k tok/s  4.541B tok
+  step   8670/19080  loss 3.4969  lr 3.62e-04  11.82s/step  44k tok/s  4.546B tok
+  step   8680/19080  loss 3.4700  lr 3.62e-04  11.82s/step  44k tok/s  4.551B tok
+  step   8690/19080  loss 3.4528  lr 3.61e-04  11.82s/step  44k tok/s  4.557B tok
+  step   8700/19080  loss 3.5439  lr 3.61e-04  11.82s/step  44k tok/s  4.562B tok
+  step   8710/19080  loss 3.4557  lr 3.60e-04  11.82s/step  44k tok/s  4.567B tok
+  step   8720/19080  loss 3.4875  lr 3.60e-04  11.82s/step  44k tok/s  4.572B tok
+  step   8730/19080  loss 3.4458  lr 3.59e-04  11.82s/step  44k tok/s  4.578B tok
+  step   8740/19080  loss 3.4616  lr 3.59e-04  11.82s/step  44k tok/s  4.583B tok
+  step   8750/19080  loss 3.4568  lr 3.58e-04  11.82s/step  44k tok/s  4.588B tok
+  step   8760/19080  loss 3.5692  lr 3.58e-04  11.82s/step  44k tok/s  4.593B tok
+  step   8770/19080  loss 3.4738  lr 3.57e-04  11.82s/step  44k tok/s  4.599B tok
+  step   8780/19080  loss 3.4834  lr 3.57e-04  11.82s/step  44k tok/s  4.604B tok
+  step   8790/19080  loss 3.4277  lr 3.56e-04  11.82s/step  44k tok/s  4.609B tok
+       [eval] val 3.4909  ppl 32.82  rowrank 1.79  cos 0.525 *
+  step   8800/19080  loss 3.5325  lr 3.56e-04  11.82s/step  44k tok/s  4.614B tok
+  step   8810/19080  loss 3.4088  lr 3.55e-04  11.82s/step  44k tok/s  4.620B tok
+  step   8820/19080  loss 3.4024  lr 3.55e-04  11.82s/step  44k tok/s  4.625B tok
+  step   8830/19080  loss 3.4879  lr 3.54e-04  11.82s/step  44k tok/s  4.630B tok
+  step   8840/19080  loss 3.4694  lr 3.54e-04  11.82s/step  44k tok/s  4.635B tok
+       [best] 训练损失新低 3.4634 (20 步均值) → h16_10B_best.pt
+  step   8850/19080  loss 3.5749  lr 3.53e-04  11.82s/step  44k tok/s  4.640B tok
+  step   8860/19080  loss 3.4495  lr 3.53e-04  11.82s/step  44k tok/s  4.646B tok
+  step   8870/19080  loss 3.4939  lr 3.52e-04  11.82s/step  44k tok/s  4.651B tok
+  step   8880/19080  loss 3.5292  lr 3.52e-04  11.82s/step  44k tok/s  4.656B tok
+  step   8890/19080  loss 3.4694  lr 3.51e-04  11.82s/step  44k tok/s  4.661B tok
+  step   8900/19080  loss 3.4606  lr 3.51e-04  11.82s/step  44k tok/s  4.667B tok
+  step   8910/19080  loss 3.5695  lr 3.50e-04  11.82s/step  44k tok/s  4.672B tok
+  step   8920/19080  loss 3.4708  lr 3.50e-04  11.82s/step  44k tok/s  4.677B tok
+  step   8930/19080  loss 3.4790  lr 3.49e-04  11.82s/step  44k tok/s  4.682B tok
+  step   8940/19080  loss 3.4894  lr 3.48e-04  11.82s/step  44k tok/s  4.688B tok
+  step   8950/19080  loss 3.4024  lr 3.48e-04  11.82s/step  44k tok/s  4.693B tok
+  step   8960/19080  loss 3.4501  lr 3.47e-04  11.82s/step  44k tok/s  4.698B tok
+       [best] 训练损失新低 3.4578 (20 步均值) → h16_10B_best.pt
+  step   8970/19080  loss 3.4266  lr 3.47e-04  11.82s/step  44k tok/s  4.703B tok
+  step   8980/19080  loss 3.5104  lr 3.46e-04  11.82s/step  44k tok/s  4.709B tok
+  step   8990/19080  loss 3.4906  lr 3.46e-04  11.82s/step  44k tok/s  4.714B tok
+       [eval] val 3.4832  ppl 32.56  rowrank 1.80  cos 0.523 *
+  step   9000/19080  loss 3.3711  lr 3.45e-04  11.82s/step  44k tok/s  4.719B tok
+  step   9010/19080  loss 3.4466  lr 3.45e-04  11.82s/step  44k tok/s  4.724B tok
+  step   9020/19080  loss 3.4084  lr 3.44e-04  11.82s/step  44k tok/s  4.730B tok
+  step   9030/19080  loss 3.4891  lr 3.44e-04  11.82s/step  44k tok/s  4.735B tok
+  step   9040/19080  loss 3.4939  lr 3.43e-04  11.82s/step  44k tok/s  4.740B tok
+  step   9050/19080  loss 3.4691  lr 3.43e-04  11.82s/step  44k tok/s  4.745B tok
+  step   9060/19080  loss 3.4650  lr 3.42e-04  11.82s/step  44k tok/s  4.751B tok
+  step   9070/19080  loss 3.5189  lr 3.42e-04  11.82s/step  44k tok/s  4.756B tok
+  step   9080/19080  loss 3.4412  lr 3.41e-04  11.82s/step  44k tok/s  4.761B tok
+  step   9090/19080  loss 3.4374  lr 3.41e-04  11.82s/step  44k tok/s  4.766B tok
+  step   9100/19080  loss 3.4564  lr 3.40e-04  11.82s/step  44k tok/s  4.772B tok
+  step   9110/19080  loss 3.4584  lr 3.40e-04  11.82s/step  44k tok/s  4.777B tok
+  step   9120/19080  loss 3.4896  lr 3.39e-04  11.82s/step  44k tok/s  4.782B tok
+  step   9130/19080  loss 3.5398  lr 3.39e-04  11.82s/step  44k tok/s  4.787B tok
+  step   9140/19080  loss 3.4224  lr 3.38e-04  11.82s/step  44k tok/s  4.793B tok
+  step   9150/19080  loss 3.4801  lr 3.38e-04  11.82s/step  44k tok/s  4.798B tok
+  step   9160/19080  loss 3.4439  lr 3.37e-04  11.82s/step  44k tok/s  4.803B tok
+  step   9170/19080  loss 3.4583  lr 3.37e-04  11.82s/step  44k tok/s  4.808B tok
+       [best] 训练损失新低 3.4541 (20 步均值) → h16_10B_best.pt
+  step   9180/19080  loss 3.4071  lr 3.36e-04  11.82s/step  44k tok/s  4.813B tok
+  step   9190/19080  loss 3.5577  lr 3.36e-04  11.82s/step  44k tok/s  4.819B tok
+       [eval] val 3.4801  ppl 32.46  rowrank 1.79  cos 0.531 *
+  step   9200/19080  loss 3.4661  lr 3.35e-04  11.82s/step  44k tok/s  4.824B tok
+  step   9210/19080  loss 3.4999  lr 3.35e-04  11.82s/step  44k tok/s  4.829B tok
+  step   9220/19080  loss 3.5155  lr 3.34e-04  11.82s/step  44k tok/s  4.834B tok
+  step   9230/19080  loss 3.4950  lr 3.34e-04  11.82s/step  44k tok/s  4.840B tok
+  step   9240/19080  loss 3.4786  lr 3.33e-04  11.82s/step  44k tok/s  4.845B tok
+  step   9250/19080  loss 3.4452  lr 3.33e-04  11.82s/step  44k tok/s  4.850B tok
+  step   9260/19080  loss 3.4288  lr 3.32e-04  11.82s/step  44k tok/s  4.855B tok
+  step   9270/19080  loss 3.4749  lr 3.32e-04  11.82s/step  44k tok/s  4.861B tok
+  step   9280/19080  loss 3.4765  lr 3.31e-04  11.82s/step  44k tok/s  4.866B tok
+  step   9290/19080  loss 3.4455  lr 3.31e-04  11.82s/step  44k tok/s  4.871B tok
+  step   9300/19080  loss 3.3956  lr 3.30e-04  11.82s/step  44k tok/s  4.876B tok
+  step   9310/19080  loss 3.4430  lr 3.30e-04  11.82s/step  44k tok/s  4.882B tok
+       [best] 训练损失新低 3.4531 (20 步均值) → h16_10B_best.pt
+  step   9320/19080  loss 3.4876  lr 3.29e-04  11.82s/step  44k tok/s  4.887B tok
+  step   9330/19080  loss 3.4491  lr 3.29e-04  11.82s/step  44k tok/s  4.892B tok
+  step   9340/19080  loss 3.5752  lr 3.28e-04  11.82s/step  44k tok/s  4.897B tok
+  step   9350/19080  loss 3.3922  lr 3.28e-04  11.82s/step  44k tok/s  4.903B tok
+  step   9360/19080  loss 3.4856  lr 3.27e-04  11.82s/step  44k tok/s  4.908B tok
+  step   9370/19080  loss 3.4698  lr 3.27e-04  11.82s/step  44k tok/s  4.913B tok
+  step   9380/19080  loss 3.4644  lr 3.26e-04  11.82s/step  44k tok/s  4.918B tok
+  step   9390/19080  loss 3.4220  lr 3.26e-04  11.82s/step  44k tok/s  4.924B tok
+       [eval] val 3.4737  ppl 32.26  rowrank 1.79  cos 0.532 *
+  step   9400/19080  loss 3.4732  lr 3.25e-04  11.82s/step  44k tok/s  4.929B tok
+  step   9410/19080  loss 3.3815  lr 3.25e-04  11.82s/step  44k tok/s  4.934B tok
+  step   9420/19080  loss 3.4298  lr 3.24e-04  11.82s/step  44k tok/s  4.939B tok
+       [best] 训练损失新低 3.4515 (20 步均值) → h16_10B_best.pt
+  step   9430/19080  loss 3.4563  lr 3.24e-04  11.82s/step  44k tok/s  4.945B tok
+  step   9440/19080  loss 3.4579  lr 3.23e-04  11.82s/step  44k tok/s  4.950B tok
+  step   9450/19080  loss 3.4520  lr 3.23e-04  11.82s/step  44k tok/s  4.955B tok
+  step   9460/19080  loss 3.4192  lr 3.22e-04  11.82s/step  44k tok/s  4.960B tok
+  step   9470/19080  loss 3.4861  lr 3.22e-04  11.82s/step  44k tok/s  4.966B tok
+  step   9480/19080  loss 3.5057  lr 3.21e-04  11.82s/step  44k tok/s  4.971B tok
+  step   9490/19080  loss 3.4178  lr 3.20e-04  11.82s/step  44k tok/s  4.976B tok
+  step   9500/19080  loss 3.5036  lr 3.20e-04  11.82s/step  44k tok/s  4.981B tok
+  step   9510/19080  loss 3.4408  lr 3.19e-04  11.82s/step  44k tok/s  4.987B tok
+  step   9520/19080  loss 3.4762  lr 3.19e-04  11.82s/step  44k tok/s  4.992B tok
+  step   9530/19080  loss 3.4674  lr 3.18e-04  11.82s/step  44k tok/s  4.997B tok
+  step   9540/19080  loss 3.3603  lr 3.18e-04  11.82s/step  44k tok/s  5.002B tok
+  step   9550/19080  loss 3.5072  lr 3.17e-04  11.82s/step  44k tok/s  5.007B tok
+  step   9560/19080  loss 3.5087  lr 3.17e-04  11.82s/step  44k tok/s  5.013B tok
+  step   9570/19080  loss 3.5097  lr 3.16e-04  11.82s/step  44k tok/s  5.018B tok
+  step   9580/19080  loss 3.4591  lr 3.16e-04  11.82s/step  44k tok/s  5.023B tok
+       [best] 训练损失新低 3.4477 (20 步均值) → h16_10B_best.pt
+  step   9590/19080  loss 3.4566  lr 3.15e-04  11.82s/step  44k tok/s  5.028B tok
+       [eval] val 3.4741  ppl 32.27  rowrank 1.78  cos 0.541
+  step   9600/19080  loss 3.4736  lr 3.15e-04  11.82s/step  44k tok/s  5.034B tok
+  step   9610/19080  loss 3.4546  lr 3.14e-04  11.82s/step  44k tok/s  5.039B tok
+  step   9620/19080  loss 3.3898  lr 3.14e-04  11.82s/step  44k tok/s  5.044B tok
+  step   9630/19080  loss 3.5122  lr 3.13e-04  11.82s/step  44k tok/s  5.049B tok
+  step   9640/19080  loss 3.4404  lr 3.13e-04  11.82s/step  44k tok/s  5.055B tok
+  step   9650/19080  loss 3.4414  lr 3.12e-04  11.82s/step  44k tok/s  5.060B tok
+  step   9660/19080  loss 3.4687  lr 3.12e-04  11.82s/step  44k tok/s  5.065B tok
+  step   9670/19080  loss 3.5363  lr 3.11e-04  11.82s/step  44k tok/s  5.070B tok
+  step   9680/19080  loss 3.4708  lr 3.11e-04  11.82s/step  44k tok/s  5.076B tok
+  step   9690/19080  loss 3.5082  lr 3.10e-04  11.82s/step  44k tok/s  5.081B tok
+  step   9700/19080  loss 3.5019  lr 3.10e-04  11.82s/step  44k tok/s  5.086B tok
+  step   9710/19080  loss 3.4413  lr 3.09e-04  11.82s/step  44k tok/s  5.091B tok
+  step   9720/19080  loss 3.4105  lr 3.09e-04  11.82s/step  44k tok/s  5.097B tok
+  step   9730/19080  loss 3.5044  lr 3.08e-04  11.82s/step  44k tok/s  5.102B tok
+  step   9740/19080  loss 3.4979  lr 3.08e-04  11.82s/step  44k tok/s  5.107B tok
+  step   9750/19080  loss 3.3596  lr 3.07e-04  11.82s/step  44k tok/s  5.112B tok
+       [best] 训练损失新低 3.4460 (20 步均值) → h16_10B_best.pt
+  step   9760/19080  loss 3.3979  lr 3.07e-04  11.82s/step  44k tok/s  5.118B tok
+  step   9770/19080  loss 3.4140  lr 3.06e-04  11.82s/step  44k tok/s  5.123B tok
+  step   9780/19080  loss 3.4173  lr 3.06e-04  11.82s/step  44k tok/s  5.128B tok
+  step   9790/19080  loss 3.4122  lr 3.05e-04  11.82s/step  44k tok/s  5.133B tok
+       [eval] val 3.4632  ppl 31.92  rowrank 1.78  cos 0.542 *
+  step   9800/19080  loss 3.4902  lr 3.05e-04  11.82s/step  44k tok/s  5.139B tok
+  step   9810/19080  loss 3.4063  lr 3.04e-04  11.82s/step  44k tok/s  5.144B tok
+  step   9820/19080  loss 3.4313  lr 3.04e-04  11.82s/step  44k tok/s  5.149B tok
+  step   9830/19080  loss 3.4485  lr 3.03e-04  11.82s/step  44k tok/s  5.154B tok
+  step   9840/19080  loss 3.4790  lr 3.03e-04  11.82s/step  44k tok/s  5.160B tok
+  step   9850/19080  loss 3.4475  lr 3.02e-04  11.82s/step  44k tok/s  5.165B tok
+       [best] 训练损失新低 3.4427 (20 步均值) → h16_10B_best.pt
+  step   9860/19080  loss 3.4673  lr 3.02e-04  11.82s/step  44k tok/s  5.170B tok
+  step   9870/19080  loss 3.4756  lr 3.01e-04  11.82s/step  44k tok/s  5.175B tok
+  step   9880/19080  loss 3.4374  lr 3.01e-04  11.82s/step  44k tok/s  5.180B tok
+  step   9890/19080  loss 3.4923  lr 3.00e-04  11.82s/step  44k tok/s  5.186B tok
+  step   9900/19080  loss 3.4483  lr 2.99e-04  11.82s/step  44k tok/s  5.191B tok
+  step   9910/19080  loss 3.4312  lr 2.99e-04  11.82s/step  44k tok/s  5.196B tok
+  step   9920/19080  loss 3.4013  lr 2.98e-04  11.82s/step  44k tok/s  5.201B tok
+  step   9930/19080  loss 3.4088  lr 2.98e-04  11.82s/step  44k tok/s  5.207B tok
+  step   9940/19080  loss 3.4293  lr 2.97e-04  11.82s/step  44k tok/s  5.212B tok
+  step   9950/19080  loss 3.4506  lr 2.97e-04  11.82s/step  44k tok/s  5.217B tok
+  step   9960/19080  loss 3.4545  lr 2.96e-04  11.82s/step  44k tok/s  5.222B tok
+       [best] 训练损失新低 3.4385 (20 步均值) → h16_10B_best.pt
+  step   9970/19080  loss 3.4556  lr 2.96e-04  11.82s/step  44k tok/s  5.228B tok
+  step   9980/19080  loss 3.4298  lr 2.95e-04  11.82s/step  44k tok/s  5.233B tok
+  step   9990/19080  loss 3.5157  lr 2.95e-04  11.82s/step  44k tok/s  5.238B tok
+       [eval] val 3.4615  ppl 31.87  rowrank 1.78  cos 0.542 *
+  step  10000/19080  loss 3.4689  lr 2.94e-04  11.82s/step  44k tok/s  5.243B tok
+  step  10010/19080  loss 3.4323  lr 2.94e-04  11.82s/step  44k tok/s  5.249B tok
+  step  10020/19080  loss 3.4921  lr 2.93e-04  11.82s/step  44k tok/s  5.254B tok
+  step  10030/19080  loss 3.4088  lr 2.93e-04  11.82s/step  44k tok/s  5.259B tok
+  step  10040/19080  loss 3.4366  lr 2.92e-04  11.82s/step  44k tok/s  5.264B tok
+  step  10050/19080  loss 3.4299  lr 2.92e-04  11.82s/step  44k tok/s  5.270B tok
+  step  10060/19080  loss 3.4927  lr 2.91e-04  11.82s/step  44k tok/s  5.275B tok
+       [best] 训练损失新低 3.4366 (20 步均值) → h16_10B_best.pt
+  step  10070/19080  loss 3.3865  lr 2.91e-04  11.82s/step  44k tok/s  5.280B tok
+  step  10080/19080  loss 3.4469  lr 2.90e-04  11.82s/step  44k tok/s  5.285B tok
+  step  10090/19080  loss 3.4259  lr 2.90e-04  11.82s/step  44k tok/s  5.291B tok
+  step  10100/19080  loss 3.5182  lr 2.89e-04  11.82s/step  44k tok/s  5.296B tok
+  step  10110/19080  loss 3.3998  lr 2.89e-04  11.82s/step  44k tok/s  5.301B tok
+  step  10120/19080  loss 3.4381  lr 2.88e-04  11.82s/step  44k tok/s  5.306B tok
+  step  10130/19080  loss 3.4560  lr 2.88e-04  11.82s/step  44k tok/s  5.312B tok
+  step  10140/19080  loss 3.3812  lr 2.87e-04  11.82s/step  44k tok/s  5.317B tok
+  step  10150/19080  loss 3.4377  lr 2.87e-04  11.82s/step  44k tok/s  5.322B tok
+  step  10160/19080  loss 3.5154  lr 2.86e-04  11.82s/step  44k tok/s  5.327B tok
+  step  10170/19080  loss 3.4750  lr 2.86e-04  11.82s/step  44k tok/s  5.333B tok
+  step  10180/19080  loss 3.4497  lr 2.85e-04  11.82s/step  44k tok/s  5.338B tok
+  step  10190/19080  loss 3.4613  lr 2.85e-04  11.82s/step  44k tok/s  5.343B tok
+       [eval] val 3.4541  ppl 31.63  rowrank 1.79  cos 0.533 *
+  step  10200/19080  loss 3.4133  lr 2.84e-04  11.82s/step  44k tok/s  5.348B tok
+  step  10210/19080  loss 3.4485  lr 2.84e-04  11.82s/step  44k tok/s  5.354B tok
+       [best] 训练损失新低 3.4331 (20 步均值) → h16_10B_best.pt
+  step  10220/19080  loss 3.4469  lr 2.83e-04  11.82s/step  44k tok/s  5.359B tok
+  step  10230/19080  loss 3.3998  lr 2.83e-04  11.82s/step  44k tok/s  5.364B tok
+  step  10240/19080  loss 3.5069  lr 2.82e-04  11.82s/step  44k tok/s  5.369B tok
+  step  10250/19080  loss 3.3885  lr 2.82e-04  11.82s/step  44k tok/s  5.374B tok
+  step  10260/19080  loss 3.3295  lr 2.81e-04  11.82s/step  44k tok/s  5.380B tok
+  step  10270/19080  loss 3.4231  lr 2.81e-04  11.82s/step  44k tok/s  5.385B tok
+  step  10280/19080  loss 3.4949  lr 2.80e-04  11.82s/step  44k tok/s  5.390B tok
+  step  10290/19080  loss 3.4385  lr 2.80e-04  11.82s/step  44k tok/s  5.395B tok
+  step  10300/19080  loss 3.4849  lr 2.79e-04  11.82s/step  44k tok/s  5.401B tok
+  step  10310/19080  loss 3.4583  lr 2.78e-04  11.82s/step  44k tok/s  5.406B tok
+  step  10320/19080  loss 3.4676  lr 2.78e-04  11.82s/step  44k tok/s  5.411B tok
+  step  10330/19080  loss 3.5203  lr 2.77e-04  11.82s/step  44k tok/s  5.416B tok
+       [best] 训练损失新低 3.4304 (20 步均值) → h16_10B_best.pt
+  step  10340/19080  loss 3.4240  lr 2.77e-04  11.82s/step  44k tok/s  5.422B tok
+  step  10350/19080  loss 3.4490  lr 2.76e-04  11.82s/step  44k tok/s  5.427B tok
+  step  10360/19080  loss 3.4150  lr 2.76e-04  11.82s/step  44k tok/s  5.432B tok
+  step  10370/19080  loss 3.4466  lr 2.75e-04  11.82s/step  44k tok/s  5.437B tok
+  step  10380/19080  loss 3.4593  lr 2.75e-04  11.82s/step  44k tok/s  5.443B tok
+  step  10390/19080  loss 3.4500  lr 2.74e-04  11.82s/step  44k tok/s  5.448B tok
+       [eval] val 3.4509  ppl 31.53  rowrank 1.79  cos 0.534 *
+  step  10400/19080  loss 3.4907  lr 2.74e-04  11.82s/step  44k tok/s  5.453B tok
+  step  10410/19080  loss 3.4244  lr 2.73e-04  11.82s/step  44k tok/s  5.458B tok
+  step  10420/19080  loss 3.4334  lr 2.73e-04  11.82s/step  44k tok/s  5.464B tok
+  step  10430/19080  loss 3.4870  lr 2.72e-04  11.82s/step  44k tok/s  5.469B tok
+  step  10440/19080  loss 3.3840  lr 2.72e-04  11.82s/step  44k tok/s  5.474B tok
+  step  10450/19080  loss 3.4353  lr 2.71e-04  11.82s/step  44k tok/s  5.479B tok
+  step  10460/19080  loss 3.3918  lr 2.71e-04  11.82s/step  44k tok/s  5.485B tok
+  step  10470/19080  loss 3.4342  lr 2.70e-04  11.82s/step  44k tok/s  5.490B tok
+       [best] 训练损失新低 3.4287 (20 步均值) → h16_10B_best.pt
+  step  10480/19080  loss 3.4550  lr 2.70e-04  11.82s/step  44k tok/s  5.495B tok
+  step  10490/19080  loss 3.4094  lr 2.69e-04  11.82s/step  44k tok/s  5.500B tok
+  step  10500/19080  loss 3.4707  lr 2.69e-04  11.82s/step  44k tok/s  5.506B tok
+  step  10510/19080  loss 3.3948  lr 2.68e-04  11.82s/step  44k tok/s  5.511B tok
+  step  10520/19080  loss 3.4892  lr 2.68e-04  11.82s/step  44k tok/s  5.516B tok
+  step  10530/19080  loss 3.4215  lr 2.67e-04  11.82s/step  44k tok/s  5.521B tok
+  step  10540/19080  loss 3.4178  lr 2.67e-04  11.82s/step  44k tok/s  5.527B tok
+  step  10550/19080  loss 3.4636  lr 2.66e-04  11.82s/step  44k tok/s  5.532B tok
+  step  10560/19080  loss 3.4170  lr 2.66e-04  11.82s/step  44k tok/s  5.537B tok
+  step  10570/19080  loss 3.3902  lr 2.65e-04  11.82s/step  44k tok/s  5.542B tok
+  step  10580/19080  loss 3.3808  lr 2.65e-04  11.82s/step  44k tok/s  5.547B tok
+       [best] 训练损失新低 3.4275 (20 步均值) → h16_10B_best.pt
+  step  10590/19080  loss 3.4516  lr 2.64e-04  11.82s/step  44k tok/s  5.553B tok
+       [eval] val 3.4447  ppl 31.34  rowrank 1.78  cos 0.540 *
+  step  10600/19080  loss 3.4378  lr 2.64e-04  11.82s/step  44k tok/s  5.558B tok
+  step  10610/19080  loss 3.4984  lr 2.63e-04  11.82s/step  44k tok/s  5.563B tok
+  step  10620/19080  loss 3.4719  lr 2.63e-04  11.82s/step  44k tok/s  5.568B tok
+  step  10630/19080  loss 3.4205  lr 2.62e-04  11.82s/step  44k tok/s  5.574B tok
+  step  10640/19080  loss 3.4778  lr 2.62e-04  11.82s/step  44k tok/s  5.579B tok
+  step  10650/19080  loss 3.4659  lr 2.61e-04  11.82s/step  44k tok/s  5.584B tok
+  step  10660/19080  loss 3.4755  lr 2.61e-04  11.82s/step  44k tok/s  5.589B tok
+  step  10670/19080  loss 3.4269  lr 2.60e-04  11.82s/step  44k tok/s  5.595B tok
+  step  10680/19080  loss 3.4497  lr 2.60e-04  11.82s/step  44k tok/s  5.600B tok
+  step  10690/19080  loss 3.4560  lr 2.59e-04  11.82s/step  44k tok/s  5.605B tok
+  step  10700/19080  loss 3.3995  lr 2.59e-04  11.82s/step  44k tok/s  5.610B tok
+  step  10710/19080  loss 3.3831  lr 2.58e-04  11.82s/step  44k tok/s  5.616B tok
+  step  10720/19080  loss 3.4061  lr 2.58e-04  11.82s/step  44k tok/s  5.621B tok
+  step  10730/19080  loss 3.4355  lr 2.57e-04  11.82s/step  44k tok/s  5.626B tok
+       [best] 训练损失新低 3.4232 (20 步均值) → h16_10B_best.pt
+  step  10740/19080  loss 3.3846  lr 2.57e-04  11.82s/step  44k tok/s  5.631B tok
+  step  10750/19080  loss 3.3914  lr 2.56e-04  11.82s/step  44k tok/s  5.637B tok
+  step  10760/19080  loss 3.4687  lr 2.56e-04  11.82s/step  44k tok/s  5.642B tok
+  step  10770/19080  loss 3.4452  lr 2.55e-04  11.82s/step  44k tok/s  5.647B tok
+  step  10780/19080  loss 3.4802  lr 2.55e-04  11.82s/step  44k tok/s  5.652B tok
+  step  10790/19080  loss 3.3625  lr 2.54e-04  11.82s/step  44k tok/s  5.658B tok
+       [eval] val 3.4395  ppl 31.17  rowrank 1.78  cos 0.543 *
+  step  10800/19080  loss 3.3791  lr 2.54e-04  11.82s/step  44k tok/s  5.663B tok
+  step  10810/19080  loss 3.4468  lr 2.53e-04  11.82s/step  44k tok/s  5.668B tok
+  step  10820/19080  loss 3.4039  lr 2.53e-04  11.82s/step  44k tok/s  5.673B tok
+  step  10830/19080  loss 3.4452  lr 2.52e-04  11.82s/step  44k tok/s  5.679B tok
+  step  10840/19080  loss 3.4325  lr 2.52e-04  11.82s/step  44k tok/s  5.684B tok
+  step  10850/19080  loss 3.3869  lr 2.51e-04  11.82s/step  44k tok/s  5.689B tok
+       [best] 训练损失新低 3.4218 (20 步均值) → h16_10B_best.pt
+  step  10860/19080  loss 3.3875  lr 2.50e-04  11.82s/step  44k tok/s  5.694B tok
+  step  10870/19080  loss 3.4014  lr 2.50e-04  11.82s/step  44k tok/s  5.700B tok
+  step  10880/19080  loss 3.4439  lr 2.49e-04  11.82s/step  44k tok/s  5.705B tok
+  step  10890/19080  loss 3.4156  lr 2.49e-04  11.82s/step  44k tok/s  5.710B tok
+  step  10900/19080  loss 3.4255  lr 2.48e-04  11.82s/step  44k tok/s  5.715B tok
+  step  10910/19080  loss 3.4092  lr 2.48e-04  11.82s/step  44k tok/s  5.721B tok
+  step  10920/19080  loss 3.5667  lr 2.47e-04  11.82s/step  44k tok/s  5.726B tok
+  step  10930/19080  loss 3.3972  lr 2.47e-04  11.82s/step  44k tok/s  5.731B tok
+  step  10940/19080  loss 3.4480  lr 2.46e-04  11.82s/step  44k tok/s  5.736B tok
+  step  10950/19080  loss 3.5145  lr 2.46e-04  11.82s/step  44k tok/s  5.741B tok
+  step  10960/19080  loss 3.3737  lr 2.45e-04  11.82s/step  44k tok/s  5.747B tok
+  step  10970/19080  loss 3.4196  lr 2.45e-04  11.82s/step  44k tok/s  5.752B tok
+  step  10980/19080  loss 3.4191  lr 2.44e-04  11.82s/step  44k tok/s  5.757B tok
+  step  10990/19080  loss 3.4487  lr 2.44e-04  11.82s/step  44k tok/s  5.762B tok
+       [eval] val 3.4360  ppl 31.06  rowrank 1.78  cos 0.545 *
+  step  11000/19080  loss 3.4567  lr 2.43e-04  11.82s/step  44k tok/s  5.768B tok
+  step  11010/19080  loss 3.3912  lr 2.43e-04  11.82s/step  44k tok/s  5.773B tok
+  step  11020/19080  loss 3.4280  lr 2.42e-04  11.82s/step  44k tok/s  5.778B tok
+  step  11030/19080  loss 3.3580  lr 2.42e-04  11.82s/step  44k tok/s  5.783B tok
+  step  11040/19080  loss 3.4338  lr 2.41e-04  11.82s/step  44k tok/s  5.789B tok
+  step  11050/19080  loss 3.4951  lr 2.41e-04  11.82s/step  44k tok/s  5.794B tok
+  step  11060/19080  loss 3.4231  lr 2.40e-04  11.82s/step  44k tok/s  5.799B tok
+  step  11070/19080  loss 3.4073  lr 2.40e-04  11.82s/step  44k tok/s  5.804B tok
+  step  11080/19080  loss 3.4381  lr 2.39e-04  11.82s/step  44k tok/s  5.810B tok
+  step  11090/19080  loss 3.4224  lr 2.39e-04  11.82s/step  44k tok/s  5.815B tok
+  step  11100/19080  loss 3.4409  lr 2.38e-04  11.82s/step  44k tok/s  5.820B tok
+  step  11110/19080  loss 3.5234  lr 2.38e-04  11.82s/step  44k tok/s  5.825B tok
+  step  11120/19080  loss 3.4800  lr 2.37e-04  11.82s/step  44k tok/s  5.831B tok
+  step  11130/19080  loss 3.3924  lr 2.37e-04  11.82s/step  44k tok/s  5.836B tok
+       [best] 训练损失新低 3.4172 (20 步均值) → h16_10B_best.pt
+  step  11140/19080  loss 3.4353  lr 2.36e-04  11.82s/step  44k tok/s  5.841B tok
+  step  11150/19080  loss 3.4070  lr 2.36e-04  11.82s/step  44k tok/s  5.846B tok
+  step  11160/19080  loss 3.4375  lr 2.35e-04  11.82s/step  44k tok/s  5.852B tok
+  step  11170/19080  loss 3.4452  lr 2.35e-04  11.82s/step  44k tok/s  5.857B tok
+  step  11180/19080  loss 3.5095  lr 2.34e-04  11.82s/step  44k tok/s  5.862B tok
+  step  11190/19080  loss 3.4036  lr 2.34e-04  11.82s/step  44k tok/s  5.867B tok
+       [eval] val 3.4335  ppl 30.99  rowrank 1.78  cos 0.542 *
+  step  11200/19080  loss 3.4062  lr 2.33e-04  11.82s/step  44k tok/s  5.873B tok
+  step  11210/19080  loss 3.5253  lr 2.33e-04  11.82s/step  44k tok/s  5.878B tok
+  step  11220/19080  loss 3.3894  lr 2.32e-04  11.82s/step  44k tok/s  5.883B tok
+  step  11230/19080  loss 3.4552  lr 2.32e-04  11.82s/step  44k tok/s  5.888B tok
+  step  11240/19080  loss 3.3913  lr 2.31e-04  11.82s/step  44k tok/s  5.894B tok
+  step  11250/19080  loss 3.4442  lr 2.31e-04  11.82s/step  44k tok/s  5.899B tok
+  step  11260/19080  loss 3.3822  lr 2.30e-04  11.82s/step  44k tok/s  5.904B tok
+  step  11270/19080  loss 3.4154  lr 2.30e-04  11.82s/step  44k tok/s  5.909B tok
+  step  11280/19080  loss 3.4107  lr 2.29e-04  11.82s/step  44k tok/s  5.914B tok
+  step  11290/19080  loss 3.4446  lr 2.29e-04  11.82s/step  44k tok/s  5.920B tok
+  step  11300/19080  loss 3.4588  lr 2.28e-04  11.82s/step  44k tok/s  5.925B tok
+  step  11310/19080  loss 3.3958  lr 2.28e-04  11.82s/step  44k tok/s  5.930B tok
+  step  11320/19080  loss 3.4695  lr 2.27e-04  11.82s/step  44k tok/s  5.935B tok
+  step  11330/19080  loss 3.4567  lr 2.27e-04  11.82s/step  44k tok/s  5.941B tok
+  step  11340/19080  loss 3.3909  lr 2.26e-04  11.82s/step  44k tok/s  5.946B tok
+       [best] 训练损失新低 3.4162 (20 步均值) → h16_10B_best.pt
+  step  11350/19080  loss 3.5182  lr 2.26e-04  11.82s/step  44k tok/s  5.951B tok
+  step  11360/19080  loss 3.3874  lr 2.25e-04  11.82s/step  44k tok/s  5.956B tok
+  step  11370/19080  loss 3.4410  lr 2.25e-04  11.82s/step  44k tok/s  5.962B tok
+  step  11380/19080  loss 3.5075  lr 2.24e-04  11.82s/step  44k tok/s  5.967B tok
+  step  11390/19080  loss 3.4241  lr 2.24e-04  11.82s/step  44k tok/s  5.972B tok
+       [eval] val 3.4277  ppl 30.81  rowrank 1.78  cos 0.545 *
+  step  11400/19080  loss 3.3761  lr 2.23e-04  11.82s/step  44k tok/s  5.977B tok
+  step  11410/19080  loss 3.4409  lr 2.23e-04  11.82s/step  44k tok/s  5.983B tok
+  step  11420/19080  loss 3.4390  lr 2.22e-04  11.82s/step  44k tok/s  5.988B tok
+  step  11430/19080  loss 3.3909  lr 2.22e-04  11.82s/step  44k tok/s  5.993B tok
+  step  11440/19080  loss 3.4343  lr 2.21e-04  11.82s/step  44k tok/s  5.998B tok
+       [best] 训练损失新低 3.4011 (20 步均值) → h16_10B_best.pt
+  step  11450/19080  loss 3.3623  lr 2.21e-04  11.82s/step  44k tok/s  6.004B tok
+  step  11460/19080  loss 3.3629  lr 2.20e-04  11.82s/step  44k tok/s  6.009B tok
+  step  11470/19080  loss 3.3957  lr 2.20e-04  11.82s/step  44k tok/s  6.014B tok
+  step  11480/19080  loss 3.4486  lr 2.19e-04  11.82s/step  44k tok/s  6.019B tok
+  step  11490/19080  loss 3.3744  lr 2.19e-04  11.82s/step  44k tok/s  6.025B tok
+  step  11500/19080  loss 3.3620  lr 2.18e-04  11.82s/step  44k tok/s  6.030B tok
+  step  11510/19080  loss 3.4045  lr 2.18e-04  11.82s/step  44k tok/s  6.035B tok
+  step  11520/19080  loss 3.3558  lr 2.17e-04  11.82s/step  44k tok/s  6.040B tok
+  step  11530/19080  loss 3.4039  lr 2.17e-04  11.82s/step  44k tok/s  6.046B tok
+  step  11540/19080  loss 3.3885  lr 2.17e-04  11.82s/step  44k tok/s  6.051B tok
+  step  11550/19080  loss 3.4243  lr 2.16e-04  11.82s/step  44k tok/s  6.056B tok
+  step  11560/19080  loss 3.3399  lr 2.16e-04  11.82s/step  44k tok/s  6.061B tok
+  step  11570/19080  loss 3.3174  lr 2.15e-04  11.82s/step  44k tok/s  6.067B tok
+       [best] 训练损失新低 3.3986 (20 步均值) → h16_10B_best.pt
+  step  11580/19080  loss 3.4472  lr 2.15e-04  11.82s/step  44k tok/s  6.072B tok
+  step  11590/19080  loss 3.3757  lr 2.14e-04  11.82s/step  44k tok/s  6.077B tok
+       [eval] val 3.4247  ppl 30.71  rowrank 1.78  cos 0.547 *
+  step  11600/19080  loss 3.4114  lr 2.14e-04  11.82s/step  44k tok/s  6.082B tok
+  step  11610/19080  loss 3.4635  lr 2.13e-04  11.82s/step  44k tok/s  6.088B tok
+  step  11620/19080  loss 3.3602  lr 2.13e-04  11.82s/step  44k tok/s  6.093B tok
+  step  11630/19080  loss 3.3647  lr 2.12e-04  11.82s/step  44k tok/s  6.098B tok
+  step  11640/19080  loss 3.4133  lr 2.12e-04  11.82s/step  44k tok/s  6.103B tok
+  step  11650/19080  loss 3.4177  lr 2.11e-04  11.82s/step  44k tok/s  6.108B tok
+  step  11660/19080  loss 3.3732  lr 2.11e-04  11.82s/step  44k tok/s  6.114B tok
+  step  11670/19080  loss 3.3872  lr 2.10e-04  11.82s/step  44k tok/s  6.119B tok
+  step  11680/19080  loss 3.4166  lr 2.10e-04  11.82s/step  44k tok/s  6.124B tok
+       [best] 训练损失新低 3.3901 (20 步均值) → h16_10B_best.pt
+  step  11690/19080  loss 3.3078  lr 2.09e-04  11.82s/step  44k tok/s  6.129B tok
+  step  11700/19080  loss 3.3996  lr 2.09e-04  11.82s/step  44k tok/s  6.135B tok
+  step  11710/19080  loss 3.3706  lr 2.08e-04  11.82s/step  44k tok/s  6.140B tok
+  step  11720/19080  loss 3.4163  lr 2.08e-04  11.82s/step  44k tok/s  6.145B tok
+  step  11730/19080  loss 3.4042  lr 2.07e-04  11.82s/step  44k tok/s  6.150B tok
+  step  11740/19080  loss 3.4785  lr 2.07e-04  11.82s/step  44k tok/s  6.156B tok
+  step  11750/19080  loss 3.4128  lr 2.06e-04  11.82s/step  44k tok/s  6.161B tok
+  step  11760/19080  loss 3.4040  lr 2.06e-04  11.82s/step  44k tok/s  6.166B tok
+  step  11770/19080  loss 3.3966  lr 2.05e-04  11.82s/step  44k tok/s  6.171B tok
+  step  11780/19080  loss 3.3709  lr 2.05e-04  11.82s/step  44k tok/s  6.177B tok
+  step  11790/19080  loss 3.3899  lr 2.04e-04  11.82s/step  44k tok/s  6.182B tok
+       [eval] val 3.4216  ppl 30.62  rowrank 1.77  cos 0.561 *
+  step  11800/19080  loss 3.3979  lr 2.04e-04  11.82s/step  44k tok/s  6.187B tok
+  step  11810/19080  loss 3.3597  lr 2.03e-04  11.82s/step  44k tok/s  6.192B tok
+  step  11820/19080  loss 3.4328  lr 2.03e-04  11.82s/step  44k tok/s  6.198B tok
+  step  11830/19080  loss 3.3792  lr 2.02e-04  11.82s/step  44k tok/s  6.203B tok
+  step  11840/19080  loss 3.3808  lr 2.02e-04  11.82s/step  44k tok/s  6.208B tok
+  step  11850/19080  loss 3.4147  lr 2.01e-04  11.82s/step  44k tok/s  6.213B tok
+  step  11860/19080  loss 3.4095  lr 2.01e-04  11.82s/step  44k tok/s  6.219B tok
+  step  11870/19080  loss 3.3864  lr 2.00e-04  11.82s/step  44k tok/s  6.224B tok
+  step  11880/19080  loss 3.4067  lr 2.00e-04  11.82s/step  44k tok/s  6.229B tok
+  step  11890/19080  loss 3.4123  lr 1.99e-04  11.82s/step  44k tok/s  6.234B tok
+       [best] 训练损失新低 3.3876 (20 步均值) → h16_10B_best.pt
+  step  11900/19080  loss 3.3825  lr 1.99e-04  11.82s/step  44k tok/s  6.240B tok
+  step  11910/19080  loss 3.3386  lr 1.98e-04  11.82s/step  44k tok/s  6.245B tok
+  step  11920/19080  loss 3.3741  lr 1.98e-04  11.82s/step  44k tok/s  6.250B tok
+  step  11930/19080  loss 3.4042  lr 1.98e-04  11.82s/step  44k tok/s  6.255B tok
+  step  11940/19080  loss 3.4439  lr 1.97e-04  11.82s/step  44k tok/s  6.261B tok
+  step  11950/19080  loss 3.4171  lr 1.97e-04  11.82s/step  44k tok/s  6.266B tok
+  step  11960/19080  loss 3.3915  lr 1.96e-04  11.82s/step  44k tok/s  6.271B tok
+  step  11970/19080  loss 3.4062  lr 1.96e-04  11.82s/step  44k tok/s  6.276B tok
+  step  11980/19080  loss 3.4497  lr 1.95e-04  11.82s/step  44k tok/s  6.281B tok
+  step  11990/19080  loss 3.4204  lr 1.95e-04  11.82s/step  44k tok/s  6.287B tok
+       [eval] val 3.4171  ppl 30.48  rowrank 1.77  cos 0.554 *
+  step  12000/19080  loss 3.4087  lr 1.94e-04  11.82s/step  44k tok/s  6.292B tok
+       [best] 训练损失新低 3.3793 (20 步均值) → h16_10B_best.pt
+  step  12010/19080  loss 3.3847  lr 1.94e-04  11.82s/step  44k tok/s  6.297B tok
+  step  12020/19080  loss 3.4251  lr 1.93e-04  11.82s/step  44k tok/s  6.302B tok
+  step  12030/19080  loss 3.3425  lr 1.93e-04  11.82s/step  44k tok/s  6.308B tok
+  step  12040/19080  loss 3.4411  lr 1.92e-04  11.82s/step  44k tok/s  6.313B tok
+  step  12050/19080  loss 3.4005  lr 1.92e-04  11.82s/step  44k tok/s  6.318B tok
+  step  12060/19080  loss 3.4164  lr 1.91e-04  11.82s/step  44k tok/s  6.323B tok
+  step  12070/19080  loss 3.3936  lr 1.91e-04  11.82s/step  44k tok/s  6.329B tok
+  step  12080/19080  loss 3.4890  lr 1.90e-04  11.82s/step  44k tok/s  6.334B tok
+  step  12090/19080  loss 3.3985  lr 1.90e-04  11.82s/step  44k tok/s  6.339B tok
+  step  12100/19080  loss 3.3552  lr 1.89e-04  11.82s/step  44k tok/s  6.344B tok
+  step  12110/19080  loss 3.3589  lr 1.89e-04  11.82s/step  44k tok/s  6.350B tok
+       [best] 训练损失新低 3.3781 (20 步均值) → h16_10B_best.pt
+  step  12120/19080  loss 3.3916  lr 1.88e-04  11.82s/step  44k tok/s  6.355B tok
+  step  12130/19080  loss 3.4400  lr 1.88e-04  11.82s/step  44k tok/s  6.360B tok
+  step  12140/19080  loss 3.3851  lr 1.87e-04  11.82s/step  44k tok/s  6.365B tok
+  step  12150/19080  loss 3.4357  lr 1.87e-04  11.82s/step  44k tok/s  6.371B tok
+  step  12160/19080  loss 3.4430  lr 1.86e-04  11.82s/step  44k tok/s  6.376B tok
+  step  12170/19080  loss 3.3594  lr 1.86e-04  11.82s/step  44k tok/s  6.381B tok
+  step  12180/19080  loss 3.3870  lr 1.86e-04  11.82s/step  44k tok/s  6.386B tok
+  step  12190/19080  loss 3.4064  lr 1.85e-04  11.82s/step  44k tok/s  6.392B tok
+       [eval] val 3.4127  ppl 30.35  rowrank 1.77  cos 0.551 *
+  step  12200/19080  loss 3.4232  lr 1.85e-04  11.82s/step  44k tok/s  6.397B tok
+  step  12210/19080  loss 3.4301  lr 1.84e-04  11.82s/step  44k tok/s  6.402B tok
+  step  12220/19080  loss 3.3978  lr 1.84e-04  11.82s/step  44k tok/s  6.407B tok
+  step  12230/19080  loss 3.4021  lr 1.83e-04  11.82s/step  44k tok/s  6.413B tok
+  step  12240/19080  loss 3.3316  lr 1.83e-04  11.82s/step  44k tok/s  6.418B tok
+  step  12250/19080  loss 3.4693  lr 1.82e-04  11.82s/step  44k tok/s  6.423B tok
+  step  12260/19080  loss 3.3905  lr 1.82e-04  11.82s/step  44k tok/s  6.428B tok
+  step  12270/19080  loss 3.4077  lr 1.81e-04  11.82s/step  44k tok/s  6.434B tok
+  step  12280/19080  loss 3.3928  lr 1.81e-04  11.82s/step  44k tok/s  6.439B tok
+  step  12290/19080  loss 3.3310  lr 1.80e-04  11.82s/step  44k tok/s  6.444B tok
+  step  12300/19080  loss 3.4428  lr 1.80e-04  11.82s/step  44k tok/s  6.449B tok
+  step  12310/19080  loss 3.4705  lr 1.79e-04  11.82s/step  44k tok/s  6.455B tok
+  step  12320/19080  loss 3.3445  lr 1.79e-04  11.82s/step  44k tok/s  6.460B tok
+  step  12330/19080  loss 3.3497  lr 1.78e-04  11.82s/step  44k tok/s  6.465B tok
+  step  12340/19080  loss 3.3790  lr 1.78e-04  11.82s/step  44k tok/s  6.470B tok

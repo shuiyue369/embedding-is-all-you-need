@@ -1,0 +1,35 @@
+[
+ {
+  "blocks": 2,
+  "r": 4,
+  "params": 1653504,
+  "steps": 50,
+  "tokens_seen": 204800,
+  "val_loss": 3.0067,
+  "ppl": 20.22,
+  "top1": 0.4835,
+  "top5": 0.6677,
+  "train_loss": 3.707,
+  "secs": 12.0,
+  "layers": [
+   {
+    "layer": 0,
+    "row_eff_rank": 1.191,
+    "cloud_PR_flat": 1.96,
+    "cloud_PR_rowmean": 1.82
+   },
+   {
+    "layer": 1,
+    "row_eff_rank": 1.217,
+    "cloud_PR_flat": 2.13,
+    "cloud_PR_rowmean": 1.97
+   },
+   {
+    "layer": 2,
+    "row_eff_rank": 1.662,
+    "cloud_PR_flat": 3.32,
+    "cloud_PR_rowmean": 2.93
+   }
+  ]
+ }
+]

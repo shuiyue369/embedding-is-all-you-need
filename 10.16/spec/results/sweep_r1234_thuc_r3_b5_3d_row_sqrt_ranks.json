@@ -1,0 +1,32 @@
+[
+ {
+  "layer": 0,
+  "row_eff_rank": 1.621,
+  "row_abs_cos": 0.5022
+ },
+ {
+  "layer": 1,
+  "row_eff_rank": 1.647,
+  "row_abs_cos": 0.5006
+ },
+ {
+  "layer": 2,
+  "row_eff_rank": 1.768,
+  "row_abs_cos": 0.4942
+ },
+ {
+  "layer": 3,
+  "row_eff_rank": 1.785,
+  "row_abs_cos": 0.4929
+ },
+ {
+  "layer": 4,
+  "row_eff_rank": 1.772,
+  "row_abs_cos": 0.4934
+ },
+ {
+  "layer": 5,
+  "row_eff_rank": 1.783,
+  "row_abs_cos": 0.4933
+ }
+]

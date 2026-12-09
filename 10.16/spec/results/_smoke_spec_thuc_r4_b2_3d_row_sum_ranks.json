@@ -1,0 +1,17 @@
+[
+ {
+  "layer": 0,
+  "row_eff_rank": 1.316,
+  "row_abs_cos": 0.692
+ },
+ {
+  "layer": 1,
+  "row_eff_rank": 1.284,
+  "row_abs_cos": 0.67
+ },
+ {
+  "layer": 2,
+  "row_eff_rank": 1.299,
+  "row_abs_cos": 0.6611
+ }
+]

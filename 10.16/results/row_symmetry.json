@@ -1,0 +1,122 @@
+[
+ {
+  "r": 4,
+  "row_scale": 0.02,
+  "bias_scale": 0.02,
+  "train_loss": 4.6822,
+  "val_loss": 4.8603,
+  "row_abs_cos": 0.3302,
+  "row_eff_rank": 2.771,
+  "secs": 38.0
+ },
+ {
+  "r": 4,
+  "row_scale": 0.02,
+  "bias_scale": 0.2,
+  "train_loss": 4.6932,
+  "val_loss": 4.863,
+  "row_abs_cos": 0.3296,
+  "row_eff_rank": 2.814,
+  "secs": 37.7
+ },
+ {
+  "r": 4,
+  "row_scale": 0.2,
+  "bias_scale": 0.02,
+  "train_loss": 5.4271,
+  "val_loss": 5.3376,
+  "row_abs_cos": 0.9921,
+  "row_eff_rank": 1.012,
+  "secs": 37.4
+ },
+ {
+  "r": 4,
+  "row_scale": 0.2,
+  "bias_scale": 0.2,
+  "train_loss": 5.4273,
+  "val_loss": 5.3394,
+  "row_abs_cos": 0.9904,
+  "row_eff_rank": 1.014,
+  "secs": 37.3
+ },
+ {
+  "r": 4,
+  "row_scale": 1.0,
+  "bias_scale": 0.2,
+  "train_loss": 5.4421,
+  "val_loss": 5.3636,
+  "row_abs_cos": 0.8792,
+  "row_eff_rank": 1.179,
+  "secs": 37.7
+ },
+ {
+  "r": 4,
+  "row_scale": 1.0,
+  "bias_scale": 0.02,
+  "train_loss": 5.4421,
+  "val_loss": 5.3639,
+  "row_abs_cos": 0.8878,
+  "row_eff_rank": 1.159,
+  "secs": 37.7
+ },
+ {
+  "r": 8,
+  "row_scale": 0.02,
+  "bias_scale": 0.02,
+  "train_loss": 4.7142,
+  "val_loss": 4.853,
+  "row_abs_cos": 0.1806,
+  "row_eff_rank": 5.93,
+  "secs": 74.3
+ },
+ {
+  "r": 8,
+  "row_scale": 0.02,
+  "bias_scale": 0.2,
+  "train_loss": 4.6832,
+  "val_loss": 4.862,
+  "row_abs_cos": 0.1733,
+  "row_eff_rank": 5.83,
+  "secs": 74.7
+ },
+ {
+  "r": 8,
+  "row_scale": 0.2,
+  "bias_scale": 0.02,
+  "train_loss": 5.4024,
+  "val_loss": 5.2746,
+  "row_abs_cos": 0.991,
+  "row_eff_rank": 1.014,
+  "secs": 73.5
+ },
+ {
+  "r": 8,
+  "row_scale": 0.2,
+  "bias_scale": 0.2,
+  "train_loss": 5.4122,
+  "val_loss": 5.2811,
+  "row_abs_cos": 0.9812,
+  "row_eff_rank": 1.016,
+  "secs": 73.7
+ },
+ {
+  "r": 8,
+  "row_scale": 1.0,
+  "bias_scale": 0.2,
+  "train_loss": 5.4438,
+  "val_loss": 5.3643,
+  "row_abs_cos": 0.5856,
+  "row_eff_rank": 1.199,
+  "secs": 74.2
+ },
+ {
+  "r": 8,
+  "row_scale": 1.0,
+  "bias_scale": 0.02,
+  "train_loss": 5.4438,
+  "val_loss": 5.3644,
+  "row_abs_cos": 0.7324,
+  "row_eff_rank": 1.138,
+  "secs": 74.9
+ }
+]

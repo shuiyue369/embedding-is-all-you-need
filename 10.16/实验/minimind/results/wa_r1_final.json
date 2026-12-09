@@ -1,0 +1,54 @@
+{
+  "ckpt": "r1_round2.pt",
+  "step": 29954,
+  "r": 1,
+  "best_ppl": 6.831686790961022,
+  "gate": null,
+  "w": [
+    1.0
+  ],
+  "w_norm": 1.0,
+  "emb_effrank": 418.749267578125,
+  "emb_dim": 512,
+  "emb_energy": [
+    0.1903846561908722,
+    0.38436514139175415,
+    0.5167906880378723
+  ],
+  "row_emb_effrank": 1.0,
+  "layers": [
+    {
+      "effrank": 1.0,
+      "cos": null
+    },
+    {
+      "effrank": 1.0,
+      "cos": null
+    },
+    {
+      "effrank": 1.0,
+      "cos": null
+    },
+    {
+      "effrank": 1.0,
+      "cos": null
+    },
+    {
+      "effrank": 1.0,
+      "cos": null
+    },
+    {
+      "effrank": 1.0,
+      "cos": null
+    },
+    {
+      "effrank": 1.0,
+      "cos": null
+    },
+    {
+      "effrank": 1.0,
+      "cos": null
+    }
+  ],
+  "row_effrank_mean": 1.0
+}

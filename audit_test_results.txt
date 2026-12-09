@@ -1,0 +1,21 @@
+MatrixGPT 当前 v2 审查测试记录
+日期：2026-11-04
+环境：服务器 CPU；未占用训练 GPU
+
+=== 服务器原有 _test_ops_v2.py ===
+1. 注意力(QK-norm+RoPE+r^2) max|diff| = 1.301e-18  PASS
+2. 逐行 LayerNorm          max|diff| = 6.661e-16  PASS
+2b. 单行 vs nn.LayerNorm  max|diff| = 8.882e-16  PASS
+3. SwiGLU 逐行偏置        max|diff| = 0.000e+00  PASS
+4. Block 残差             max|diff| = 0.000e+00  PASS
+5a. 门控系数和 = 1.000000000000000   PASS
+5b. 门控=0 = 只用第一行    max|diff| = 0.000e+00  PASS
+6. 默认门控系数 = [0.25, 0.25, 0.25, 0.25]
+[PASS] 全部算子与定义一致
+
+=== 新增 audit_current_model.py ===
+1. 任意门控的原始残差读出公式: max|diff| = 6.939e-17  PASS
+2. 三个门控均获得非零有限梯度: PASS (grad=[-0.00046974165046763296, -0.0028861525425709377, 0.0033157383561029747])
+3. causal 前缀不受未来 token 影响: max|diff| = 0.000e+00  PASS
+4. chunk=7 与全量 CE: loss diff=4.768e-07, grad max diff=1.490e-08 (blocks.0.mlp.b_down)  PASS
+5. r=1 单行读出退化: max|diff| = 0.000e+00  PASS

@@ -1,0 +1,6 @@
+prompt: '人工智能的未来是'
+model: conv_compress_transformer
+best_step: 11500 best_val: 2.791760
+temperature: 0.8 top_k: 50 max_new_tokens: 200
+----------------------------------------------------------------------
+人工智能的未来是充满激情和挑战的，但同时也需要有更多的思考和研究。<|endoftext|>

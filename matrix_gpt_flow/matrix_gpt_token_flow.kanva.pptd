@@ -1,0 +1,43 @@
+version: v2
+title: 一个 token 如何穿过 r×d MatrixGPT
+size: [1600, 1200]
+theme:
+  colors:
+    bg: "#F7F6F2"
+    ink: "#17201D"
+    muted: "#66716C"
+    line: "#C9CEC9"
+    panel: "#FFFFFF"
+    green: "#16775A"
+    greenLight: "#E3EFE9"
+    greenMid: "#B9D7C9"
+    amber: "#B56A18"
+    amberLight: "#F4E8D7"
+    grayLight: "#ECEEEB"
+  textStyles:
+    title:
+      fontSize: 36
+      color: "$ink"
+      fontFamily: MiSans
+      bold: true
+    subtitle:
+      fontSize: 14
+      color: "$muted"
+      fontFamily: MiSans
+    section:
+      fontSize: 20
+      color: "$ink"
+      fontFamily: MiSans
+      bold: true
+    node:
+      fontSize: 16
+      color: "$ink"
+      fontFamily: MiSans
+      lineHeight: 1.25
+    small:
+      fontSize: 13
+      color: "$muted"
+      fontFamily: MiSans
+      lineHeight: 1.3
+pages:
+  - pages/1_token_flow.page

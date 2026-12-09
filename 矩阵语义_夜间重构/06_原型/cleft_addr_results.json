@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "model": "LOOM-5 + address register",
+    "task": "hard k=2,w=0",
+    "steps": 1000,
+    "seed": 0,
+    "gamma_init": 1.0,
+    "chance": 0.125,
+    "trivial_set_shortcut": 0.5,
+    "time": "2026-11-21 01:12:12"
+  },
+  "arms": {
+    "A_dual_no_reg": {
+      "ans_acc": 0.3594,
+      "what_acc": 0.2899,
+      "which_acc": 0.4407,
+      "twin_acc": 0.3848,
+      "pair_acc": 0.1934,
+      "rename_acc": 0.3828,
+      "type_acc": 1.0,
+      "params": 9630,
+      "gamma": 1.0,
+      "nan": false,
+      "max_cond": 8955.2,
+      "sec": 13.3
+    },
+    "B_single_reg": {
+      "ans_acc": 0.2852,
+      "what_acc": 0.2101,
+      "which_acc": 0.3729,
+      "twin_acc": 0.2793,
+      "pair_acc": 0.1543,
+      "rename_acc": 0.2656,
+      "type_acc": 1.0,
+      "params": 10365,
+      "gamma": 1.02,
+      "nan": false,
+      "max_cond": 3688.5,
+      "sec": 9.4
+    },
+    "C_dual_reg": {
+      "ans_acc": 0.3652,
+      "what_acc": 0.3007,
+      "which_acc": 0.4407,
+      "twin_acc": 0.3867,
+      "pair_acc": 0.1934,
+      "rename_acc": 0.3828,
+      "type_acc": 1.0,
+      "params": 9630,
+      "gamma": 1.046,
+      "nan": false,
+      "max_cond": 9479.9,
+      "sec": 13.6
+    }
+  },
+  "verdict": {
+    "best": 0.3652,
+    "matrix_plus_one_bit_binds": false,
+    "outer_product_route_dead": true,
+    "reg_gain_on_dual": 0.0058
+  }
+}

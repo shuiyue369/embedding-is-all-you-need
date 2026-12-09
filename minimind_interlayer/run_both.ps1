@@ -1,0 +1,2 @@
+﻿& "C:\Users\34318\Desktop\V4flash工作区\M3FD-pipeline\python310\python.exe" "C:\Users\34318\Desktop\embedding is all you need\minimind_interlayer\train_round3.py" --arm ctrl --steps 600 --eval-every 100
+& "C:\Users\34318\Desktop\V4flash工作区\M3FD-pipeline\python310\python.exe" "C:\Users\34318\Desktop\embedding is all you need\minimind_interlayer\train_round3.py" --arm inter --steps 600 --eval-every 100

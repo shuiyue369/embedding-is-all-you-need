@@ -1,0 +1,644 @@
+﻿
+
+Hybrid Dual-Path Linear Transformations for Efficient Transformer Architectures
+
+Skip to main content
+
+Report GitHub Issue
+
+ 脳
+
+Title:
+
+Content selection saved. Describe the issue below:
+
+Description:
+
+Submit without GitHub
+ Submit in GitHub
+
+Why HTML?
+ 
+ Report Issue
+ 
+ Back to Abstract
+
+Download PDF
+ 
+ Contents
+
+Reading mode
+
+Colour theme
+
+License: arXiv.org perpetual non-exclusive license
+
+arXiv:2602.07070v1 [cs.LG] 05 Feb 2026
+
+Hybrid Dual-Path Linear Transformations for Efficient Transformer Architectures
+
+Vladimer Khasia 
+
+Affiliation:聽Independent Researcher
+
+Email:聽vladimer.khasia.1@gmail.com
+
+February 05, 2026
+
+Abstract
+
+Standard Transformer architectures rely heavily on dense linear transformations, treating feature projection as a monolithic, full-rank operation. We argue that this formulation is inefficient and lacks the structural inductive bias necessary for distinguishing between local feature preservation and global context integration. To address this, we introduce the Hybrid Dual-Path Linear (HDPL) operator, which decomposes the affine transformation into two topologically distinct pathways: a sparse block-diagonal component for high-rank local processing, and a low-rank Variational Autoencoder (VAE) bottleneck for global context regularization.
+
+By 鈥渟urgically鈥?replacing specific projections (Query, Key, Value, Gate, Up) with HDPL operators while retaining standard dense layers for aggregation (Output, Down), we achieve a superior balance of efficiency and representational power. Experiments on the FineWeb-Edu dataset demonstrate that the HDPL architecture outperforms a standard Llama-style baseline, reducing validation loss while simultaneously reducing parameter count by 鈮?/mo>6.8%\approx 6.8\%. Beyond immediate performance gains, we discuss how the explicit materialization of a probabilistic latent space within the Transformer backbone serves as a vital architectural affordance, offering new pathways for inference-time or hypernetwork induced control, continual adaptation, interpretability, and cross-model or cross-modal synchronization.
+
+The code is available at https://github.com/VladimerKhasia/HDPL
+
+HybridDualPath
+
+Surgical IntegrationInput XX[B,L,D][B,L,D]Transpose (1, 2)鈫?/mo>[B,D,L]\to[B,D,L]Block-Diag Linear(Conv1d, Groups=NN)Transpose (1, 2)鈫?/mo>[B,L,D]\to[B,L,D]渭\muEnclog鈦?/mo>蟽2\log\sigma^{2}Enc饾挬\mathcal{N}SiLUDecoder(Low Rank)鈩?/mi>J鈥?/mo>S鈥?/mo>D\mathcal{L}_{JSD}(Layer Loss)+Output YYDetail PathZZContext PathToken Emb + PosRMSNormWQW_{Q}WKW_{K}WVW_{V}Rotary Embeddings+Scaled Dot-Product AttnWOW_{O} (Standard)+RMSNormWG鈥?/mo>a鈥?/mo>t鈥?/mo>eW_{Gate}WU鈥?/mo>pW_{Up}脳\timesSiLUWD鈥?/mo>o鈥?/mo>w鈥?/mo>nW_{Down} (Standard)+To Next Layer鈭?/mo>鈩?/mi>J鈥?/mo>S鈥?/mo>D\sum\mathcal{L}_{JSD}(Total Aux Loss)from Q,K,VLegend:Standard ProjectionHybridDualPathAuxiliary Loss Flow
+(a) Topology-Corrected Projection (Hybrid Layer)(b) Transformer Integration
+
+Figure 1: Architecture Overview: (a) The proposed HybridDualPath layer decomposes projections into a sparse detail path and a global VAE context path. (b) The integration within the Transformer block, where WQ,WK,WVW_{Q},W_{K},W_{V} (Attention) and WG鈥?/mo>a鈥?/mo>t鈥?/mo>e,WU鈥?/mo>pW_{Gate},W_{Up} (MLP) are replaced by our hybrid layer (Red), while WOW_{O} and WD鈥?/mo>o鈥?/mo>w鈥?/mo>nW_{Down} remain standard (Blue) to aggregate features.
+
+1 Introduction
+
+The Transformer architecture (Vaswani et al., 2017) has established itself as the de facto standard for sequence modeling tasks, driven largely by the predictable scalability of its performance with respect to parameter count and compute (Kaplan et al., 2020; Hoffmann et al., 2022). However, this scaling relies heavily on the stacking of dense linear transformations鈥攕pecifically within the Multi-Head Attention (MHA) and Feed-Forward Network (FFN) blocks鈥攚hich constitute the vast majority of the model鈥檚 parameters and computational footprint (FLOPs).
+
+Standard approaches to mitigating this computational burden often involve post-hoc compression techniques such as quantization (Dettmers et al., 2022), pruning (Hoefler et al., 2021), or low-rank adaptation (Hu et al., 2021). While effective, these methods typically view the weight matrix 饾悥鈭?/mo>鈩?/mi>do鈥?/mo>u鈥?/mo>t脳di鈥?/mo>n\mathbf{W}\in\mathbb{R}^{d_{out}\times d_{in}} as a monolithic entity to be compressed uniformly. We argue that this view ignores the distinct topological roles played by linear projections: preserving local feature identity (high-rank, sparse) versus integrating global context (low-rank, dense). Imposing a low-rank bottleneck uniformly across a layer risks collapsing the high-frequency feature details necessary for precise token representation, while unstructured sparsity fails to capture the semantic correlations inherent in language.
+
+In this work, we propose a Surgical Hybrid Architecture that fundamentally rethinks the parametrization of the linear layer. We introduce the Hybrid Dual-Path Linear (HDPL) operator, which decomposes the affine transformation into two topologically distinct pathways:
+
+1. 
+
+A Local Detail Path parametrized by block-diagonal sparsity, ensuring high-rank capacity for maintaining feature specificity without cross-group interference.
+
+2. 
+
+A Global Context Path parametrized by a low-rank Variational Autoencoder (VAE) (Kingma and Welling, 2022), which acts as a stochastic information bottleneck to capture and regularize global dependencies.
+
+Unlike previous structured matrix approaches that rely on fixed patterns (e.g., Monarch matrices (Dao et al., 2022)), our approach integrates a probabilistic regularizer鈥攖he Bounded Kullback-Leibler (KL) divergence鈥攄irectly into the forward pass of the linear layer. This enforces a disentangled latent representation of the global context, effectively filtering noise during the training process.
+
+We evaluate this methodology by surgically replacing the Query (WqW_{q}), Key (WkW_{k}), Value (WvW_{v}), Gate (Wg鈥?/mo>a鈥?/mo>t鈥?/mo>eW_{gate}), and Up (Wu鈥?/mo>pW_{up}) projections in a Llama-style Transformer (Touvron et al., 2023), while retaining standard dense projections for the Output (WoW_{o}) and Down (Wd鈥?/mo>o鈥?/mo>w鈥?/mo>nW_{down}) layers to preserve aggregation capacity. Training on the FineWeb-Edu dataset (Penedo et al., 2024), our experiments demonstrate that the HDPL-enhanced model outperforms a standard dense baseline while reducing the parameter count by approximately 6.8%6.8\%.
+
+Our contributions are as follows:
+
+鈥?/span> 
+
+We formalize the Hybrid Dual-Path Linear (HDPL) operator, a mathematically rigorous replacement for dense layers that combines block-diagonal sparsity with variational low-rank approximation.
+
+鈥?/span> 
+
+We provide a Surgical Integration Strategy that identifies which Transformer sub-components benefit from hybrid topology versus those that require full-rank density.
+
+鈥?/span> 
+
+We provide empirical evidence that integrating VAE bottlenecks into the Transformer backbone acts as a superior inductive bias for language modeling, yielding better convergence properties than fully deterministic over-parameterized baselines.
+
+2 Methodology
+
+We propose a surgically applied modification to the linear projections within the Transformer architecture. We replace standard dense linear layers with a Hybrid Dual-Path Linear (HDPL) operator. This operator decomposes the transformation of the input representations into two distinct topological paths: a High-Rank Local Path utilizing block-diagonal sparsity to preserve feature specificity, and a Low-Rank Variational Path utilizing a stochastic bottleneck to capture global context.
+
+2.1 The Hybrid Dual-Path Operator
+
+Let 饾惐鈭?/mo>鈩?/mi>B脳L脳Di鈥?/mo>n\mathbf{x}\in\mathbb{R}^{B\times L\times D_{in}} denote an input tensor, where BB is the batch size, LL is the sequence length, and Di鈥?/mo>nD_{in} is the input dimension. A standard linear layer computes 饾惒=饾惐饾悥鈯?/mo>\mathbf{y}=\mathbf{x}\mathbf{W}^{\top}, where 饾悥鈭?/mo>鈩?/mi>Do鈥?/mo>u鈥?/mo>t脳Di鈥?/mo>n\mathbf{W}\in\mathbb{R}^{D_{out}\times D_{in}}. The HDPL operator, denoted as 鈩?/mi>鈦?/mo>(饾惐)\mathcal{H}(\mathbf{x}), approximates this transformation via the sum of a sparse local term and a dense global term:
+
+鈩?/mi>鈦?/mo>(饾惐)=唯local鈥?/mo>(饾惐)鈴?/mo>Detail Path+桅global鈥?/mo>(饾惐)鈴?/mo>Context Path\mathcal{H}(\mathbf{x})=\underbrace{\Psi_{\text{local}}(\mathbf{x})}_{\text{Detail Path}}+\underbrace{\Phi_{\text{global}}(\mathbf{x})}_{\text{Context Path}}
+
+(1)
+
+2.1.1 Path 1: Block-Diagonal Local Projection
+
+The local path, 唯local\Psi_{\text{local}}, is designed to maintain high-rank transformations within local feature subspaces while reducing parameter count. We partition the input dimension Di鈥?/mo>nD_{in} and output dimension Do鈥?/mo>u鈥?/mo>tD_{out} into KK disjoint blocks (groups). Assuming Di鈥?/mo>nD_{in} and Do鈥?/mo>u鈥?/mo>tD_{out} are divisible by KK, the weight matrix 饾悥(B)\mathbf{W}^{(B)} takes a block-diagonal form:
+
+饾悥(B)=diag鈥?/mo>(饾悥1,饾悥2,鈥?/mi>,饾悥K),where聽鈥?/mo>饾悥k鈭?/mo>鈩?/mi>Do鈥?/mo>u鈥?/mo>tK脳Di鈥?/mo>nK\mathbf{W}^{(B)}=\text{diag}(\mathbf{W}_{1},\mathbf{W}_{2},\dots,\mathbf{W}_{K}),\quad\text{where }\mathbf{W}_{k}\in\mathbb{R}^{\frac{D_{out}}{K}\times\frac{D_{in}}{K}}
+
+(2)
+
+The operation is efficiently implemented via grouped 1D convolution. For an input vector 饾惐t\mathbf{x}_{t} at time step tt, the transformation is:
+
+唯local鈥?/mo>(饾惐t)=饾惐t鈥?/mo>(饾悥(B))鈯?/mo>\Psi_{\text{local}}(\mathbf{x}_{t})=\mathbf{x}_{t}(\mathbf{W}^{(B)})^{\top}
+
+(3)
+
+This path preserves the 鈥漣dentity鈥?and high-frequency details of the signal by preventing cross-group interference, effectively modeling independent feature subspaces.
+
+2.1.2 Path 2: Variational Global Context
+
+To compensate for the lack of cross-group communication in the local path, we introduce a global context path 桅global\Phi_{\text{global}} parameterized as a Variational Autoencoder (VAE) bottleneck. This path projects the input into a low-dimensional latent space 饾挼鈯?/mo>鈩?/mi>R\mathcal{Z}\subset\mathbb{R}^{R}, where R鈮?/mo>Di鈥?/mo>nR\ll D_{in} is the rank.
+
+The encoding stage predicts the parameters of the posterior distribution q鈦?/mo>(饾惓|饾惐)=饾挬鈦?/mo>(饾潄,diag鈥?/mo>(饾潏2))q(\mathbf{z}|\mathbf{x})=\mathcal{N}(\bm{\mu},\text{diag}(\bm{\sigma}^{2})):
+
+饾潄\displaystyle\bm{\mu}
+=饾惐饾悥渭鈯?/mo>,饾悥渭鈭?/mo>鈩?/mi>R脳Di鈥?/mo>n\displaystyle=\mathbf{x}\mathbf{W}_{\mu}^{\top},\quad\mathbf{W}_{\mu}\in\mathbb{R}^{R\times D_{in}}
+
+(4)
+
+log鈦?/mo>饾潏2\displaystyle\log\bm{\sigma}^{2}
+=饾惐饾悥蟽鈯?/mo>,饾悥蟽鈭?/mo>鈩?/mi>R脳Di鈥?/mo>n\displaystyle=\mathbf{x}\mathbf{W}_{\sigma}^{\top},\quad\mathbf{W}_{\sigma}\in\mathbb{R}^{R\times D_{in}}
+
+(5)
+
+During training, we utilize the reparameterization trick to sample 饾惓\mathbf{z}:
+
+饾惓=饾潄+饾潏鈯?/mo>系,系鈭?/mo>饾挬鈦?/mo>(饾煄,饾悎)\mathbf{z}=\bm{\mu}+\bm{\sigma}\odot\bm{\epsilon},\quad\bm{\epsilon}\sim\mathcal{N}(\mathbf{0},\mathbf{I})
+
+(6)
+
+During inference, the operation is deterministic, setting 饾惓=饾潄\mathbf{z}=\bm{\mu}. The latent representation 饾惓\mathbf{z} is then passed through a non-linearity 蟽鈦?/mo>(鈰?/mo>)\sigma(\cdot) (specifically SiLU) and projected back to the output dimension via a decoder 饾悥d鈥?/mo>e鈥?/mo>c鈭?/mo>鈩?/mi>Do鈥?/mo>u鈥?/mo>t脳R\mathbf{W}_{dec}\in\mathbb{R}^{D_{out}\times R}:
+
+桅global鈥?/mo>(饾惐)=饾悥d鈥?/mo>e鈥?/mo>c鈥?/mo>蟽鈥?/mo>(饾惓)\Phi_{\text{global}}(\mathbf{x})=\mathbf{W}_{dec}\sigma(\mathbf{z})
+
+(7)
+
+2.2 Algorithm Specification
+
+The forward pass of the HDPL layer, including the auxiliary loss calculation, is formally specified in Algorithm 1.
+
+Algorithm 1 Hybrid Dual-Path Linear (HDPL) Forward Pass
+
+1:
+
+Input 饾惐鈭?/mo>鈩?/mi>B脳L脳Di鈥?/mo>n\mathbf{x}\in\mathbb{R}^{B\times L\times D_{in}}, Rank RR, Groups KK, Scaling 尾\beta
+
+2:
+
+Output 饾惒\mathbf{y}, Auxiliary Loss 鈩?/mi>a鈥?/mo>u鈥?/mo>x\mathcal{L}_{aux}
+
+3:
+
+Path 1: Local (Block-Diagonal)
+
+4:
+
+饾惒local鈫?/mo>GroupedConv1D鈥?/mo>(饾惐,groups=K)\mathbf{y}_{\text{local}}\leftarrow\text{GroupedConv1D}(\mathbf{x},\text{groups}=K) 鈯?/mo>\triangleright Eq. 3
+
+5:
+
+Path 2: Global (Variational)
+
+6:
+
+饾潄鈫?/mo>Linear渭鈥?/mo>(饾惐)\bm{\mu}\leftarrow\text{Linear}_{\mu}(\mathbf{x})
+
+7:
+
+log鈦?/mo>饾惎鈫?/mo>Linear蟽鈥?/mo>(饾惐)\log\mathbf{v}\leftarrow\text{Linear}_{\sigma}(\mathbf{x})
+
+8:
+
+if Training then
+
+9:
+
+鈥冣€?math id="alg1.l9.m1" class="ltx_Math" alttext="\bm{\sigma}\leftarrow\exp(0.5\cdot\log\mathbf{v})" display="inline" intent=":literal">饾潏鈫?/mo>exp鈦?/mo>(0.5鈰?/mo>log鈦?/mo>饾惎)\bm{\sigma}\leftarrow\exp(0.5\cdot\log\mathbf{v})
+
+10:
+
+鈥冣€?math id="alg1.l10.m1" class="ltx_Math" alttext="\bm{\epsilon}\sim\mathcal{N}(\mathbf{0},\mathbf{I})" display="inline" intent=":literal">系鈭?/mo>饾挬鈦?/mo>(饾煄,饾悎)\bm{\epsilon}\sim\mathcal{N}(\mathbf{0},\mathbf{I})
+
+11:
+
+鈥冣€?math id="alg1.l11.m1" class="ltx_Math" alttext="\mathbf{z}\leftarrow\bm{\mu}+\bm{\sigma}\odot\bm{\epsilon}" display="inline" intent=":literal">饾惓鈫?/mo>饾潄+饾潏鈯?/mo>系\mathbf{z}\leftarrow\bm{\mu}+\bm{\sigma}\odot\bm{\epsilon}
+
+12:
+
+鈥冣€?math id="alg1.l12.m1" class="ltx_Math" alttext="\mathcal{L}_{aux}\leftarrow\text{BoundedKL}(\bm{\mu},\log\mathbf{v})\times\beta" display="inline" intent=":literal">鈩?/mi>a鈥?/mo>u鈥?/mo>x鈫?/mo>BoundedKL鈥?/mo>(饾潄,log鈦?/mo>饾惎)脳尾\mathcal{L}_{aux}\leftarrow\text{BoundedKL}(\bm{\mu},\log\mathbf{v})\times\beta
+
+13:
+
+else
+
+14:
+
+鈥冣€?math id="alg1.l14.m1" class="ltx_Math" alttext="\mathbf{z}\leftarrow\bm{\mu}" display="inline" intent=":literal">饾惓鈫?/mo>饾潄\mathbf{z}\leftarrow\bm{\mu}
+
+15:
+
+鈥冣€?math id="alg1.l15.m1" class="ltx_Math" alttext="\mathcal{L}_{aux}\leftarrow 0" display="inline" intent=":literal">鈩?/mi>a鈥?/mo>u鈥?/mo>x鈫?/mo>0\mathcal{L}_{aux}\leftarrow 0
+
+16:
+
+end if
+
+17:
+
+饾惒global鈫?/mo>Lineard鈥?/mo>e鈥?/mo>c鈥?/mo>(SiLU鈥?/mo>(饾惓))\mathbf{y}_{\text{global}}\leftarrow\text{Linear}_{dec}(\text{SiLU}(\mathbf{z}))
+
+18:
+
+Combine
+
+19:
+
+饾惒鈫?/mo>饾惒local+饾惒global\mathbf{y}\leftarrow\mathbf{y}_{\text{local}}+\mathbf{y}_{\text{global}}
+
+20:
+
+return 饾惒,鈩?/mi>a鈥?/mo>u鈥?/mo>x\mathbf{y},\mathcal{L}_{aux}
+
+2.3 Training Objective and Regularization
+
+The training objective is augmented with a regularization term derived from the Kullback-Leibler (KL) divergence between the approximate posterior q鈦?/mo>(饾惓|饾惐)q(\mathbf{z}|\mathbf{x}) and a standard normal prior p鈦?/mo>(饾惓)=饾挬鈦?/mo>(饾煄,饾悎)p(\mathbf{z})=\mathcal{N}(\mathbf{0},\mathbf{I}). To ensure training stability and prevent posterior collapse, we employ a Bounded KL objective acting as a proxy for the Geometric Jensen-Shannon Divergence:
+
+鈩?/mi>K鈥?/mo>L=鈭?/mo>12鈭?/mo>j=1R(1+log(饾潏j2)鈭?/mo>饾潄j2鈭?/mo>饾潏j2)\mathcal{L}_{KL}=-\frac{1}{2}\sum_{j=1}^{R}\left(1+\log(\bm{\sigma}_{j}^{2})-\bm{\mu}_{j}^{2}-\bm{\sigma}_{j}^{2}\right)
+
+(8)
+
+鈩?/mi>a鈥?/mo>u鈥?/mo>x=尾鈰?/mo>1N鈭?/mo>i=1Nclamp(鈩?/mi>K鈥?/mo>L(i),max=ln2)\mathcal{L}_{aux}=\beta\cdot\frac{1}{N}\sum_{i=1}^{N}\text{clamp}(\mathcal{L}_{KL}^{(i)},\text{max}=\ln 2)
+
+(9)
+
+where 尾\beta is a hyperparameter balancing reconstruction fidelity and latent space regularization. The total loss for the network is 鈩?/mi>t鈥?/mo>o鈥?/mo>t鈥?/mo>a鈥?/mo>l=鈩?/mi>C鈥?/mo>E+鈭?/mo>l鈭?/mo>饾挳鈩?/mi>a鈥?/mo>u鈥?/mo>x(l)\mathcal{L}_{total}=\mathcal{L}_{CE}+\sum_{l\in\mathcal{S}}\mathcal{L}_{aux}^{(l)}, where 饾挳\mathcal{S} is the set of hybrid layers.
+
+2.4 Surgical Integration into Transformer
+
+We define a configuration set 饾挒h鈥?/mo>y鈥?/mo>b鈥?/mo>r鈥?/mo>i鈥?/mo>d={Wq,Wk,Wv,Wg鈥?/mo>a鈥?/mo>t鈥?/mo>e,Wu鈥?/mo>p}\mathcal{C}_{hybrid}=\{W_{q},W_{k},W_{v},W_{gate},W_{up}\} representing the linear projections eligible for hybrid replacement. The output projection WoW_{o} and the MLP down-projection Wd鈥?/mo>o鈥?/mo>w鈥?/mo>nW_{down} retain standard dense formulations to ensure full-rank capacity at the aggregation points of the Attention and FFN blocks, respectively.
+
+For a given attention head hh, the query, key, and value projections become:
+
+Qh,鈩?/mi>Q=鈩?/mi>q鈥?/mo>(饾惐),Kh,鈩?/mi>K=鈩?/mi>k鈥?/mo>(饾惐),Vh,鈩?/mi>V=鈩?/mi>v鈥?/mo>(饾惐)Q_{h},\mathcal{L}_{Q}=\mathcal{H}_{q}(\mathbf{x}),\quad K_{h},\mathcal{L}_{K}=\mathcal{H}_{k}(\mathbf{x}),\quad V_{h},\mathcal{L}_{V}=\mathcal{H}_{v}(\mathbf{x})
+
+(10)
+
+Similarly, in the Feed-Forward Network (FFN) using SiLU gating:
+
+饾悹,鈩?/mi>g\displaystyle\mathbf{g},\mathcal{L}_{g}
+=鈩?/mi>g鈥?/mo>a鈥?/mo>t鈥?/mo>e鈥?/mo>(饾惐)\displaystyle=\mathcal{H}_{gate}(\mathbf{x})
+
+(11)
+
+饾惍,鈩?/mi>u\displaystyle\mathbf{u},\mathcal{L}_{u}
+=鈩?/mi>u鈥?/mo>p鈥?/mo>(饾惐)\displaystyle=\mathcal{H}_{up}(\mathbf{x})
+
+(12)
+
+饾惐f鈥?/mo>f鈥?/mo>n\displaystyle\mathbf{x}_{ffn}
+=Wd鈥?/mo>o鈥?/mo>w鈥?/mo>n鈥?/mo>(SiLU鈥?/mo>(饾悹)鈯?/mo>饾惍)\displaystyle=W_{down}(\text{SiLU}(\mathbf{g})\odot\mathbf{u})
+
+(13)
+
+2.5 Complexity Analysis
+
+The parameter complexity of a standard linear layer is 饾挭鈦?/mo>(Di鈥?/mo>n鈥?/mo>Do鈥?/mo>u鈥?/mo>t)\mathcal{O}(D_{in}D_{out}). The HDPL operator reduces this to:
+
+饾挭鈦?/mo>(Di鈥?/mo>n鈥?/mo>Do鈥?/mo>u鈥?/mo>tK+2鈰?/mo>Di鈥?/mo>n鈥?/mo>R+Do鈥?/mo>u鈥?/mo>t鈥?/mo>R)\mathcal{O}\left(\frac{D_{in}D_{out}}{K}+2\cdot D_{in}R+D_{out}R\right)
+
+(14)
+
+Given that K鈮?/mo>1K\geq 1 and R鈮?/mo>Di鈥?/mo>nR\ll D_{in}, the HDPL operator significantly reduces memory footprint and FLOPs while theoretically maintaining the capacity to model both high-frequency local dependencies (via the block diagonal term) and low-frequency global dependencies (via the low-rank term).
+
+3 Experiments
+
+We evaluate the efficacy of the proposed Hybrid Dual-Path Linear (HDPL) operator (Section 2) by integrating it into a standard Transformer language model. We focus on a 鈥漇urgical鈥?configuration where the HDPL operator replaces the Query (WqW_{q}), Key (WkW_{k}), Value (WvW_{v}), Gate (Wg鈥?/mo>a鈥?/mo>t鈥?/mo>eW_{gate}), and Up (Wu鈥?/mo>pW_{up}) projections. Consistent with the aggregation theory of Transformers, we retain the standard dense formulation for the Output (WoW_{o}) and Down (Wd鈥?/mo>o鈥?/mo>w鈥?/mo>nW_{down}) projections to preserve full-rank feature mixing at the summation nodes of the residual stream.
+
+3.1 Experimental Setup
+
+Dataset. We train all models on the FineWeb-Edu dataset (Penedo et al., 2024), a high-quality educational subset of the Common Crawl. The dataset is tokenized using the SmolLM2 tokenizer (Allal et al., 2025) with a vocabulary size of V=49,152V=49,152. We utilize a streaming configuration with a sequence length of L=2048L=2048.
+
+Architecture. We compare two architectures:
+
+1. 
+
+Baseline Transformer:
+
+A standard Llama-style architecture using RMSNorm, Rotary Positional Embeddings (RoPE), and SwiGLU activations. All linear layers are standard dense matrices.
+
+2. 
+
+Surgical Hybrid Transformer:
+
+Identical architecture, but with 饾挒h鈥?/mo>y鈥?/mo>b鈥?/mo>r鈥?/mo>i鈥?/mo>d={Wq,Wk,Wv,Wg鈥?/mo>a鈥?/mo>t鈥?/mo>e,Wu鈥?/mo>p}\mathcal{C}_{hybrid}=\{W_{q},W_{k},W_{v},W_{gate},W_{up}\} replaced by HDPL operators. The latent rank is set to R=128R=128 and the scaling factor 尾=0.001\beta=0.001.
+
+Both models share the same depth (N=4N=4 layers), model dimension (D=512D=512), and attention heads (H=8H=8).
+
+Training Protocol. Models are trained for 20,00020,000 steps using the AdamW optimizer with 尾1=0.9,尾2=0.95\beta_{1}=0.9,\beta_{2}=0.95. We employ a cosine learning rate schedule with a warmup of 10001000 steps and a peak learning rate of 8脳10鈭?/mo>48\times 10^{-4} (see Appendix A.1 for full details).
+
+3.2 Results and Analysis
+
+Parameter Efficiency and Compression.
+As detailed in Table 1, the Surgical Hybrid method reduces the total parameter count from 67.167.1M to 62.562.5M, representing a 鈮?/mo>6.8%\approx 6.8\% reduction in total model size (including embeddings). When considering only the transformed layers, the compression ratio is significantly higher. Despite this reduction in capacity, the Hybrid model demonstrates superior representational power.
+
+Table 1: Comparison of Baseline vs. Surgical Hybrid Method. Loss values are reported on the validation split of FineWeb-Edu. The Hybrid method achieves lower perplexity with fewer parameters.
+
+Model
+Params (M)
+Size (MB)
+Final Val Loss
+Min Val Loss
+
+Baseline (Dense)
+67.11
+256.02
+4.3206
+4.3206
+
+Surgical Hybrid (Ours)
+62.53
+238.54
+4.2838
+4.2838
+
+Convergence Dynamics.
+Figure 2 illustrates the validation loss trajectories. The Baseline model follows a standard convergence curve, plateauing near a loss of 4.324.32 around step 17,000. Conversely, the Surgical Hybrid model consistently outperforms the baseline after the initial warmup phase. By step 10,000, the Hybrid model reaches a loss of 4.384.38, while the Baseline is at 4.444.44. The Hybrid model continues to improve, reaching a final validation loss of 4.2844.284.
+
+This result suggests that the dual-path topology鈥攃ombining sparse high-rank local operations with a low-rank global variational bottleneck鈥攁cts as an effective inductive bias. The auxiliary loss 鈩?/mi>a鈥?/mo>u鈥?/mo>x\mathcal{L}_{aux}, which stabilizes the VAE path, remains negligible throughout training (it increases if out and down projections are replaced with hybrid architecture as well), indicating that the regularization term effectively shapes the latent space without dominating the gradient signal.
+
+Figure 2: Validation Loss Trajectories. Comparison of the Baseline (Light Blue) and Surgical Hybrid (Dark Blue) models over 20,000 training steps. The Surgical Hybrid method exhibits strictly better sample efficiency, achieving lower loss values earlier in training and converging to a superior optimum (4.28 vs 4.32) despite having fewer parameters.
+
+Computational Throughput.
+We observe a trade-off in wall-clock throughput. The Baseline model processes 鈮?/mo>480\approx 480k tokens/sec, while the Hybrid model processes 鈮?/mo>270\approx 270k tokens/sec on TPU v3 hardware. This discrepancy is attributed to the current implementation of the HDPL operator, which relies on grouped convolutions and VAE sampling in PyTorch, lacking the highly fused kernel optimizations available for standard dense matrix multiplications (GEMM) on XLA devices. However, the increased information density (loss decrease per parameter) suggests that with kernel fusion, the HDPL operator could offer a favorable Pareto frontier for inference-constrained environments.
+
+4 Discussion
+
+Our results demonstrate that the dense linear transformation, a ubiquitous primitive in Transformer architectures, acts as an over-parameterized upper bound on the necessary complexity for feature projection. By decomposing the transformation into a sparse, high-rank deterministic path and a low-rank stochastic path, the proposed Hybrid Dual-Path Linear (HDPL) operator achieves a superior validation loss (4.284.28 vs. 4.324.32) with significantly fewer parameters (62.562.5M vs 67.167.1M).
+
+4.1 Architectural Implications of the Dual-Path Topology
+
+The convergence properties observed in Figure 2 suggest that the inductive bias of the HDPL operator aligns better with the underlying structure of language data than standard affine transformations. We posit that the block-diagonal path (唯local\Psi_{\text{local}}) effectively preserves local manifold geometry and high-frequency feature identity, preventing the 鈥漮versmoothing鈥?often associated with low-rank approximations. Simultaneously, the Variational Autoencoder path (桅global\Phi_{\text{global}}) captures global correlations.
+
+The superior generalization of the HDPL model indicates that the imposition of a Kullback-Leibler divergence penalty (鈩?/mi>a鈥?/mo>u鈥?/mo>x\mathcal{L}_{aux}) acts not merely as a regularizer, but as an information bottleneck. This forces the global path to learn a compressed, semantic representation of the input features, filtering out noise that a full-rank matrix might otherwise overfit.
+
+4.2 The Strategic Utility of the VAE Bottleneck
+
+Beyond the immediate gains in parameter efficiency, the incorporation of a variational bottleneck within the Transformer layers introduces distinct functional capabilities absent in standard architectures. We identify three key areas where this architectural choice serves as a foundational enabler for future research.
+
+4.2.1 Inference-Time Adaptability and Control
+
+The explicit materialization of a latent variable 饾惓鈭?/mo>q鈦?/mo>(饾惓|饾惐)\mathbf{z}\sim q(\mathbf{z}|\mathbf{x}) provides a handle for inference-time intervention that is unavailable in deterministic networks.
+
+1. 
+
+Latent Manipulation: Unlike activation patching, which requires modifying high-dimensional vectors, 饾惓\mathbf{z} exists in a low-dimensional, regularized space (R=128R=128). This enables fine-grained control over model output via latent arithmetic, clamping or conditioning.
+
+2. 
+
+Continual Learning: The VAE framework allows for the control of certainty, novelty and usefulness of the information as well as the application of replay-based alignment methods on the latent distribution p鈦?/mo>(饾惓)p(\mathbf{z}) rather than the weights. This offers a potential pathway to mitigate catastrophic forgetting by enforcing that the distribution of latents for new tasks remains consistent with the prior established by previous tasks.
+
+4.2.2 Hypernetworks and Meta-Learning
+
+Controlling the weights of a standard Transformer via Hypernetworks is computationally intractable due to the sheer size of the target matrices (e.g., generating a 4096脳40964096\times 4096 matrix requires predicting 1616M parameters).
+The HDPL architecture drastically reduces the dimensionality of the target space. A Hypernetwork would only need to predict the parameters of the encoder/decoder interfaces (鈩?/mi>D脳R\mathbb{R}^{D\times R}) or just inject the generated latents, which are orders of magnitude smaller. This feasibility opens the door for dynamic, adaptable and high capacity networks.
+
+4.2.3 Cross-System Synchronization and alignment
+
+The probabilistic nature of the bottleneck (饾惓鈭?/mo>饾挬鈦?/mo>(饾潄,饾潏)\mathbf{z}\sim\mathcal{N}(\bm{\mu},\bm{\sigma})) provides a standardized protocol for alignment that deterministic weights lack.
+
+鈥?/span> 
+
+Federated Learning: In distributed settings, averaging weights often leads to suboptimal performance due to permutation symmetries. Aligning the moments (饾潄,饾潏\bm{\mu},\bm{\sigma}) of the latent distributions across agents offers a robust alternative for knowledge distillation and aggregation.
+
+鈥?/span> 
+
+Cross-Modal Alignment: The bottleneck allows for the synchronization of disparate modalities (e.g., text and image embeddings) by forcing them to map to a shared latent topology defined by the prior p鈦?/mo>(饾惓)p(\mathbf{z}). The HDPL operator thus acts as a native interface for multi-modal fusion without requiring massive adapter layers.
+
+4.3 limitations
+
+While the HDPL operator improves parameter efficiency and loss, our current implementation utilizing standard PyTorch primitives results in lower wall-clock throughput (鈮?/mo>44%\approx 44\% reduction) compared to highly optimized GEMM kernels on TPU hardware. Future work must focus on writing custom fused kernels (e.g., in Triton or Pallas) to merge the block-diagonal and VAE operations, ensuring that the theoretical FLOPs reduction translates into realized speedups.
+
+5 Conclusion
+
+In this work, we have presented the Hybrid Dual-Path Linear (HDPL) operator, a method that challenges the assumption that dense, full-rank matrix multiplications are the irreducible atomic unit of Transformer computation. By surgically decomposing the linear projections of the Attention (Wq,Wk,WvW_{q},W_{k},W_{v}) and Feed-Forward (Wg鈥?/mo>a鈥?/mo>t鈥?/mo>e,Wu鈥?/mo>pW_{gate},W_{up}) blocks into a sparse local path and a variational global path, we demonstrated that it is possible to improve representational capacity while simultaneously reducing parameter count.
+
+Our experiments on the FineWeb-Edu dataset reveal that the HDPL-enhanced architecture achieves a strictly superior validation loss compared to a standard dense baseline, despite a 鈮?/mo>6.8%\approx 6.8\% reduction in parameters. This result suggests that the dual-path topology provides a more effective inductive bias for language modeling: the block-diagonal component preserves the high-frequency identity of local features, while the VAE bottleneck forces the model to learn a disentangled, noise-robust representation of global context.
+
+While our method is information-theoretically superior, its current implementation via standard PyTorch primitives incurs a latency penalty on modern hardware optimized for dense GEMM operations. The transition from theoretical advantage to practical wall-clock speedup will require the development of custom hardware-aware kernels that can fuse the sparse and stochastic operations.
+
+Ultimately, the incorporation of a variational information bottleneck within the linear layer offers more than just compression; it introduces a probabilistic affordance for control, interpretation, and alignment. We hope this work serves as a foundational step toward a new class of methods that prioritize topological correctness over brute-force scale.
+
+References
+
+Allal et al. (2025)
+L. B. Allal, A. Lozhkov, E. Bakouch, G. M. Bl谩zquez, G. Penedo, L. Tunstall, A. Marafioti, H. Kydl铆膷ek, A. P. Lajar铆n, V. Srivastav, J. Lochner, C. Fahlgren, X. Nguyen, C. Fourrier, B. Burtenshaw, H. Larcher, H. Zhao, C. Zakka, M. Morlon, C. Raffel, L. von Werra, and T. Wolf
+
+SmolLM2: when smol goes big 鈥?data-centric training of a small language model.
+
+External Links: 2502.02737,
+Link
+
+Cited by: 搂3.1.
+
+Dao et al. (2022)
+T. Dao, B. Chen, N. S. Sohoni, A. Desai, M. Poli, J. Grogan, A. Liu, A. Rao, A. Rudra, and C. Re
+
+Monarch: expressive structured matrices for efficient and accurate training.
+
+In Proceedings of the 39th International Conference on Machine Learning, K. Chaudhuri, S. Jegelka, L. Song, C. Szepesvari, G. Niu, and S. Sabato (Eds.),
+
+Proceedings of Machine Learning Research, Vol. 162, pp.聽4690鈥?721.
+
+External Links: Link
+
+Cited by: 搂1.
+
+Dettmers et al. (2022)
+T. Dettmers, M. Lewis, Y. Belkada, and L. Zettlemoyer
+
+LLM.int8(): 8-bit matrix multiplication for transformers at scale.
+
+External Links: 2208.07339,
+Link
+
+Cited by: 搂1.
+
+Hoefler et al. (2021)
+T. Hoefler, D. Alistarh, T. Ben-Nun, N. Dryden, and A. Peste
+
+Sparsity in deep learning: pruning and growth for efficient inference and training in neural networks.
+
+Journal of Machine Learning Research 22 (241), pp.聽1鈥?24.
+
+External Links: Link
+
+Cited by: 搂1.
+
+Hoffmann et al. (2022)
+J. Hoffmann, S. Borgeaud, A. Mensch, E. Buchatskaya, T. Cai, E. Rutherford, D. de Las Casas, L. A. Hendricks, J. Welbl, A. Clark, T. Hennigan, E. Noland, K. Millican, G. van den Driessche, B. Damoc, A. Guy, S. Osindero, K. Simonyan, E. Elsen, J. W. Rae, O. Vinyals, and L. Sifre
+
+Training compute-optimal large language models.
+
+External Links: 2203.15556,
+Link
+
+Cited by: 搂1.
+
+Hu et al. (2021)
+E. J. Hu, Y. Shen, P. Wallis, Z. Allen-Zhu, Y. Li, S. Wang, L. Wang, and W. Chen
+
+LoRA: low-rank adaptation of large language models.
+
+External Links: 2106.09685,
+Link
+
+Cited by: 搂1.
+
+Kaplan et al. (2020)
+J. Kaplan, S. McCandlish, T. Henighan, T. B. Brown, B. Chess, R. Child, S. Gray, A. Radford, J. Wu, and D. Amodei
+
+Scaling laws for neural language models.
+
+External Links: 2001.08361,
+Link
+
+Cited by: 搂1.
+
+Kingma and Welling (2022)
+D. P. Kingma and M. Welling
+
+Auto-encoding variational bayes.
+
+External Links: 1312.6114,
+Link
+
+Cited by: item聽2.
+
+Penedo et al. (2024)
+G. Penedo, H. Kydl铆膷ek, L. B. allal, A. Lozhkov, M. Mitchell, C. Raffel, L. V. Werra, and T. Wolf
+
+The fineweb datasets: decanting the web for the finest text data at scale.
+
+In The Thirty-eight Conference on Neural Information Processing Systems Datasets and Benchmarks Track,
+
+External Links: Link
+
+Cited by: 搂1,
+搂3.1.
+
+Touvron et al. (2023)
+H. Touvron, T. Lavril, G. Izacard, X. Martinet, M. Lachaux, T. Lacroix, B. Rozi猫re, N. Goyal, E. Hambro, F. Azhar, A. Rodriguez, A. Joulin, E. Grave, and G. Lample
+
+LLaMA: open and efficient foundation language models.
+
+External Links: 2302.13971,
+Link
+
+Cited by: 搂1.
+
+Vaswani et al. (2017)
+A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, 艁. Kaiser, and I. Polosukhin
+
+Attention is all you need.
+
+In Advances in Neural Information Processing Systems, I. Guyon, U. V. Luxburg, S. Bengio, H. Wallach, R. Fergus, S. Vishwanathan, and R. Garnett (Eds.),
+
+Vol. 30, pp.聽.
+
+External Links: Link
+
+Cited by: 搂1.
+
+Appendix A Appendix
+
+A.1 Experimental Hyperparameters
+
+All experiments were conducted with the hyperparameters detailed in Table 2. To ensure reproducibility, we utilized a fixed random seed of 42.
+
+Table 2: Hyperparameter configuration for the Surgical Hybrid and Baseline experiments.
+
+Hyperparameter
+Value
+
+Architecture
+
+Model Dimension (Dm鈥?/mo>o鈥?/mo>d鈥?/mo>e鈥?/mo>lD_{model})
+512
+
+Hidden Dimension (MLP)
+2048
+
+Number of Layers
+4
+
+Number of Heads
+8
+
+Head Dimension
+64
+
+Vocab Size
+49,152
+
+Sequence Length
+2048
+
+Optimization
+
+Optimizer
+AdamW
+
+Learning Rate
+8脳10鈭?/mo>48\times 10^{-4}
+
+Min Learning Rate
+8脳10鈭?/mo>58\times 10^{-5}
+
+Weight Decay
+0.1
+
+Warmup Steps
+1000
+
+Max Steps
+20,000
+
+Batch Size (Global)
+32
+
+Hybrid Specifics
+
+饾挒h鈥?/mo>y鈥?/mo>b鈥?/mo>r鈥?/mo>i鈥?/mo>d\mathcal{C}_{hybrid}
+{Wq,Wk,Wv,Wg鈥?/mo>a鈥?/mo>t鈥?/mo>e,Wu鈥?/mo>p}\{W_{q},W_{k},W_{v},W_{gate},W_{up}\}
+
+Latent Rank (RR)
+128
+
+VAE 尾\beta
+0.001
+
+Block Groups (KK)
+8
+
+A.2 Hardware and Infrastructure
+
+Training was performed on a TPU VM provided by Kaggle utilizing the PyTorch XLA backend.
+
+A.3 Auxiliary Loss Behavior
+
+The auxiliary loss 鈩?/mi>a鈥?/mo>u鈥?/mo>x\mathcal{L}_{aux} is a weighted geometric JSD proxy. In our experiments, we observed that 鈩?/mi>a鈥?/mo>u鈥?/mo>x\mathcal{L}_{aux} did not collapse to zero, nor did it explode. It maintained a small magnitude relative to the Cross Entropy (CE) loss.
+
+Experimental support, please
+ view the build logs
+ for errors. Generated by
+
+L
+ A
+ T
+ E
+ 
+ xml
+ 
+ .
+
+Instructions for reporting errors
+
+ We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below:
+
+Click the "Report Issue" (
+ 
+ ) button, located in the page header.
+
+Tip: You can select the relevant text first, to include it in your report.
+
+ Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all.
+
+ Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+
+We gratefully acknowledge support from our major funders,
+ member institutions, ,
+ and all contributors.
+
+

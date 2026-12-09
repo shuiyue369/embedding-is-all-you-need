@@ -1,0 +1,227 @@
+{
+  "meta": {
+    "model": "LOOM-3",
+    "n": 8,
+    "r": 8,
+    "d": 48,
+    "B": 32,
+    "T": 32,
+    "lr": 0.003,
+    "seed": 0,
+    "steps": 250,
+    "torch": "2.14.0+cpu",
+    "time": "2026-11-21 00:43:44",
+    "note": "只改旋转写 A=(I-b_e qq^T)R 与计数积分器 Lambda_cnt"
+  },
+  "runs": [
+    {
+      "task": "flipflop",
+      "model": "loom3",
+      "acc": 0.9995,
+      "params": 2152,
+      "sec": 31.2,
+      "nan": false,
+      "max_cond": 8006.89,
+      "final_loss_ema": 0.0054,
+      "theta_by_token": {
+        "0": [
+          0.72,
+          1.372
+        ],
+        "1": [
+          0.078,
+          1.498
+        ],
+        "2": [
+          0.547,
+          1.416
+        ],
+        "3": [
+          0.384,
+          1.158
+        ]
+      },
+      "theta_abs_by_block": [
+        1.327,
+        0.495,
+        1.437,
+        1.943
+      ],
+      "theta_abs_mean": 1.301,
+      "theta_max": 2.179,
+      "Wnorm_t": {
+        "0": 1.843,
+        "7": 3.831,
+        "15": 3.796,
+        "23": 3.706,
+        "31": 3.919
+      },
+      "Wnorm_max": 16.09
+    },
+    {
+      "task": "parity",
+      "model": "loom3",
+      "acc": 0.6362,
+      "params": 2032,
+      "sec": 40.6,
+      "nan": false,
+      "max_cond": 8007.87,
+      "final_loss_ema": 0.6588,
+      "theta_by_token": {
+        "0": [
+          -1.57,
+          1.006
+        ],
+        "1": [
+          0.214,
+          2.343
+        ]
+      },
+      "theta_abs_by_block": [
+        2.897,
+        1.608,
+        1.183,
+        1.909
+      ],
+      "theta_abs_mean": 1.899,
+      "theta_max": 3.02,
+      "Wnorm_t": {
+        "0": 1.335,
+        "7": 3.007,
+        "15": 3.313,
+        "23": 3.498,
+        "31": 3.574
+      },
+      "Wnorm_max": 7.538
+    },
+    {
+      "task": "dyck",
+      "model": "loom3",
+      "acc": 0.5847,
+      "params": 2092,
+      "sec": 43.6,
+      "nan": false,
+      "max_cond": 8008.18,
+      "final_loss_ema": 0.7512,
+      "theta_by_token": {
+        "0": [
+          -1.314,
+          1.052
+        ],
+        "1": [
+          -0.884,
+          1.638
+        ]
+      },
+      "theta_abs_by_block": [
+        0.626,
+        1.572,
+        2.63,
+        1.032
+      ],
+      "theta_abs_mean": 1.465,
+      "theta_max": 2.732,
+      "Wnorm_t": {
+        "0": 2.66,
+        "7": 4.561,
+        "15": 5.095,
+        "23": 5.273,
+        "31": 5.359
+      },
+      "Wnorm_max": 9.005
+    }
+  ],
+  "vs_loom0": {
+    "flipflop": {
+      "loom0": 1.0,
+      "loom3": 0.9995,
+      "delta": -0.0005
+    },
+    "parity": {
+      "loom0": 0.5195,
+      "loom3": 0.6362,
+      "delta": 0.1167
+    },
+    "dyck": {
+      "loom0": 0.6045,
+      "loom3": 0.5847,
+      "delta": -0.0198
+    },
+    "parity_no_counter": 0.5481,
+    "dyck_no_counter": 0.623
+  },
+  "ablation_no_counter": {
+    "parity": {
+      "task": "parity",
+      "model": "loom3",
+      "acc": 0.5481,
+      "params": 2026,
+      "sec": 31.1,
+      "nan": false,
+      "max_cond": 8006.76,
+      "final_loss_ema": 0.6632,
+      "theta_by_token": {
+        "0": [
+          -0.167,
+          2.331
+        ],
+        "1": [
+          0.235,
+          1.638
+        ]
+      },
+      "theta_abs_by_block": [
+        2.557,
+        1.339,
+        2.079,
+        1.675
+      ],
+      "theta_abs_mean": 1.912,
+      "theta_max": 3.003,
+      "Wnorm_t": {
+        "0": 2.016,
+        "7": 4.234,
+        "15": 4.416,
+        "23": 4.406,
+        "31": 4.453
+      },
+      "Wnorm_max": 6.208
+    },
+    "dyck": {
+      "task": "dyck",
+      "model": "loom3",
+      "acc": 0.623,
+      "params": 2083,
+      "sec": 31.6,
+      "nan": false,
+      "max_cond": 8007.68,
+      "final_loss_ema": 0.7191,
+      "theta_by_token": {
+        "0": [
+          1.501,
+          0.904
+        ],
+        "1": [
+          0.594,
+          1.918
+        ]
+      },
+      "theta_abs_by_block": [
+        2.044,
+        1.257,
+        2.245,
+        1.226
+      ],
+      "theta_abs_mean": 1.693,
+      "theta_max": 2.636,
+      "Wnorm_t": {
+        "0": 2.623,
+        "7": 3.049,
+        "15": 3.148,
+        "23": 3.259,
+        "31": 3.321
+      },
+      "Wnorm_max": 5.467
+    }
+  }
+}

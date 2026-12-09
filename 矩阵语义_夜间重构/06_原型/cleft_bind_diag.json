@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "task": "CLEFT-BIND diag (k=2,w=0)",
+    "steps": 1000,
+    "n_ent": 8,
+    "n_attr": 8,
+    "n_slot": 8,
+    "r": 16,
+    "chance_argmax": 0.125,
+    "time": "2026-11-21 00:48:54",
+    "majority_cur": 0.0781,
+    "majority_hard": 0.082,
+    "oracle_what_hard": 1.0
+  },
+  "C1": {
+    "k2_w0": 0.5254,
+    "k2_w2": 0.4336,
+    "k4_w2": 0.3008,
+    "k4_w2_swap_not": 0.3086
+  },
+  "C2": {
+    "whiten": 0.5684,
+    "plain": 0.5801,
+    "linear": 0.5586
+  },
+  "C3": {
+    "whiten": 0.5156,
+    "plain": 0.541,
+    "linear": 0.4922
+  },
+  "C4": {
+    "bilinear_pos": 0.4805,
+    "bilinear_pos_probe": 0.5215,
+    "linear_pos": 0.502,
+    "gru": 0.9824
+  },
+  "verdict": {
+    "learns_2ent_cur": false,
+    "learns_2ent_hard": false,
+    "task_is_sane_gru": true,
+    "readout_can_express_what": true,
+    "position_fixes": false
+  }
+}

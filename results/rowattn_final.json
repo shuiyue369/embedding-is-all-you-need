@@ -1,0 +1,35 @@
+[
+ {
+  "r": 4,
+  "d": 64,
+  "sem_dim": 256,
+  "seed": 0,
+  "norm": "row",
+  "blocks": 2,
+  "p": 200,
+  "p_out": 256,
+  "mlp_hidden": 256,
+  "temp": false,
+  "params": 826812,
+  "steps": 2019,
+  "tokens_seen": 16539648,
+  "token_param_ratio": 20.0,
+  "epochs_over_data": 1.18,
+  "train_loss": 5.6739,
+  "val_loss": 5.2883,
+  "val_acc": 0.1946,
+  "val_ppl": 198.01,
+  "bits_per_char": 7.6294,
+  "secs": 488.8,
+  "tau_mean": null,
+  "tau_per_block": [],
+  "eff_rows": [
+   1.632,
+   1.449
+  ],
+  "scaled_score_std": [
+   2.591,
+   2.389
+  ]
+ }
+]

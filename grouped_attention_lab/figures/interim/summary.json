@@ -1,0 +1,152 @@
+{
+  "baseline": "full",
+  "groups": {
+    "full": {
+      "name": "full",
+      "n_seeds": 3,
+      "params": 1277056,
+      "train_loss_last": 1.1787362893422444,
+      "generalization_gap": 0.36345495780309056,
+      "best_val_mean": 1.538392080201043,
+      "best_val_std": 0.0039238705780489285,
+      "final_val_mean": 1.542191247145335,
+      "final_val_std": 0.00419160127960669,
+      "delta_best_vs_full": 0.0,
+      "delta_final_vs_full": 0.0,
+      "ppl_best": 4.657096010636822,
+      "ppl_ratio_vs_full": 1.0,
+      "step_ms_mean": 30.045183817545574,
+      "step_ms_std": 1.0949525556632902,
+      "tokens_per_s_mean": 341127.1713659926,
+      "tokens_per_s_std": 12643.468609681227,
+      "peak_mem_mib_mean": 346.95068359375,
+      "attention_pairs": 1230720,
+      "attention_ratio_vs_full": 1.0,
+      "flops_per_token": 3360512.0,
+      "flops_ratio_vs_full": 1.0,
+      "step_time_ratio_vs_full": 1.0,
+      "speedup_vs_full": 1.0,
+      "seeds": [
+        {
+          "seed": 0,
+          "best_val": 1.5429196705420811,
+          "final_val": 1.5464185575644176,
+          "step_ms": 30.904319763183594,
+          "tokens_per_s": 331345.26430181914
+        },
+        {
+          "seed": 1,
+          "best_val": 1.536278133591016,
+          "final_val": 1.5380362917979558,
+          "step_ms": 30.418943405151367,
+          "tokens_per_s": 336632.3367519032
+        },
+        {
+          "seed": 2,
+          "best_val": 1.5359784364700317,
+          "final_val": 1.5421188920736313,
+          "step_ms": 28.812288284301758,
+          "tokens_per_s": 355403.9130442554
+        }
+      ]
+    },
+    "sum_w2": {
+      "name": "sum_w2",
+      "n_seeds": 3,
+      "params": 1279480,
+      "train_loss_last": 1.1073439915974934,
+      "generalization_gap": 0.4601551360554166,
+      "best_val_mean": 1.5517669734027653,
+      "best_val_std": 0.004926186839414524,
+      "final_val_mean": 1.56749912765291,
+      "final_val_std": 0.005912501281148996,
+      "delta_best_vs_full": 0.01337489320172236,
+      "delta_final_vs_full": 0.025307880507575042,
+      "ppl_best": 4.719802584489621,
+      "ppl_ratio_vs_full": 1.0134647371902095,
+      "step_ms_mean": 39.91517893473307,
+      "step_ms_std": 0.2019580059249307,
+      "tokens_per_s_mean": 256548.39112399425,
+      "tokens_per_s_std": 1299.3131619675264,
+      "peak_mem_mib_mean": 452.37060546875,
+      "attention_pairs": 80106,
+      "attention_ratio_vs_full": 0.06508872854914197,
+      "flops_per_token": 2440020.8,
+      "flops_ratio_vs_full": 0.7260860249866686,
+      "step_time_ratio_vs_full": 1.3285050668062042,
+      "speedup_vs_full": 0.7527257704812916,
+      "seeds": [
+        {
+          "seed": 0,
+          "best_val": 1.5530419598023097,
+          "final_val": 1.5692942241827648,
+          "step_ms": 40.10291290283203,
+          "tokens_per_s": 255343.04764372518
+        },
+        {
+          "seed": 1,
+          "best_val": 1.5559303263823192,
+          "final_val": 1.5723060419162114,
+          "step_ms": 39.70150375366211,
+          "tokens_per_s": 257924.73916193793
+        },
+        {
+          "seed": 2,
+          "best_val": 1.5463286340236664,
+          "final_val": 1.5608971168597539,
+          "step_ms": 39.94112014770508,
+          "tokens_per_s": 256377.38656631956
+        }
+      ]
+    },
+    "tok_w2": {
+      "name": "tok_w2",
+      "n_seeds": 3,
+      "params": 1278712,
+      "train_loss_last": 1.0702628294626872,
+      "generalization_gap": 0.5035690168539682,
+      "best_val_mean": 1.5453354285822973,
+      "best_val_std": 0.0029587266049807726,
+      "final_val_mean": 1.5738318463166554,
+      "final_val_std": 0.001518374734056559,
+      "delta_best_vs_full": 0.006943348381254433,
+      "delta_final_vs_full": 0.03164059917132045,
+      "ppl_best": 4.689544370455519,
+      "ppl_ratio_vs_full": 1.0069675093115076,
+      "step_ms_mean": 43.18959045410156,
+      "step_ms_std": 0.2622826662110247,
+      "tokens_per_s_mean": 237099.9773276566,
+      "tokens_per_s_std": 1435.0027183912528,
+      "peak_mem_mib_mean": 465.19873046875,
+      "attention_pairs": 278250,
+      "attention_ratio_vs_full": 0.22608716848673946,
+      "flops_per_token": 2598536.0,
+      "flops_ratio_vs_full": 0.7732559800411366,
+      "step_time_ratio_vs_full": 1.4374879753233532,
+      "speedup_vs_full": 0.6956579930869035,
+      "seeds": [
+        {
+          "seed": 0,
+          "best_val": 1.5462173620859783,
+          "final_val": 1.574100802342097,
+          "step_ms": 43.01619338989258,
+          "tokens_per_s": 238049.8875664361
+        },
+        {
+          "seed": 1,
+          "best_val": 1.5477529068787892,
+          "final_val": 1.5721969654162724,
+          "step_ms": 43.491329193115234,
+          "tokens_per_s": 235449.23068529746
+        },
+        {
+          "seed": 2,
+          "best_val": 1.5420360167821248,
+          "final_val": 1.575197771191597,
+          "step_ms": 43.061248779296875,
+          "tokens_per_s": 237800.81373123624
+        }
+      ]
+    }
+  }
+}

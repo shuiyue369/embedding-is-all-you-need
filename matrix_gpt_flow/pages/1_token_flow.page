@@ -1,0 +1,513 @@
+pageType: content
+background: {type: solid, color: "$bg"}
+elements:
+  # Header
+  - elementId: header-rule
+    elementType: shape
+    bounds: [64, 32, 88, 6]
+    shapeName: rect
+    fill: {type: solid, color: "$green"}
+  - elementId: title
+    elementType: text
+    bounds: [64, 48, 1350, 48]
+    content:
+      style: "$title"
+      wrap: false
+      text: 一个 token 如何穿过 r×d MatrixGPT
+  - elementId: subtitle
+    elementType: text
+    bounds: [64, 102, 1470, 24]
+    content:
+      style: "$subtitle"
+      wrap: false
+      text: 服务器当前 v2 / v7 实现　｜　r = 4，d = 512，12 层，8 头，head_dim = 64，词表 = 50,257
+
+  # Overview connectors (behind nodes)
+  - elementId: ov-arrow-1
+    elementType: line
+    bounds: [244, 208, 60, 2]
+    viewBox: [60, 2]
+    points: "0,1 60,1"
+    curve: sharp
+    arrow: [null, stealth]
+    border: {style: solid, width: 2, color: "$green"}
+  - elementId: ov-arrow-2
+    elementType: line
+    bounds: [534, 208, 60, 2]
+    viewBox: [60, 2]
+    points: "0,1 60,1"
+    curve: sharp
+    arrow: [null, stealth]
+    border: {style: solid, width: 2, color: "$green"}
+  - elementId: ov-arrow-3
+    elementType: line
+    bounds: [1054, 208, 60, 2]
+    viewBox: [60, 2]
+    points: "0,1 60,1"
+    curve: sharp
+    arrow: [null, stealth]
+    border: {style: solid, width: 2, color: "$green"}
+  - elementId: ov-arrow-4
+    elementType: line
+    bounds: [1274, 208, 60, 2]
+    viewBox: [60, 2]
+    points: "0,1 60,1"
+    curve: sharp
+    arrow: [null, stealth]
+    border: {style: solid, width: 2, color: "$green"}
+
+  # Overview nodes
+  - elementId: ov-input-bg
+    elementType: shape
+    bounds: [64, 158, 180, 104]
+    shapeName: rect
+    fill: {type: solid, color: "$panel"}
+    border: {style: solid, width: 1, color: "$line"}
+  - elementId: ov-input-text
+    elementType: text
+    bounds: [78, 170, 152, 80]
+    content:
+      style: "$node"
+      align: [center, middle]
+      text: |
+        <p><strong>token ID</strong></p>
+        <p>tₗ ∈ [0, 50256]</p>
+        <p><span style="font-size:13px; color:$muted">idx：(B, L)</span></p>
+  - elementId: ov-embed-bg
+    elementType: shape
+    bounds: [304, 158, 230, 104]
+    shapeName: rect
+    fill: {type: solid, color: "$greenLight"}
+    border: {style: solid, width: 1, color: "$green"}
+  - elementId: ov-embed-text
+    elementType: text
+    bounds: [318, 168, 202, 84]
+    content:
+      style: "$node"
+      align: [center, middle]
+      text: |
+        <p><strong>查 4×d 词表</strong></p>
+        <p>E：(50257, 4, 512)</p>
+        <p><span style="font-size:13px; color:$muted">X⁰ = E[idx] → (B, L, 4, 512)</span></p>
+  - elementId: ov-block-bg
+    elementType: shape
+    bounds: [594, 142, 460, 136]
+    shapeName: rect
+    fill: {type: solid, color: "$panel"}
+    border: {style: solid, width: 2, color: "$green"}
+  - elementId: ov-block-text
+    elementType: text
+    bounds: [614, 153, 420, 114]
+    content:
+      style: "$node"
+      align: [center, middle]
+      text: |
+        <p><strong>重复 12 次 Block</strong></p>
+        <p>X ← X + Attention(LN₁(X))</p>
+        <p>X ← X + SwiGLU(LN₂(X))</p>
+        <p><span style="font-size:13px; color:$muted">LN 在每个 token 的每一行 d 维上独立计算</span></p>
+  - elementId: ov-final-bg
+    elementType: shape
+    bounds: [1114, 158, 160, 104]
+    shapeName: rect
+    fill: {type: solid, color: "$panel"}
+    border: {style: solid, width: 1, color: "$line"}
+  - elementId: ov-final-text
+    elementType: text
+    bounds: [1126, 170, 136, 80]
+    content:
+      style: "$node"
+      align: [center, middle]
+      text: |
+        <p><strong>最终 LN</strong></p>
+        <p>h：(B, L, 4, 512)</p>
+        <p><span style="font-size:13px; color:$muted">ln_f</span></p>
+  - elementId: ov-head-bg
+    elementType: shape
+    bounds: [1334, 158, 200, 104]
+    shapeName: rect
+    fill: {type: solid, color: "$green"}
+    border: {style: solid, width: 1, color: "$green"}
+  - elementId: ov-head-text
+    elementType: text
+    bounds: [1346, 170, 176, 80]
+    content:
+      style: "$node"
+      color: "#FFFFFF"
+      align: [center, middle]
+      text: |
+        <p><strong>残差加权读出</strong></p>
+        <p>每个位置输出</p>
+        <p><span style="font-size:14px; color:#FFFFFF">50,257 个 logits</span></p>
+
+  # Block detail heading
+  - elementId: block-section-rule
+    elementType: line
+    bounds: [64, 326, 1470, 2]
+    viewBox: [1470, 2]
+    points: "0,1 1470,1"
+    curve: sharp
+    border: {style: solid, width: 1, color: "$line"}
+  - elementId: block-section-title
+    elementType: text
+    bounds: [64, 344, 1200, 30]
+    content:
+      style: "$section"
+      wrap: false
+      text: Block 内部　｜　01 多行注意力
+  - elementId: block-section-note
+    elementType: text
+    bounds: [1120, 348, 414, 24]
+    content:
+      style: "$small"
+      align: [right, top]
+      wrap: false
+      text: 实线 = 当前代码的真实前向路径
+
+  # Attention connectors
+  - elementId: attn-arrow-1
+    elementType: line
+    bounds: [284, 478, 60, 2]
+    viewBox: [60, 2]
+    points: "0,1 60,1"
+    curve: sharp
+    arrow: [null, stealth]
+    border: {style: solid, width: 2, color: "$green"}
+  - elementId: attn-arrow-2
+    elementType: line
+    bounds: [564, 478, 60, 2]
+    viewBox: [60, 2]
+    points: "0,1 60,1"
+    curve: sharp
+    arrow: [null, stealth]
+    border: {style: solid, width: 2, color: "$green"}
+  - elementId: attn-arrow-3
+    elementType: line
+    bounds: [846, 478, 48, 2]
+    viewBox: [48, 2]
+    points: "0,1 48,1"
+    curve: sharp
+    arrow: [null, stealth]
+    border: {style: solid, width: 2, color: "$green"}
+  - elementId: attn-arrow-4
+    elementType: line
+    bounds: [1214, 478, 46, 2]
+    viewBox: [46, 2]
+    points: "0,1 46,1"
+    curve: sharp
+    arrow: [null, stealth]
+    border: {style: solid, width: 2, color: "$green"}
+
+  # Attention nodes
+  - elementId: qkv-bg
+    elementType: shape
+    bounds: [64, 420, 220, 116]
+    shapeName: rect
+    fill: {type: solid, color: "$panel"}
+    border: {style: solid, width: 1, color: "$line"}
+  - elementId: qkv-text
+    elementType: text
+    bounds: [78, 431, 192, 94]
+    content:
+      style: "$node"
+      align: [center, middle]
+      text: |
+        <p><strong>共享 Wqkv</strong></p>
+        <p>+ 分行 bq / bk / bv</p>
+        <p><span style="font-size:13px; color:$muted">Q,K,V：(B, 8, 4, L, 64)</span></p>
+  - elementId: rope-bg
+    elementType: shape
+    bounds: [344, 420, 220, 116]
+    shapeName: rect
+    fill: {type: solid, color: "$panel"}
+    border: {style: solid, width: 1, color: "$line"}
+  - elementId: rope-text
+    elementType: text
+    bounds: [358, 431, 192, 94]
+    content:
+      style: "$node"
+      align: [center, middle]
+      text: |
+        <p><strong>QK RMSNorm</strong></p>
+        <p>+ RoPE 位置旋转</p>
+        <p><span style="font-size:13px; color:$muted">同一位置编码作用于所有行</span></p>
+  - elementId: matrix-label
+    elementType: text
+    bounds: [624, 382, 224, 48]
+    content:
+      style: "$small"
+      align: [center, middle]
+      text: |
+        <p><strong>每个头有 4×4 个行对</strong></p>
+        <p>每格仍是一张 L×L 注意力图</p>
+  - elementId: row-pair-matrix
+    elementType: table
+    bounds: [650, 434, 172, 172]
+    columnWidths: [0.25, 0.25, 0.25, 0.25]
+    rowHeights: [0.25, 0.25, 0.25, 0.25]
+    style:
+      cellStyle:
+        fontSize: 12
+        fontFamily: MiSans
+        color: "$ink"
+        fill: {type: solid, color: "$greenLight"}
+        border: {style: solid, width: 1, color: "#FFFFFF"}
+        align: [center, middle]
+    rows:
+      - - {text: "1,1"}
+        - {text: "1,2", fill: {type: solid, color: "$greenMid"}}
+        - {text: "1,3"}
+        - {text: "1,4", fill: {type: solid, color: "$greenMid"}}
+      - - {text: "2,1", fill: {type: solid, color: "$greenMid"}}
+        - {text: "2,2"}
+        - {text: "2,3", fill: {type: solid, color: "$greenMid"}}
+        - {text: "2,4"}
+      - - {text: "3,1"}
+        - {text: "3,2", fill: {type: solid, color: "$greenMid"}}
+        - {text: "3,3"}
+        - {text: "3,4", fill: {type: solid, color: "$greenMid"}}
+      - - {text: "4,1", fill: {type: solid, color: "$greenMid"}}
+        - {text: "4,2"}
+        - {text: "4,3", fill: {type: solid, color: "$greenMid"}}
+        - {text: "4,4"}
+  - elementId: score-bg
+    elementType: shape
+    bounds: [894, 408, 320, 184]
+    shapeName: rect
+    fill: {type: solid, color: "$grayLight"}
+    border: {style: solid, width: 1, color: "$line"}
+  - elementId: score-text
+    elementType: text
+    bounds: [910, 419, 288, 162]
+    content:
+      style: "$node"
+      fontSize: 15
+      align: [left, middle]
+      text: |
+        <p><strong>对每一个行对 (i, j)</strong></p>
+        <p>\(S_{ij}^{h}[l,m]=q_i^h[l]\cdot k_j^h[m]/\sqrt{64}\)</p>
+        <p>未来位置加 causal mask</p>
+        <p>\(A_{ij}^{h}[l,:]=\mathrm{softmax}_{m}(S_{ij}^{h}[l,:])\)</p>
+        <p><span style="font-size:13px; color:$muted">softmax 只沿历史 token 轴 m，不沿行轴</span></p>
+  - elementId: value-bg
+    elementType: shape
+    bounds: [1260, 408, 274, 184]
+    shapeName: rect
+    fill: {type: solid, color: "$greenLight"}
+    border: {style: solid, width: 1, color: "$green"}
+  - elementId: value-text
+    elementType: text
+    bounds: [1274, 419, 246, 162]
+    content:
+      style: "$node"
+      fontSize: 15
+      align: [center, middle]
+      text: |
+        <p><strong>加权 Value 并合并行对</strong></p>
+        <p>\(O_i^h[l]=\frac{1}{4}\sum_j\sum_m A_{ij}^h[l,m]v_j^h[m]\)</p>
+        <p>拼接 8 个头</p>
+        <p>共享 Wo + 分行 bo</p>
+        <p><span style="font-size:13px; color:$muted">再与 Block 输入做残差相加</span></p>
+
+  # MLP band
+  - elementId: mlp-section-title
+    elementType: text
+    bounds: [64, 636, 1200, 30]
+    content:
+      style: "$section"
+      wrap: false
+      text: 02 分行 SwiGLU（权重共享，偏置逐行独立）
+  - elementId: mlp-arrow-1
+    elementType: line
+    bounds: [224, 718, 60, 2]
+    viewBox: [60, 2]
+    points: "0,1 60,1"
+    curve: sharp
+    arrow: [null, stealth]
+    border: {style: solid, width: 2, color: "$green"}
+  - elementId: mlp-arrow-2
+    elementType: line
+    bounds: [564, 718, 60, 2]
+    viewBox: [60, 2]
+    points: "0,1 60,1"
+    curve: sharp
+    arrow: [null, stealth]
+    border: {style: solid, width: 2, color: "$green"}
+  - elementId: mlp-arrow-3
+    elementType: line
+    bounds: [824, 718, 60, 2]
+    viewBox: [60, 2]
+    points: "0,1 60,1"
+    curve: sharp
+    arrow: [null, stealth]
+    border: {style: solid, width: 2, color: "$green"}
+  - elementId: mlp-arrow-4
+    elementType: line
+    bounds: [1164, 718, 60, 2]
+    viewBox: [60, 2]
+    points: "0,1 60,1"
+    curve: sharp
+    arrow: [null, stealth]
+    border: {style: solid, width: 2, color: "$green"}
+  - elementId: mlp-ln-bg
+    elementType: shape
+    bounds: [64, 684, 160, 72]
+    shapeName: rect
+    fill: {type: solid, color: "$panel"}
+    border: {style: solid, width: 1, color: "$line"}
+  - elementId: mlp-ln-text
+    elementType: text
+    bounds: [74, 692, 140, 56]
+    content: {style: "$node", align: [center, middle], text: "逐行 LN₂"}
+  - elementId: mlp-up-bg
+    elementType: shape
+    bounds: [284, 672, 280, 96]
+    shapeName: rect
+    fill: {type: solid, color: "$panel"}
+    border: {style: solid, width: 1, color: "$line"}
+  - elementId: mlp-up-text
+    elementType: text
+    bounds: [298, 681, 252, 78]
+    content:
+      style: "$node"
+      fontSize: 15
+      align: [center, middle]
+      text: |
+        <p><strong>共享 W_gate / W_up</strong></p>
+        <p>+ 分行 b_gate / b_up</p>
+        <p><span style="font-size:13px; color:$muted">隐藏维 m = 1408</span></p>
+  - elementId: mlp-act-bg
+    elementType: shape
+    bounds: [624, 684, 200, 72]
+    shapeName: rect
+    fill: {type: solid, color: "$greenLight"}
+    border: {style: solid, width: 1, color: "$green"}
+  - elementId: mlp-act-text
+    elementType: text
+    bounds: [636, 692, 176, 56]
+    content:
+      style: "$node"
+      fontSize: 15
+      align: [center, middle]
+      text: "SiLU(gate) × up"
+  - elementId: mlp-down-bg
+    elementType: shape
+    bounds: [884, 672, 280, 96]
+    shapeName: rect
+    fill: {type: solid, color: "$panel"}
+    border: {style: solid, width: 1, color: "$line"}
+  - elementId: mlp-down-text
+    elementType: text
+    bounds: [898, 681, 252, 78]
+    content:
+      style: "$node"
+      fontSize: 15
+      align: [center, middle]
+      text: |
+        <p><strong>共享 W_down</strong></p>
+        <p>+ 分行 b_down</p>
+        <p><span style="font-size:13px; color:$muted">映射回每行 512 维</span></p>
+  - elementId: mlp-res-bg
+    elementType: shape
+    bounds: [1224, 684, 310, 72]
+    shapeName: rect
+    fill: {type: solid, color: "$green"}
+    border: {style: solid, width: 1, color: "$green"}
+  - elementId: mlp-res-text
+    elementType: text
+    bounds: [1238, 692, 282, 56]
+    content:
+      style: "$node"
+      color: "#FFFFFF"
+      align: [center, middle]
+      text: "与注意力后的 X 做残差相加"
+
+  # Readout section
+  - elementId: readout-rule
+    elementType: line
+    bounds: [64, 824, 1470, 2]
+    viewBox: [1470, 2]
+    points: "0,1 1470,1"
+    curve: sharp
+    border: {style: solid, width: 1, color: "$line"}
+  - elementId: readout-title
+    elementType: text
+    bounds: [64, 842, 1300, 30]
+    content:
+      style: "$section"
+      wrap: false
+      text: 读出之后：训练与推理分开
+  - elementId: train-bar
+    elementType: shape
+    bounds: [64, 900, 7, 200]
+    shapeName: rect
+    fill: {type: solid, color: "$green"}
+  - elementId: train-title
+    elementType: text
+    bounds: [92, 896, 650, 28]
+    content:
+      style: "$node"
+      fontSize: 18
+      color: "$green"
+      bold: true
+      wrap: false
+      text: 训练｜当前代码：全词表读出
+  - elementId: train-body
+    elementType: text
+    bounds: [92, 934, 660, 154]
+    content:
+      style: "$node"
+      fontSize: 15
+      lineHeight: 1.35
+      text: |
+        <p>\(s_k[v]=h_k\cdot E_{v,k}\)，k = 1…4</p>
+        <p>\(\mathrm{logit}[v]=s_1+\alpha(s_2-s_1)+\beta(s_3-s_2)+\gamma(s_4-s_3)\)</p>
+        <p>50,257 logits → 全词表 softmax + 交叉熵</p>
+        <p>标签 y 是输入 x 右移一位；分块只省显存，梯度不变</p>
+        <p><span style="font-size:13px; color:$muted">Top-128 不参与训练，避免把候选截断引入训练目标。</span></p>
+  - elementId: infer-bar
+    elementType: line
+    bounds: [836, 900, 2, 200]
+    viewBox: [2, 200]
+    points: "1,0 1,200"
+    curve: sharp
+    border: {style: dash, width: 5, color: "$amber"}
+  - elementId: infer-title
+    elementType: text
+    bounds: [864, 896, 660, 28]
+    content:
+      style: "$node"
+      fontSize: 18
+      color: "$amber"
+      bold: true
+      wrap: false
+      text: 推理｜Top-128 稀疏读出（单独加速分支）
+  - elementId: infer-body
+    elementType: text
+    bounds: [864, 934, 660, 154]
+    content:
+      style: "$node"
+      fontSize: 15
+      lineHeight: 1.35
+      text: |
+        <p>① 第一行得分 s₁ 对全词表粗筛，取 Top-128</p>
+        <p>② 只对 128 个候选计算 s₂、s₃、s₄ 与残差加权总分</p>
+        <p>③ 候选内 softmax → argmax / 采样 → 下一个 token</p>
+        <p>不做稀疏筛选时，可直接对全量 logits 解码</p>
+        <p><span style="font-size:13px; color:$amber">稀疏路径是近似：候选外 token 被截断，概率分布会改变。</span></p>
+
+  # Footer / legend
+  - elementId: footer-rule
+    elementType: line
+    bounds: [64, 1134, 1470, 2]
+    viewBox: [1470, 2]
+    points: "0,1 1470,1"
+    curve: sharp
+    border: {style: solid, width: 1, color: "$line"}
+  - elementId: footer-note
+    elementType: text
+    bounds: [64, 1150, 1470, 24]
+    content:
+      style: "$small"
+      wrap: false
+      text: 输入文本的分词在数据预处理阶段完成；当前训练脚本接收已编码的 token ID，并输出 logits，不包含文本生成循环。

@@ -1,0 +1,36 @@
+共享 Linear 权重逐行梯度分解
+checkpoint: r4d512v7_last.pt, step 400
+窗口: B=2,T=64，验证集 seed 20261104，loss 8.8972663879
+
+定义：
+aligned = ||sum_k g_k|| / sum_k ||g_k||
+effective_multiple = 4 * aligned
+相同同向=4；独立同尺度约=2。
+check 是逐行梯度和相对 autograd 完整权重梯度的相对误差。
+
+blocks.0.attn.Wqkv.weight  aligned 0.99819 effective 3.9927 check 2.95e-07
+blocks.0.attn.Wo.weight     aligned 0.55319 effective 2.2128 check 2.75e-07
+blocks.0.mlp.W_gate.weight  aligned 0.55164 effective 2.2066 check 2.55e-07
+blocks.0.mlp.W_up.weight    aligned 0.53754 effective 2.1502 check 2.59e-07
+blocks.0.mlp.W_down.weight  aligned 0.54983 effective 2.1993 check 2.79e-07
+
+blocks.6.attn.Wqkv.weight  aligned 0.99906 effective 3.9962 check 3.08e-07
+blocks.6.attn.Wo.weight     aligned 0.54585 effective 2.1834 check 2.81e-07
+blocks.6.mlp.W_gate.weight  aligned 0.55820 effective 2.2328 check 2.73e-07
+blocks.6.mlp.W_up.weight    aligned 0.55852 effective 2.2341 check 2.69e-07
+blocks.6.mlp.W_down.weight  aligned 0.54545 effective 2.1818 check 2.82e-07
+
+blocks.11.attn.Wqkv.weight aligned 0.99925 effective 3.9970 check 3.03e-07
+blocks.11.attn.Wo.weight    aligned 0.54793 effective 2.1917 check 2.83e-07
+blocks.11.mlp.W_gate.weight aligned 0.58380 effective 2.3352 check 2.70e-07
+blocks.11.mlp.W_up.weight   aligned 0.52918 effective 2.1167 check 2.92e-07
+blocks.11.mlp.W_down.weight aligned 0.54768 effective 2.1907 check 2.82e-07
+
+最后训练日志：
+step 430 loss 9.3301 gnorm 4.822
+step 440 loss 9.5955 gnorm 5.376
+step 450 loss 9.6781 gnorm 5.956
+step 460 loss 9.6585 gnorm 6.664
+step 470 loss 9.7743 gnorm 7.551
+step 480 loss 9.8494 gnorm 8.553
+随后服务器重启，原因未确定；训练与 watchdog 当前未运行，step 400 checkpoint 仍在。

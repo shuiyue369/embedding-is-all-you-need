@@ -1,0 +1,23 @@
+checkpoint 9908 params 51415048
+gates [0.357003, -0.465164, -0.492125, -0.470406, -0.528295, -0.525548, -0.552633, -0.309111]
+final RMS gain mean/stream [1.92902, 1.59345, 1.69127, 2.06735]
+final RMS gain std/stream [0.05953, 0.10095, 0.14463, 0.05421]
+=== cross-stream weight cosine: zero means unrelated, near one means redundant ===
+layer 0 {'wq': -0.0006, 'wk': -0.001, 'wv': -0.0009, 'wo': 0.0006}
+layer 1 {'wq': 0.0028, 'wk': 0.0112, 'wv': -0.0021, 'wo': 0.0004}
+layer 2 {'wq': -0.0009, 'wk': 0.0053, 'wv': 0.0003, 'wo': 0.0006}
+layer 3 {'wq': 0.002, 'wk': 0.012, 'wv': 0.0011, 'wo': -0.0007}
+layer 4 {'wq': 0.0016, 'wk': 0.0127, 'wv': -0.002, 'wo': -0.0011}
+layer 5 {'wq': 0.0029, 'wk': 0.006, 'wv': 0.001, 'wo': 0.0005}
+layer 6 {'wq': 0.0004, 'wk': 0.0039, 'wv': 0.0028, 'wo': -0.0023}
+layer 7 {'wq': 0.0016, 'wk': 0.0029, 'wv': -0.0005, 'wo': 0.0}
+embedding cross-stream cosine 0.0023 (this one compares whole table slices)
+=== block-output cross-stream activation cosine and RMS ===
+layer 0 cos 0.0508 rms [0.9201, 1.7338, 0.5667, 0.726]
+layer 1 cos 0.0464 rms [0.9681, 1.8629, 0.6208, 0.8448]
+layer 2 cos 0.0592 rms [1.0719, 2.0012, 0.7444, 1.0213]
+layer 3 cos 0.0541 rms [1.3566, 2.0042, 0.9574, 1.3076]
+layer 4 cos 0.0437 rms [1.6114, 2.0815, 1.1469, 1.5994]
+layer 5 cos 0.0435 rms [1.9544, 2.2173, 1.7968, 1.9605]
+layer 6 cos 0.0238 rms [2.5154, 2.4055, 1.8205, 2.4093]
+layer 7 cos 0.0125 rms [4.1717, 2.608, 2.6296, 3.2382]

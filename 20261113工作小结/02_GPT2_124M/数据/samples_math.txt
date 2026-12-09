@@ -1,0 +1,41 @@
+/usr/local/lib/python3.10/dist-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+  题目（57 tokens）：A bakery sells muffins in boxes of six. On Monday it sold fourteen boxes, and on Tuesday it sold nine boxes, plus eleven muffins sold singly at the counter. Each muffin costs three dollars. What was the total revenue over the two days? Show your working.
+
+==============================================================================
+【第一轮 (r2seq)】step 18400   w = [0.7439, 0.2561]
+
+  —— 样本 1 ——
+   It was the least profitable day on record.
+  I talked with her about the economy. In the next day or two she had a question about the state of the economy, which she said she did not have to answer. In the next two weeks she had to talk to a number of people who said they had not heard of the state of the economy. What did they think? Who knew? She would tell them the answers, and I would speak to them. In the next two weeks, she had a question about the state of the economy. She would tell them the answer, and she would say something about the state of the economy. She would tell them the state of the economy, which she would tell them, but she would not tell them anything. She would tell them the state
+
+  —— 样本 2 ——
+  
+  Makes one order:
+  1. Make a muffin for yourself. (When the flour is dry, remove the paper in the baking dish, and add the water. When the water is dry, remove the paper from the baking dish. Make sure the water is still warm.)
+  2. Make a bag of 8 ounces of flour.
+  3. Fill the bag with the batter. Add the muffins, and let the batter sit at room temperature for about 10 minutes. (When the muffins are baked, remove the bag from the baking dish.)
+  4. Divide the dough into eight equal pieces.
+  5. Put the bag of flour in the bag, and let the bag sit at room temperature for about 10 minutes.
+  6. Make sure the muffins are done
+
+==============================================================================
+【第二轮 (r2seq2)】step 37480   w = [0.6608, 0.3392]
+
+  —— 样本 1 ——
+   Show your work. Show your customers that you are the best baker in the world, and I believe that the best baker in the world is still the best baker in the world.
+  Are there many more topics for you to read?
+  Yes. One of my main goals is to write a book, and to help others with their book writing. I am going to write a book on this topic in the fall. My hope is that my readers will want to know more about me and why I write about this topic.
+  What is the most important thing you learned from working with Christina?
+  I learned to be a good baker. I learned to be a good baker because I learned to love the customers and to love my customers.
+  What was the best part of your job?
+  I
+
+  —— 样本 2 ——
+  
+  |22-30-2010, 07:15 PM||#6|
+  Join Date: Nov 2008
+  Location: Rome, Italy
+  Here are the numbers, which I will take after I get the numbers, and I'm going to post them here with the numbers, and after I get the numbers, and I'll explain what I'll do in the numbers, and I'll show you what I did.<|endoftext|>One of the most interesting parts of the blog is the sort of information I am constantly fed. In a nutshell, it’s a collection of just a handful of links, links to resources and links to the blogs that interest me and others I follow.
+  So as a kid, I would put up a blog to say hello to, or share my life with.
+

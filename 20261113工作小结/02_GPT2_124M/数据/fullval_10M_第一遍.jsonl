@@ -1,0 +1,2 @@
+{"ckpt": "/root/exp/ckpt/r2cos.pt", "step": 15000, "shard": "fineweb_val_000000.bin", "tokens": 9999360, "loss": 3.334508520068722, "ppl": 28.06458665259047}
+{"ckpt": "/root/exp/ckpt/r2cos.pt", "step": 15000, "shard": "fineweb_train_000099.bin", "tokens": 9999360, "loss": 3.3527968323175807, "ppl": 28.582562592416327}

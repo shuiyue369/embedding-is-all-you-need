@@ -1,0 +1,75 @@
+=== checkpoint ===
+step 1701 params 51415048 logit_scale 0.25
+optimizer {'lr': 0.0004680965928329327, 'betas': (0.9, 0.999), 'eps': 1e-08, 'weight_decay': 0.01, 'amsgrad': False, 'maximize': False, 'foreach': None, 'capturable': False, 'differentiable': False, 'fused': True, 'decoupled_weight_decay': True}
+=== weight movement from exact seed-101 initialization ===
+embedding RMS/stream [0.04718, 0.04086, 0.04097, 0.0482]
+embedding relative drift/stream [2.113, 1.788, 1.778, 2.158]
+L0 wq:rel=0.755,stream_rms=[0.03064, 0.03225, 0.03084, 0.03295] | wk:rel=0.671,stream_rms=[0.03006, 0.03237, 0.03077, 0.03217] | wv:rel=0.470,stream_rms=[0.03099, 0.02857, 0.02994, 0.03032] | gate_proj:rel=0.498,rms=0.0286 | up_proj:rel=0.431,rms=0.0277
+L0 wo stream_rms=[0.01714, 0.01386, 0.01577, 0.01835] down_rms=0.0135 intra_gate=+0.335603
+L1 wq:rel=0.660,stream_rms=[0.03034, 0.02905, 0.02878, 0.03222] | wk:rel=0.547,stream_rms=[0.02906, 0.02757, 0.02793, 0.0302] | wv:rel=0.245,stream_rms=[0.02565, 0.02582, 0.02559, 0.02635] | gate_proj:rel=0.766,rms=0.0333 | up_proj:rel=0.607,rms=0.0301
+L1 wo stream_rms=[0.01192, 0.01063, 0.01061, 0.01489] down_rms=0.0172 intra_gate=-0.259910
+L2 wq:rel=0.732,stream_rms=[0.03105, 0.03094, 0.03104, 0.0315] | wk:rel=0.606,stream_rms=[0.0298, 0.02895, 0.0295, 0.02951] | wv:rel=0.323,stream_rms=[0.02634, 0.0263, 0.02583, 0.02775] | gate_proj:rel=0.859,rms=0.0350 | up_proj:rel=0.702,rms=0.0316
+L2 wo stream_rms=[0.01453, 0.01176, 0.01252, 0.01632] down_rms=0.0189 intra_gate=-0.345953
+L3 wq:rel=0.852,stream_rms=[0.03264, 0.03223, 0.0319, 0.03449] | wk:rel=0.757,stream_rms=[0.03117, 0.03062, 0.03038, 0.03284] | wv:rel=0.441,stream_rms=[0.02791, 0.02649, 0.02771, 0.02978] | gate_proj:rel=0.981,rms=0.0371 | up_proj:rel=0.838,rms=0.0340
+L3 wo stream_rms=[0.01864, 0.01403, 0.01705, 0.01956] down_rms=0.0209 intra_gate=-0.406894
+L4 wq:rel=0.881,stream_rms=[0.0321, 0.03242, 0.03344, 0.03427] | wk:rel=0.724,stream_rms=[0.03028, 0.02966, 0.03047, 0.03172] | wv:rel=0.482,stream_rms=[0.03121, 0.02618, 0.02607, 0.03091] | gate_proj:rel=1.032,rms=0.0379 | up_proj:rel=0.916,rms=0.0353
+L4 wo stream_rms=[0.01983, 0.0161, 0.01675, 0.0202] down_rms=0.0219 intra_gate=-0.452260
+L5 wq:rel=0.996,stream_rms=[0.03234, 0.03321, 0.04001, 0.03377] | wk:rel=0.841,stream_rms=[0.03014, 0.0315, 0.03748, 0.0313] | wv:rel=0.599,stream_rms=[0.03261, 0.02659, 0.03369, 0.02981] | gate_proj:rel=1.068,rms=0.0385 | up_proj:rel=0.979,rms=0.0366
+L5 wo stream_rms=[0.02061, 0.01518, 0.02211, 0.0196] down_rms=0.0225 intra_gate=-0.451630
+L6 wq:rel=0.938,stream_rms=[0.03163, 0.03236, 0.0362, 0.03453] | wk:rel=0.791,stream_rms=[0.02908, 0.03144, 0.03208, 0.03243] | wv:rel=0.594,stream_rms=[0.03374, 0.02847, 0.02946, 0.03137] | gate_proj:rel=1.074,rms=0.0383 | up_proj:rel=1.008,rms=0.0370
+L6 wo stream_rms=[0.02203, 0.01562, 0.01823, 0.01979] down_rms=0.0226 intra_gate=-0.457479
+L7 wq:rel=1.025,stream_rms=[0.03458, 0.0327, 0.03636, 0.03542] | wk:rel=0.864,stream_rms=[0.03213, 0.03168, 0.03376, 0.03361] | wv:rel=0.790,stream_rms=[0.04273, 0.02848, 0.03064, 0.03894] | gate_proj:rel=1.165,rms=0.0402 | up_proj:rel=1.123,rms=0.0399
+L7 wo stream_rms=[0.02988, 0.01638, 0.02018, 0.02658] down_rms=0.0243 intra_gate=-0.317807
+=== optimizer state for token-internal gates ===
+0 value 0.33560311794281006 exp_avg -0.002159606432542205 sqrt_v 0.01227924507111311 opt_step 1701.0
+1 value -0.2599097490310669 exp_avg 0.0022824788466095924 sqrt_v 0.0047786906361579895 opt_step 1701.0
+2 value -0.34595251083374023 exp_avg 0.0013586371205747128 sqrt_v 0.00412256084382534 opt_step 1701.0
+3 value -0.40689384937286377 exp_avg 0.0015890648355707526 sqrt_v 0.00456181401386857 opt_step 1701.0
+4 value -0.45225954055786133 exp_avg 0.0006689258152619004 sqrt_v 0.004799972288310528 opt_step 1701.0
+5 value -0.45163023471832275 exp_avg 0.0003644053649622947 sqrt_v 0.004082034341990948 opt_step 1701.0
+6 value -0.4574791491031647 exp_avg 0.0011799156200140715 sqrt_v 0.006272089201956987 opt_step 1701.0
+7 value -0.317806601524353 exp_avg -0.00030494001111947 sqrt_v 0.005490729585289955 opt_step 1701.0
+=== one-microbatch gradient diagnostic (no optimizer step) ===
+micro loss 2.4871935844421387 global grad norm 1.8786333583101982
+L0 | g_wq=[0.1541, 0.05836, 0.06421, 0.1618] | g_wk=[0.1314, 0.04616, 0.04757, 0.1769] | g_wv=[0.268, 0.1057, 0.09806, 0.4123] | g_wo=[0.3546, 0.1243, 0.1252, 0.4355] | g_gate_proj=0.1013 | g_up_proj=0.1028 | g_down_proj=0.2898 | gate=+0.33560 | g_intra=-0.0287236
+L1 | g_wq=[0.01587, 0.01269, 0.007274, 0.03136] | g_wk=[0.01881, 0.01769, 0.01088, 0.04333] | g_wv=[0.08149, 0.06865, 0.0373, 0.1082] | g_wo=[0.111, 0.04976, 0.04047, 0.1392] | g_gate_proj=0.1117 | g_up_proj=0.1126 | g_down_proj=0.2411 | gate=-0.25991 | g_intra=+0.00295555
+L2 | g_wq=[0.022, 0.01683, 0.009785, 0.04272] | g_wk=[0.02433, 0.02368, 0.01315, 0.06129] | g_wv=[0.1017, 0.07046, 0.03887, 0.1229] | g_wo=[0.1268, 0.04815, 0.04537, 0.1548] | g_gate_proj=0.1398 | g_up_proj=0.1421 | g_down_proj=0.2798 | gate=-0.34595 | g_intra=-0.00299961
+L3 | g_wq=[0.06138, 0.01168, 0.01209, 0.05396] | g_wk=[0.06956, 0.02567, 0.02417, 0.072] | g_wv=[0.1289, 0.07803, 0.05933, 0.154] | g_wo=[0.1855, 0.05149, 0.09051, 0.1922] | g_gate_proj=0.1843 | g_up_proj=0.1746 | g_down_proj=0.3212 | gate=-0.40689 | g_intra=+0.0138632
+L4 | g_wq=[0.06776, 0.0147, 0.01453, 0.06284] | g_wk=[0.09526, 0.02275, 0.0211, 0.09981] | g_wv=[0.1335, 0.06219, 0.05249, 0.1487] | g_wo=[0.1875, 0.04924, 0.06095, 0.1804] | g_gate_proj=0.218 | g_up_proj=0.1985 | g_down_proj=0.3611 | gate=-0.45226 | g_intra=-0.00246054
+L5 | g_wq=[0.06933, 0.01246, 0.04876, 0.05214] | g_wk=[0.0973, 0.02369, 0.07561, 0.06674] | g_wv=[0.1232, 0.06797, 0.06285, 0.1152] | g_wo=[0.1598, 0.04562, 0.06345, 0.1361] | g_gate_proj=0.2263 | g_up_proj=0.2089 | g_down_proj=0.3652 | gate=-0.45163 | g_intra=+0.0178349
+L6 | g_wq=[0.08234, 0.01201, 0.02214, 0.06697] | g_wk=[0.1093, 0.02986, 0.02962, 0.08888] | g_wv=[0.1247, 0.05884, 0.0502, 0.1354] | g_wo=[0.1645, 0.04571, 0.04997, 0.1572] | g_gate_proj=0.24 | g_up_proj=0.222 | g_down_proj=0.3777 | gate=-0.45748 | g_intra=-0.0112504
+L7 | g_wq=[0.1409, 0.01553, 0.01803, 0.1046] | g_wk=[0.2012, 0.0261, 0.03392, 0.1577] | g_wv=[0.1335, 0.04433, 0.05432, 0.141] | g_wo=[0.1408, 0.03719, 0.04627, 0.1342] | g_gate_proj=0.2582 | g_up_proj=0.2568 | g_down_proj=0.4132 | gate=-0.31781 | g_intra=-0.0222669
+=== forward activation and attention diagnostic ===
+embedding activation rms 0.045805055648088455 per stream [0.05084, 0.03917, 0.03915, 0.05235]
+L0 in_rms=0.0458 out_rms=0.9253 out_stream_rms=[0.8098, 1.396, 0.5471, 0.7223]
+   time_ent=0.572 time_self=0.213 intra_ent=0.471 intra_offdiag=0.423 gate=+0.33560
+   attn_rms=0.7393 gated_intra/attn=0.3266 mlp_rms=0.3538 update/in=20.0921
+L1 in_rms=0.9253 out_rms=0.9602 out_stream_rms=[0.8475, 1.423, 0.5694, 0.7876]
+   time_ent=0.494 time_self=0.192 intra_ent=0.382 intra_offdiag=0.316 gate=-0.25991
+   attn_rms=0.2175 gated_intra/attn=0.2958 mlp_rms=0.1777 update/in=0.2787
+L2 in_rms=0.9602 out_rms=1.0098 out_stream_rms=[0.9289, 1.409, 0.6458, 0.9013]
+   time_ent=0.494 time_self=0.155 intra_ent=0.360 intra_offdiag=0.561 gate=-0.34595
+   attn_rms=0.2558 gated_intra/attn=0.4165 mlp_rms=0.2194 update/in=0.3420
+L3 in_rms=1.0098 out_rms=1.1027 out_stream_rms=[1.099, 1.323, 0.825, 1.107]
+   time_ent=0.394 time_self=0.151 intra_ent=0.240 intra_offdiag=0.640 gate=-0.40689
+   attn_rms=0.3975 gated_intra/attn=0.5037 mlp_rms=0.2908 update/in=0.4819
+L4 in_rms=1.1027 out_rms=1.2271 out_stream_rms=[1.285, 1.324, 0.9097, 1.337]
+   time_ent=0.530 time_self=0.123 intra_ent=0.372 intra_offdiag=0.706 gate=-0.45226
+   attn_rms=0.3395 gated_intra/attn=0.6689 mlp_rms=0.3368 update/in=0.4367
+L5 in_rms=1.2271 out_rms=1.4129 out_stream_rms=[1.538, 1.329, 1.217, 1.541]
+   time_ent=0.457 time_self=0.130 intra_ent=0.309 intra_offdiag=0.629 gate=-0.45163
+   attn_rms=0.5937 gated_intra/attn=0.4511 mlp_rms=0.4037 update/in=0.5410
+L6 in_rms=1.4129 out_rms=1.5932 out_stream_rms=[1.882, 1.348, 1.251, 1.797]
+   time_ent=0.596 time_self=0.126 intra_ent=0.426 intra_offdiag=0.725 gate=-0.45748
+   attn_rms=0.5249 gated_intra/attn=0.5722 mlp_rms=0.5383 update/in=0.5218
+L7 in_rms=1.5932 out_rms=2.1456 out_stream_rms=[2.756, 1.369, 1.734, 2.438]
+   time_ent=0.475 time_self=0.155 intra_ent=0.340 intra_offdiag=0.479 gate=-0.31781
+   attn_rms=1.0358 gated_intra/attn=0.3240 mlp_rms=1.2499 update/in=0.9308
+=== validation loss by position (32 documents) ===
+subset CE 2.7121977905653045 mean input-token logit 4.292141715950319 logit RMS 3.0195944637655296
+position   0- 15: CE=2.7801, n=512
+position  16- 31: CE=2.7270, n=512
+position  32- 63: CE=2.9250, n=966
+position  64-127: CE=2.5912, n=1753
+position 128-239: CE=2.6320, n=2076
+position 240-338: CE=2.8522, n=934

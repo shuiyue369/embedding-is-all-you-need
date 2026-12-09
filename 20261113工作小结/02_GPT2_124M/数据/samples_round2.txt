@@ -1,0 +1,78 @@
+/usr/local/lib/python3.10/dist-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+  检查点 step 37480   读出权重 w = [0.6608, 0.3392]
+==============================================================================
+【逻辑】提示词（68 tokens）
+  Three boxes are labelled Apples, Oranges, and Mixed, but every label is wrong. You may take one fruit out of one box without looking inside, and then you must relabel all three boxes correctly. Which box should you pick from, and how do you then work out the other two? Explain your reasoning step by step.
+
+  —— 样本 1 ——
+  
+  Q. How do you decide what fruit to choose?
+  A. First you decide whether you want the fruit or the vegetables.
+  Q. What is the size of a pomegranate?
+  A. The diameter of the pomegranate.
+  Q. How much does it weigh?
+  A. The diameter of the pomegranate.
+  Q. How many pomegranates should I eat per day?
+  A. The pomegranate is about 2.4 ounces.
+  Q. What fruit is the most popular?
+  A. The fruit is about 3.5 ounces.
+  Q. What fruit is the most expensive?
+  A. The fruit is about 2.4 ounces.
+  Q. What is the best place to buy the fruit?
+  A. The best place to buy the
+
+  —— 样本 2 ——
+  
+  4. The game will be played by your child. Give each box a small blue dot, and a small white dot. Do the same thing, and you will get the following:
+  - The box is a blue dot
+  - The white dot is a white dot
+  - The blue dot is a white dot
+  - The red dot is a white dot
+  - The blue dot is a red dot
+  - The red dot is a red dot
+  - The blue dot is a red dot
+  - The blue dot is a blue dot
+  - The blue dot is a red dot
+  5. After the game, you will need to calculate the number of boxes, and which ones should you be playing with. You can use the same formula, or you can just work on each box individually.
+  6. After you have calculated the number
+
+==============================================================================
+【常识】提示词（72 tokens）
+  On a hot summer day, a boy takes a cold bottle of water out of the fridge and puts it on the kitchen table. After ten minutes the outside of the bottle is covered in water droplets, even though the bottle is not leaking. His little sister asks him where the water came from. Explain what is happening in a way a child could understand.
+
+  —— 样本 1 ——
+   Then explain that he had to get a special bottle to get it, and that the water that was falling off the bottle was water that was spilled on the table. At this point, the bottle and the water table are falling out of the window, and the child sees the bottle. He asks her, “Is that what you mean?”
+  After the bottle is dropped, the boy tells the bottle to get back inside, and he also tells the bottle to get back inside. He tells her, “If you hear me say that, I’m going to run off.”
+  The boy who is crying with his sister and brothers says that he is going to get it back, and the boy says, “I don’t want to run off,” and the boy says, “
+
+  —— 样本 2 ——
+  
+  As a child, it is important to explain the problem to a teacher. This is not about the child’s inability to understand or identify with the problem. Rather it is about the child’s understanding of the situation. The teacher asks the child to explain what the problem is. After a few moments, the child comes to a conclusion that the water is the problem. The teacher explains that this is the problem, and that the child has no clue about the solution. The teacher explains that the child is not aware of what the problem is. The teacher explains that he does not know if the child has a problem or not. This is why the teacher is explaining the situation. He explains that the problem is not the child’s inability to understand the solution. The teacher explains that this is why the child is not able
+
+==============================================================================
+【续写】提示词（69 tokens）
+  The old lighthouse keeper had kept a logbook for forty years, one entry for every night he climbed the spiral stairs. On the last page, in handwriting that had grown small and careful with age, he wrote about the storm that came in from the west and the ship that should not have been there at all. This is what he wrote:
+
+  —— 样本 1 ——
+  
+  “I had a little cabin, and a little house, and a big house. I called it a house.
+  “On the second day, the wind came from the north, and the sun came from the south.”
+  And he had a log book, and he had a little house, and a big house.
+  The little house was a little house.
+  “On the third day, the wind came from the north, and the sun came from the south.”
+  “On the fourth day, the wind came from the south.”
+  So he wrote a logbook for forty years.
+  On the fourth day, the wind came from the south, and the sun came from the north.”
+  That is the pattern for the world.
+  (The window is from
+
+  —— 样本 2 ——
+  
+  "I had better make a little note of the storm coming over my head as I climbed the stairs."
+  So the owners left the ship, the survivor and the man-eater down the stairs, and headed toward the west, passing a sign that would have been the local mark of the last lighthouse. As the ships approached, they soon reached the point where they would have been at the end of the stairs, and were taken to the back of the lighthouse.
+  "Thank God for those sailors who stayed at the lighthouse," wrote one woman who had been with them when they climbed the stairs.
+  "The lighthouse was very clean," another said.
+  Another said: "We hope that the lighthouse will remain at the end of the stairs for a few years."
+  As the story went on, many of the sailors left the lighthouse
+

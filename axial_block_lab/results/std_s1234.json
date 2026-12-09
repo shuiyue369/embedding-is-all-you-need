@@ -1,0 +1,71 @@
+{
+ "arch": "std",
+ "seed": 1234,
+ "steps": 1200,
+ "batch": 32,
+ "block": 256,
+ "lr": 0.0006,
+ "n_layer": 4,
+ "d_model": 512,
+ "n_slot": 4,
+ "params_total": 12756480,
+ "params_no_emb": 12592128,
+ "wall_s": 97.52162480354309,
+ "tokens_seen": 9830400,
+ "tok_per_s": 100802.25816380008,
+ "step_time_ms": 81.26802066961925,
+ "final_val_loss": 1.5091746475504733,
+ "best_val_loss": 1.5091746475504733,
+ "curve": [
+  {
+   "step": 150,
+   "val_loss": 2.3500353780286067,
+   "train_loss": 2.5320231896212944,
+   "elapsed_s": 12.599289655685425
+  },
+  {
+   "step": 300,
+   "val_loss": 1.9064823172558314,
+   "train_loss": 1.9294154495245988,
+   "elapsed_s": 24.708883047103882
+  },
+  {
+   "step": 450,
+   "val_loss": 1.726211646233482,
+   "train_loss": 1.6082022838721335,
+   "elapsed_s": 36.83824849128723
+  },
+  {
+   "step": 600,
+   "val_loss": 1.6228548987158413,
+   "train_loss": 1.4449951464319784,
+   "elapsed_s": 48.936320304870605
+  },
+  {
+   "step": 750,
+   "val_loss": 1.554106982000943,
+   "train_loss": 1.3369091656545127,
+   "elapsed_s": 60.96355605125427
+  },
+  {
+   "step": 900,
+   "val_loss": 1.5233971982166685,
+   "train_loss": 1.257307667636979,
+   "elapsed_s": 73.1877133846283
+  },
+  {
+   "step": 1050,
+   "val_loss": 1.5153183712356393,
+   "train_loss": 1.193615538146105,
+   "elapsed_s": 85.33229351043701
+  },
+  {
+   "step": 1200,
+   "val_loss": 1.5091746475504733,
+   "train_loss": 1.150366843197904,
+   "elapsed_s": 97.52157688140869
+  }
+ ],
+ "sample": "\nClaudio?\n\nLEONTES:\nDoth that she had been made spend to mine own?\nIs now bades you thinking forth, and truth?\nTo speak so deceive me conceived? I proved\nFor a word of a time nine: I'll send your case,\nYet she will ancient deep you can you shall write.\n\nQUEEN MARGARET:\nAy, my lord, I trunk, good mada",
+ "ckpt": "C:\\Users\\34318\\Desktop\\embedding is all you need\\axial_block_lab\\results\\std_s1234.pt"
+}

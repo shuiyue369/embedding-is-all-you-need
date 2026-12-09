@@ -1,0 +1,6 @@
+prompt: '人工智能的未来是'
+model: semantic_conv_d8_iso_param
+best_step: 12000 best_val: 2.586286
+temperature: 0.8 top_k: 50 max_new_tokens: 200
+----------------------------------------------------------------------
+人工智能的未来是多么需要我们投入人们大量精力去探索和尝试。<|endoftext|>

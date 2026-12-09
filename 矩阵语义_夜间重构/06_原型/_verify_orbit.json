@@ -1,0 +1,23 @@
+[
+  {
+    "task": "flipflop",
+    "model": "transformer",
+    "acc": 0.5539358854293823,
+    "params": 60100,
+    "sec": 0.1
+  },
+  {
+    "task": "flipflop",
+    "model": "linear",
+    "acc": 0.6525753140449524,
+    "params": 4094,
+    "sec": 0.1
+  },
+  {
+    "task": "flipflop",
+    "model": "orbit",
+    "acc": 0.5447036027908325,
+    "params": 2714,
+    "sec": 0.3
+  }
+]

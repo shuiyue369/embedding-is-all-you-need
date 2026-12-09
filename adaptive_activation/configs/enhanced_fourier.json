@@ -1,0 +1,33 @@
+{
+  "model": {
+    "block_size": 256,
+    "vocab_size": 65,
+    "n_layer": 6,
+    "n_head": 6,
+    "n_embd": 384,
+    "dropout": 0,
+    "bias": false,
+    "act": "fourier_tanh",
+    "act_kwargs": {
+      "n_terms": 8,
+      "half_period": 3.141592653589793,
+      "per_channel": true
+    }
+  },
+  "train": {
+    "batch_size": 16,
+    "grad_accum": 4,
+    "max_iters": 5000,
+    "lr": 0.001,
+    "min_lr": 0.0001,
+    "warmup_iters": 100,
+    "weight_decay": 0.1,
+    "beta1": 0.9,
+    "beta2": 0.99,
+    "grad_clip": 1,
+    "eval_interval": 250,
+    "eval_iters": 50,
+    "dtype": "auto",
+    "seed": 1337
+  }
+}

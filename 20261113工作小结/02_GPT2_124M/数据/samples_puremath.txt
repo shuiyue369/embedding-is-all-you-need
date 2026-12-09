@@ -1,0 +1,26 @@
+/usr/local/lib/python3.10/dist-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+======================================================================
+【第一轮】step 18400  （贪心解码）
+  算式               正确答案  模型续写
+  12 + 37            49     1.5 + 2.5 = 1.5 + 2.
+  48 x 7            336     7.5 x 7 = 7.5 x 7 = 7.
+  144 / 12           12     1.5
+  8 + 15             23     1.5 + 15 = 1.5 + 15 = 1.
+  9 x 9              81     8.5 x 9 = 8.5 x 9 = 8.
+  100 - 63           37     1.5
+  256 / 4            64     0.5
+  7 + 8 + 9          24     1.5 + 9 = 1.5 + 9 = 1.
+  命中 0/8
+======================================================================
+【第二轮】step 37480  （贪心解码）
+  算式               正确答案  模型续写
+  12 + 37            49     0.5)
+  48 x 7            336     1.5 x 1.5 = 1.5 x 1.
+  144 / 12           12     1.5 / 12 = 1.5 / 12 = 1.
+  8 + 15             23     1.5
+  9 x 9              81     1.5 x 9 = 1.5 x 9 = 1.
+  100 - 63           37     $1.00
+  256 / 4            64     0.5)
+  7 + 8 + 9          24     1.5
+  命中 0/8

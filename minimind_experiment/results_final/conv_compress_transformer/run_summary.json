@@ -1,0 +1,190 @@
+{
+  "run": "conv_compress_transformer",
+  "model": "conv_compress_transformer",
+  "params_total": 40783624,
+  "params_table": [
+    {
+      "layer": 0,
+      "d_in": 1024,
+      "m": 16,
+      "conv_channels": 960,
+      "d_conv": 1024,
+      "d_out": 960,
+      "heads": 16,
+      "head_dim": 64,
+      "ffn_hidden": 0,
+      "params": 6163521
+    },
+    {
+      "layer": 1,
+      "d_in": 960,
+      "m": 15,
+      "conv_channels": 896,
+      "d_conv": 960,
+      "d_out": 896,
+      "heads": 15,
+      "head_dim": 64,
+      "ffn_hidden": 0,
+      "params": 5409665
+    },
+    {
+      "layer": 2,
+      "d_in": 896,
+      "m": 14,
+      "conv_channels": 832,
+      "d_conv": 896,
+      "d_out": 832,
+      "heads": 14,
+      "head_dim": 64,
+      "ffn_hidden": 0,
+      "params": 4704961
+    },
+    {
+      "layer": 3,
+      "d_in": 832,
+      "m": 13,
+      "conv_channels": 768,
+      "d_conv": 832,
+      "d_out": 768,
+      "heads": 13,
+      "head_dim": 64,
+      "ffn_hidden": 0,
+      "params": 4049409
+    },
+    {
+      "layer": 4,
+      "d_in": 768,
+      "m": 12,
+      "conv_channels": 704,
+      "d_conv": 768,
+      "d_out": 704,
+      "heads": 12,
+      "head_dim": 64,
+      "ffn_hidden": 0,
+      "params": 3443009
+    },
+    {
+      "layer": 5,
+      "d_in": 704,
+      "m": 11,
+      "conv_channels": 640,
+      "d_conv": 704,
+      "d_out": 640,
+      "heads": 11,
+      "head_dim": 64,
+      "ffn_hidden": 0,
+      "params": 2885761
+    },
+    {
+      "layer": 6,
+      "d_in": 640,
+      "m": 10,
+      "conv_channels": 576,
+      "d_conv": 640,
+      "d_out": 576,
+      "heads": 10,
+      "head_dim": 64,
+      "ffn_hidden": 0,
+      "params": 2377665
+    },
+    {
+      "layer": 7,
+      "d_in": 576,
+      "m": 9,
+      "conv_channels": 512,
+      "d_conv": 576,
+      "d_out": 512,
+      "heads": 9,
+      "head_dim": 64,
+      "ffn_hidden": 0,
+      "params": 1918721
+    }
+  ],
+  "mac_per_sequence": 48844505088,
+  "mac_per_token": 47699712,
+  "mac_per_step": 781512081408,
+  "mac_total_forward": 9539917977747456,
+  "mac_total_forward_3x_estimate": 28619753933242368,
+  "best_val_loss": 2.791760228574276,
+  "best_step": 11500,
+  "final_val_loss": 2.9096709713339806,
+  "final_val_ppl": 18.350759647616307,
+  "tokens_seen": 199999488,
+  "steps": 12207,
+  "max_steps": 12207,
+  "target_train_tokens": 200000000,
+  "actual_train_tokens": 199999488,
+  "remainder_tokens": 512,
+  "pure_train_sec": 2097.382780611515,
+  "e2e_sec": 2151.6708808913827,
+  "pure_tokens_per_sec": 95356.69399444957,
+  "e2e_tokens_per_sec": 92950.78061248163,
+  "peak_mem_mb": 2178.3662109375,
+  "micro_batch_size": 4,
+  "grad_accumulation": 4,
+  "activation_checkpoint": false,
+  "data_checksums": {
+    "train_sha256": "e7b17e9e03a6253e8c1ec82d3e4addec09d8b0a2ce15f6dbe2289d7cc50364c4",
+    "val_sha256": "8c6d5d5d7c49573c487ec565c9468b1cb1b8f019315f6e866c4e93a44a13aa71",
+    "tokenizer_sha256": "71f32c68cf63a15355a8fc171b7594b3d41870fe0ddb54fc6aefa55f73a4a668",
+    "data_sha256": "6dd6716c84ab36897bdbfc7f88e04f4441c48c1ab7ecee88ce0b0e7d4685560c"
+  },
+  "vocab_size": 6400,
+  "thresholds": [
+    {
+      "threshold": 6.0,
+      "reached": true,
+      "step": 500,
+      "tokens": 8192000,
+      "mac": 390756040704000,
+      "pure_train_sec": 86.32610316202044,
+      "e2e_sec": 90.02912783995271
+    },
+    {
+      "threshold": 5.5,
+      "reached": true,
+      "step": 500,
+      "tokens": 8192000,
+      "mac": 390756040704000,
+      "pure_train_sec": 86.32610316202044,
+      "e2e_sec": 90.02912783995271
+    },
+    {
+      "threshold": 5.0,
+      "reached": true,
+      "step": 1000,
+      "tokens": 16384000,
+      "mac": 781512081408000,
+      "pure_train_sec": 172.53192676045,
+      "e2e_sec": 178.31349116563797
+    },
+    {
+      "threshold": 4.8,
+      "reached": true,
+      "step": 1000,
+      "tokens": 16384000,
+      "mac": 781512081408000,
+      "pure_train_sec": 172.53192676045,
+      "e2e_sec": 178.31349116563797
+    },
+    {
+      "threshold": 4.6,
+      "reached": true,
+      "step": 1000,
+      "tokens": 16384000,
+      "mac": 781512081408000,
+      "pure_train_sec": 172.53192676045,
+      "e2e_sec": 178.31349116563797
+    },
+    {
+      "threshold": 4.4,
+      "reached": true,
+      "step": 1000,
+      "tokens": 16384000,
+      "mac": 781512081408000,
+      "pure_train_sec": 172.53192676045,
+      "e2e_sec": 178.31349116563797
+    }
+  ],
+  "timestamp": "2026-11-25 14:59:50"
+}

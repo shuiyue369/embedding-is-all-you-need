@@ -1,0 +1,48 @@
+MatrixGPT 梯度失稳诊断结果摘要
+日期：2026-11-04
+环境：服务器 CPU；只读 checkpoint，不影响训练
+
+=== 当前日志（本次获取） ===
+step 280: loss 8.9003, LR 2.409e-4, gnorm 1.346
+step 400: loss 9.2559, LR 3.437e-4, gnorm 3.390
+step 410: loss 9.3112, LR 3.523e-4, gnorm 3.801
+step 420: loss 9.3170, LR 3.609e-4, gnorm 4.237
+
+=== step 400 checkpoint ===
+wte 初始每维 RMS: 0.01
+wte 当前每维 RMS: 0.0446870811（约 4.47 倍）
+gates: [0.82139635, 0.42748392, 0.31872001]
+等价行系数: [0.17860365, 0.39391243, 0.10876390, 0.31872001]，和为 1
+
+=== 单窗口完整梯度分解（B=2,T=64） ===
+loss: 8.8972663879
+wte grad total norm: 1.9056388140
+wte grad output norm: 1.9056419134
+wte grad input norm: 0.0061342996（约为总范数 0.322%）
+decomposition relative error: 0
+full grad norm: 1.9402418319
+wte squared-gradient share: 约 96.86%
+
+=== 四窗口独立复核 ===
+seed 11: loss 8.668068, out/total 1.000003, in/total 0.003631, best scale 0.75
+seed 29: loss 7.967006, out/total 1.000003, in/total 0.003424, best scale 1.00
+seed 47: loss 10.383078, out/total 0.999996, in/total 0.003866, best scale 0.40
+seed 83: loss 9.839376, out/total 0.999996, in/total 0.003386, best scale 0.40
+说明：输入/输出梯度可相互抵消，范数比不需要相加为 1。
+
+=== 固定验证批次的读出尺度扫描（B=4,T=128） ===
+scale 0.200 loss 9.362872
+scale 0.300 loss 9.077305
+scale 0.400 loss 8.921150
+scale 0.500 loss 8.839281
+scale 0.625 loss 8.800165
+scale 0.750 loss 8.806258
+scale 0.875 loss 8.843067
+scale 1.000 loss 8.902291
+scale 1.125 loss 8.978739
+scale 1.250 loss 9.068976
+说明：尺度最优值随窗口变化，不能据此直接固定乘 0.625。
+
+=== 旧共享词表、同 warmup 700 / 单余弦对照 ===
+r4rn_orig_cos: step 280 后持续下降，step 620 时 LR 5.32e-4 仍正常。
+r4rn_lora: step 280 loss 6.3671；step 700 / LR 6e-4 loss 5.1843；step 1800 / LR≈6e-4 loss 3.9822。

@@ -1,0 +1,71 @@
+{
+  "baseline": "pilot_full",
+  "groups": {
+    "pilot_full": {
+      "name": "pilot_full",
+      "n_seeds": 1,
+      "params": 1277056,
+      "best_val_mean": 1.8265978544950485,
+      "best_val_std": 0.0,
+      "final_val_mean": 1.8265978544950485,
+      "final_val_std": 0.0,
+      "delta_best_vs_full": 0.0,
+      "delta_final_vs_full": 0.0,
+      "ppl_best": 6.212714105526018,
+      "ppl_ratio_vs_full": 1.0,
+      "step_ms_mean": 28.60748863220215,
+      "step_ms_std": 0.0,
+      "tokens_per_s_mean": 357948.2327740331,
+      "tokens_per_s_std": 0.0,
+      "peak_mem_mib_mean": 346.95068359375,
+      "attention_pairs": 1230720,
+      "attention_ratio_vs_full": 1.0,
+      "flops_per_token": 3360512.0,
+      "flops_ratio_vs_full": 1.0,
+      "step_time_ratio_vs_full": 1.0,
+      "speedup_vs_full": 1.0,
+      "seeds": [
+        {
+          "seed": 0,
+          "best_val": 1.8265978544950485,
+          "final_val": 1.8265978544950485,
+          "step_ms": 28.60748863220215,
+          "tokens_per_s": 357948.2327740331
+        }
+      ]
+    },
+    "pilot_sum": {
+      "name": "pilot_sum",
+      "n_seeds": 1,
+      "params": 1279480,
+      "best_val_mean": 1.633018712202708,
+      "best_val_std": 0.0,
+      "final_val_mean": 1.633018712202708,
+      "final_val_std": 0.0,
+      "delta_best_vs_full": -0.19357914229234052,
+      "delta_final_vs_full": -0.19357914229234052,
+      "ppl_best": 5.11930512569223,
+      "ppl_ratio_vs_full": 0.8240046199999393,
+      "step_ms_mean": 39.99846267700195,
+      "step_ms_std": 0.0,
+      "tokens_per_s_mean": 256009.83924533994,
+      "tokens_per_s_std": 0.0,
+      "peak_mem_mib_mean": 452.37060546875,
+      "attention_pairs": 80106,
+      "attention_ratio_vs_full": 0.06508872854914197,
+      "flops_per_token": 2440020.8,
+      "flops_ratio_vs_full": 0.7260860249866686,
+      "step_time_ratio_vs_full": 1.398181545792087,
+      "speedup_vs_full": 0.7152147037053674,
+      "seeds": [
+        {
+          "seed": 0,
+          "best_val": 1.633018712202708,
+          "final_val": 1.633018712202708,
+          "step_ms": 39.99846267700195,
+          "tokens_per_s": 256009.83924533994
+        }
+      ]
+    }
+  }
+}

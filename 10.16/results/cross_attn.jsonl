@@ -1,0 +1,1 @@
+{"kind": "cross", "r": 1, "blocks": 4, "params": 3407364, "steps": 585, "tokens_seen": 1198080, "batch": 16, "block": 128, "vocab": 1000, "train_loss": 5.1901, "val_loss": 4.74, "ppl": 114.437, "top1": 0.3015, "top5": 0.4264, "secs": 37.1, "layers": [{"layer": 0}, {"layer": 1}, {"layer": 2}, {"layer": 3}, {"layer": 4}]}

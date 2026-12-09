@@ -1,0 +1,71 @@
+{
+ "arch": "axial_lean",
+ "seed": 1234,
+ "steps": 1200,
+ "batch": 32,
+ "block": 256,
+ "lr": 0.0006,
+ "n_layer": 4,
+ "d_model": 512,
+ "n_slot": 4,
+ "params_total": 1217088,
+ "params_no_emb": 1052736,
+ "wall_s": 124.47211813926697,
+ "tokens_seen": 9830400,
+ "tok_per_s": 78976.72303608709,
+ "step_time_ms": 103.7267651160558,
+ "final_val_loss": 1.8647914305500601,
+ "best_val_loss": 1.8647914305500601,
+ "curve": [
+  {
+   "step": 150,
+   "val_loss": 2.4710054266041723,
+   "train_loss": 2.612002190372733,
+   "elapsed_s": 16.07438611984253
+  },
+  {
+   "step": 300,
+   "val_loss": 2.3429948017514985,
+   "train_loss": 2.380976807455717,
+   "elapsed_s": 31.395787477493286
+  },
+  {
+   "step": 450,
+   "val_loss": 2.20555502628458,
+   "train_loss": 2.206020594552649,
+   "elapsed_s": 46.740153551101685
+  },
+  {
+   "step": 600,
+   "val_loss": 2.0602806633916395,
+   "train_loss": 2.0329921960858908,
+   "elapsed_s": 62.14842200279236
+  },
+  {
+   "step": 750,
+   "val_loss": 1.9811028864191866,
+   "train_loss": 1.909451844185407,
+   "elapsed_s": 77.48410153388977
+  },
+  {
+   "step": 900,
+   "val_loss": 1.9286181438928363,
+   "train_loss": 1.8180534565420585,
+   "elapsed_s": 93.14312553405762
+  },
+  {
+   "step": 1050,
+   "val_loss": 1.8872037306599234,
+   "train_loss": 1.7649295186040275,
+   "elapsed_s": 108.83561444282532
+  },
+  {
+   "step": 1200,
+   "val_loss": 1.8647914305500601,
+   "train_loss": 1.7338776158896916,
+   "elapsed_s": 124.47206234931946
+  }
+ ],
+ "sample": "\nCOMADIO:\nIs this more.\n\nJUEEN:\nI love drown this canfort to estry as be sead\nAnd proven ruse to plood stroth the dispess be their,\nTo shall of in has faint the seemp had this and:\nBesperen your that than of heapin, when kid\nDist the have him say riese counnoon a the\nrue withers cheike losme wead mos",
+ "ckpt": "C:\\Users\\34318\\Desktop\\embedding is all you need\\axial_block_lab\\results\\axial_lean_s1234.pt"
+}

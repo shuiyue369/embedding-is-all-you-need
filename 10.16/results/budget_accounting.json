@@ -1,0 +1,143 @@
+{
+ "note": "只做解析计算；语义容量 = r×d",
+ "fixed": {
+  "vocab": 1000,
+  "blocks": 2,
+  "mlp_ratio": 4.0,
+  "d_lock": 256
+ },
+ "rows": [
+  {
+   "r": 1,
+   "sem_capacity": 256,
+   "d": 256,
+   "params": 1830144,
+   "block_params": 1573888,
+   "params_per_sem_dim": 7149.0,
+   "d_for_same_capacity_single_row": 256,
+   "params_of_that_d": 1830144,
+   "param_blowup_factor": 1.0
+  },
+  {
+   "r": 2,
+   "sem_capacity": 512,
+   "d": 256,
+   "params": 1830400,
+   "block_params": 1573888,
+   "params_per_sem_dim": 3575.0,
+   "d_for_same_capacity_single_row": 512,
+   "params_of_that_d": 6806016,
+   "param_blowup_factor": 3.72
+  },
+  {
+   "r": 4,
+   "sem_capacity": 1024,
+   "d": 256,
+   "params": 1830912,
+   "block_params": 1573888,
+   "params_per_sem_dim": 1788.0,
+   "d_for_same_capacity_single_row": 1024,
+   "params_of_that_d": 26194944,
+   "param_blowup_factor": 14.31
+  },
+  {
+   "r": 6,
+   "sem_capacity": 1536,
+   "d": 256,
+   "params": 1831424,
+   "block_params": 1573888,
+   "params_per_sem_dim": 1192.33,
+   "d_for_same_capacity_single_row": 1536,
+   "params_of_that_d": 58166784,
+   "param_blowup_factor": 31.76
+  },
+  {
+   "r": 8,
+   "sem_capacity": 2048,
+   "d": 256,
+   "params": 1831936,
+   "block_params": 1573888,
+   "params_per_sem_dim": 894.5,
+   "d_for_same_capacity_single_row": 2048,
+   "params_of_that_d": 102721536,
+   "param_blowup_factor": 56.07
+  },
+  {
+   "r": 12,
+   "sem_capacity": 3072,
+   "d": 256,
+   "params": 1832960,
+   "block_params": 1573888,
+   "params_per_sem_dim": 596.67,
+   "d_for_same_capacity_single_row": 3072,
+   "params_of_that_d": 229579776,
+   "param_blowup_factor": 125.25
+  },
+  {
+   "r": 16,
+   "sem_capacity": 4096,
+   "d": 256,
+   "params": 1833984,
+   "block_params": 1573888,
+   "params_per_sem_dim": 447.75,
+   "d_for_same_capacity_single_row": 4096,
+   "params_of_that_d": 406769664,
+   "param_blowup_factor": 221.8
+  }
+ ],
+ "width": [
+  {
+   "d": 256,
+   "sem_capacity": 256,
+   "params": 1830144
+  },
+  {
+   "d": 320,
+   "sem_capacity": 320,
+   "params": 2779200,
+   "delta_params": 949056,
+   "delta_capacity": 64,
+   "params_per_added_dim": 14829.0
+  },
+  {
+   "d": 384,
+   "sem_capacity": 384,
+   "params": 3924864,
+   "delta_params": 1145664,
+   "delta_capacity": 64,
+   "params_per_added_dim": 17901.0
+  },
+  {
+   "d": 448,
+   "sem_capacity": 448,
+   "params": 5267136,
+   "delta_params": 1342272,
+   "delta_capacity": 64,
+   "params_per_added_dim": 20973.0
+  },
+  {
+   "d": 512,
+   "sem_capacity": 512,
+   "params": 6806016,
+   "delta_params": 1538880,
+   "delta_capacity": 64,
+   "params_per_added_dim": 24045.0
+  },
+  {
+   "d": 640,
+   "sem_capacity": 640,
+   "params": 10473600,
+   "delta_params": 3667584,
+   "delta_capacity": 128,
+   "params_per_added_dim": 28653.0
+  },
+  {
+   "d": 768,
+   "sem_capacity": 768,
+   "params": 14927616,
+   "delta_params": 4454016,
+   "delta_capacity": 128,
+   "params_per_added_dim": 34797.0
+  }
+ ]
+}

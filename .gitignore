@@ -1,0 +1,31 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+
+# datasets and generated runs
+data/
+datasets/
+runs/
+runs_*/
+checkpoints/
+ckpt/
+logs/
+archive/
+
+# model weights / large arrays
+*.pt
+*.pth
+*.bin
+*.npy
+*.npz
+*.ckpt
+*.safetensors
+*.onnx
+
+# secrets
+*.pem
+*.key
+.env

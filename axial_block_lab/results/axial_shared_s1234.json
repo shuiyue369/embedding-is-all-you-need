@@ -1,0 +1,71 @@
+{
+ "arch": "axial_shared",
+ "seed": 1234,
+ "steps": 1200,
+ "batch": 32,
+ "block": 256,
+ "lr": 0.0006,
+ "n_layer": 4,
+ "d_model": 512,
+ "n_slot": 4,
+ "params_total": 9084480,
+ "params_no_emb": 8920128,
+ "wall_s": 144.21706581115723,
+ "tokens_seen": 9830400,
+ "tok_per_s": 68163.91627931374,
+ "step_time_ms": 120.18088817596436,
+ "final_val_loss": 1.632472578684489,
+ "best_val_loss": 1.632472578684489,
+ "curve": [
+  {
+   "step": 150,
+   "val_loss": 2.4714623116898813,
+   "train_loss": 2.583508348714011,
+   "elapsed_s": 18.644722938537598
+  },
+  {
+   "step": 300,
+   "val_loss": 2.2853000164031982,
+   "train_loss": 2.3335921055562423,
+   "elapsed_s": 36.603983879089355
+  },
+  {
+   "step": 450,
+   "val_loss": 2.115923252873037,
+   "train_loss": 2.1080626325730503,
+   "elapsed_s": 54.44770383834839
+  },
+  {
+   "step": 600,
+   "val_loss": 1.9272789319356283,
+   "train_loss": 1.8546725483315418,
+   "elapsed_s": 72.36187291145325
+  },
+  {
+   "step": 750,
+   "val_loss": 1.789686868108552,
+   "train_loss": 1.6739904175441027,
+   "elapsed_s": 90.46966099739075
+  },
+  {
+   "step": 900,
+   "val_loss": 1.7087936245161912,
+   "train_loss": 1.5519272515470068,
+   "elapsed_s": 108.35527849197388
+  },
+  {
+   "step": 1050,
+   "val_loss": 1.6594948236969695,
+   "train_loss": 1.4820886741886123,
+   "elapsed_s": 126.23525047302246
+  },
+  {
+   "step": 1200,
+   "val_loss": 1.632472578684489,
+   "train_loss": 1.4408018723024358,
+   "elapsed_s": 144.21700716018677
+  }
+ ],
+ "sample": "\nCitizen:\nIs think of the hath suglland reson,\nDight of God, to shame be sendesness laws ruse\nWith call trator, the blood be the fame\nWhere boy my pay fair than erroof,. There's daught\nas not unders, and to her bear with king the reck:\nSomething writher to no reast.\n\nROMEO:\nWell, where love. Dow thos",
+ "ckpt": "C:\\Users\\34318\\Desktop\\embedding is all you need\\axial_block_lab\\results\\axial_shared_s1234.pt"
+}

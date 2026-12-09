@@ -1,0 +1,21 @@
+{
+  "old_tokens": 77540901,
+  "new_tokens": 705570683,
+  "total_tokens": 783111584,
+  "new_docs": 728837,
+  "new_chars": 704841846,
+  "vocab": 4002,
+  "new_files": [
+    "体育.jsonl",
+    "娱乐.jsonl",
+    "房产.jsonl",
+    "教育.jsonl",
+    "时尚.jsonl",
+    "游戏.jsonl",
+    "社会.jsonl",
+    "科技.jsonl",
+    "股票.jsonl",
+    "财经.jsonl"
+  ],
+  "unk_pct_new": 0.09647736455059032
+}

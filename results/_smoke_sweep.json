@@ -1,0 +1,294 @@
+{
+ "cfgs": {
+  "0.3|std": {
+   "kind": "std",
+   "r": 8,
+   "blocks": 1,
+   "ratio": 3,
+   "params": 299770,
+   "d": 160,
+   "macs": 563360,
+   "gap": -0.0007666666666666667
+  },
+  "0.3|matrix": {
+   "kind": "matrix",
+   "r": 28,
+   "blocks": 2,
+   "ratio": 2,
+   "params": 299430,
+   "d": 128,
+   "macs": 68608,
+   "gap": -0.0019
+  },
+  "0.6|std": {
+   "kind": "std",
+   "r": 106,
+   "blocks": 3,
+   "ratio": 4,
+   "params": 599864,
+   "d": 96,
+   "macs": 663648,
+   "gap": -0.00022666666666666666
+  },
+  "0.6|matrix": {
+   "kind": "matrix",
+   "r": 102,
+   "blocks": 3,
+   "ratio": 3,
+   "params": 600732,
+   "d": 128,
+   "macs": 126976,
+   "gap": 0.00122
+  },
+  "1.2|std": {
+   "kind": "std",
+   "r": 60,
+   "blocks": 4,
+   "ratio": 3,
+   "params": 1199942,
+   "d": 160,
+   "macs": 2252960,
+   "gap": -4.8333333333333334e-05
+  },
+  "1.2|matrix": {
+   "kind": "matrix",
+   "r": 162,
+   "blocks": 8,
+   "ratio": 6,
+   "params": 1200480,
+   "d": 128,
+   "macs": 533504,
+   "gap": 0.0004
+  },
+  "2.4|std": {
+   "kind": "std",
+   "r": 60,
+   "blocks": 6,
+   "ratio": 3,
+   "params": 2400326,
+   "d": 192,
+   "macs": 4866240,
+   "gap": 0.00013583333333333335
+  },
+  "2.4|matrix": {
+   "kind": "matrix",
+   "r": 192,
+   "blocks": 8,
+   "ratio": 6,
+   "params": 1299330,
+   "d": 128,
+   "macs": 533504,
+   "gap": -0.4586125
+  }
+ },
+ "results": [
+  {
+   "kind": "std",
+   "r": 8,
+   "blocks": 1,
+   "ratio": 3,
+   "params": 202490,
+   "macs": 563360,
+   "seed": 0,
+   "best_val": 0.7629,
+   "best_epoch": 1,
+   "test_best_acc": 0.7722,
+   "test_last_acc": 0.7722,
+   "val_last": 0.7629,
+   "hist": [
+    [
+     1,
+     0.5004,
+     0.7629
+    ]
+   ],
+   "task": "senti",
+   "train_limit": 2000,
+   "scale": 0.3,
+   "secs": 1.7,
+   "d": 160
+  },
+  {
+   "kind": "matrix",
+   "r": 28,
+   "blocks": 2,
+   "ratio": 2,
+   "params": 299430,
+   "macs": 68608,
+   "seed": 0,
+   "best_val": 0.8312,
+   "best_epoch": 1,
+   "test_best_acc": 0.8005,
+   "test_last_acc": 0.8005,
+   "val_last": 0.8312,
+   "hist": [
+    [
+     1,
+     0.3786,
+     0.8312
+    ]
+   ],
+   "task": "senti",
+   "train_limit": 2000,
+   "scale": 0.3,
+   "secs": 5.3,
+   "d": 128
+  },
+  {
+   "kind": "std",
+   "r": 106,
+   "blocks": 3,
+   "ratio": 4,
+   "params": 867032,
+   "macs": 663648,
+   "seed": 0,
+   "best_val": 0.8428,
+   "best_epoch": 1,
+   "test_best_acc": 0.7915,
+   "test_last_acc": 0.7915,
+   "val_last": 0.8428,
+   "hist": [
+    [
+     1,
+     0.3747,
+     0.8428
+    ]
+   ],
+   "task": "senti",
+   "train_limit": 2000,
+   "scale": 0.6,
+   "secs": 1.2,
+   "d": 96
+  },
+  {
+   "kind": "matrix",
+   "r": 102,
+   "blocks": 3,
+   "ratio": 3,
+   "params": 600732,
+   "macs": 126976,
+   "seed": 0,
+   "best_val": 0.8235,
+   "best_epoch": 1,
+   "test_best_acc": 0.8005,
+   "test_last_acc": 0.8005,
+   "val_last": 0.8235,
+   "hist": [
+    [
+     1,
+     0.3758,
+     0.8235
+    ]
+   ],
+   "task": "senti",
+   "train_limit": 2000,
+   "scale": 0.6,
+   "secs": 7.7,
+   "d": 128
+  },
+  {
+   "kind": "std",
+   "r": 60,
+   "blocks": 4,
+   "ratio": 3,
+   "params": 823366,
+   "macs": 2252960,
+   "seed": 0,
+   "best_val": 0.8299,
+   "best_epoch": 1,
+   "test_best_acc": 0.7928,
+   "test_last_acc": 0.7928,
+   "val_last": 0.8299,
+   "hist": [
+    [
+     1,
+     0.4107,
+     0.8299
+    ]
+   ],
+   "task": "senti",
+   "train_limit": 2000,
+   "scale": 1.2,
+   "secs": 1.2,
+   "d": 160
+  },
+  {
+   "kind": "matrix",
+   "r": 162,
+   "blocks": 8,
+   "ratio": 6,
+   "params": 1200480,
+   "macs": 533504,
+   "seed": 0,
+   "best_val": 0.826,
+   "best_epoch": 1,
+   "test_best_acc": 0.8018,
+   "test_last_acc": 0.8018,
+   "val_last": 0.826,
+   "hist": [
+    [
+     1,
+     0.3882,
+     0.826
+    ]
+   ],
+   "task": "senti",
+   "train_limit": 2000,
+   "scale": 1.2,
+   "secs": 20.8,
+   "d": 128
+  },
+  {
+   "kind": "std",
+   "r": 60,
+   "blocks": 6,
+   "ratio": 3,
+   "params": 1154118,
+   "macs": 4866240,
+   "seed": 0,
+   "best_val": 0.8376,
+   "best_epoch": 1,
+   "test_best_acc": 0.8057,
+   "test_last_acc": 0.8057,
+   "val_last": 0.8376,
+   "hist": [
+    [
+     1,
+     0.3827,
+     0.8376
+    ]
+   ],
+   "task": "senti",
+   "train_limit": 2000,
+   "scale": 2.4,
+   "secs": 2.0,
+   "d": 192
+  },
+  {
+   "kind": "matrix",
+   "r": 192,
+   "blocks": 8,
+   "ratio": 6,
+   "params": 1299330,
+   "macs": 533504,
+   "seed": 0,
+   "best_val": 0.8286,
+   "best_epoch": 1,
+   "test_best_acc": 0.7928,
+   "test_last_acc": 0.7928,
+   "val_last": 0.8286,
+   "hist": [
+    [
+     1,
+     0.3915,
+     0.8286
+    ]
+   ],
+   "task": "senti",
+   "train_limit": 2000,
+   "scale": 2.4,
+   "secs": 20.7,
+   "d": 128
+  }
+ ]
+}

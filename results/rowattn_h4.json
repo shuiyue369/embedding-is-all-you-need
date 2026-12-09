@@ -1,0 +1,68 @@
+[
+ {
+  "r": 4,
+  "d": 64,
+  "sem_dim": 256,
+  "seed": 0,
+  "norm": "row",
+  "blocks": 2,
+  "p": 200,
+  "p_out": 256,
+  "mlp_hidden": 256,
+  "temp": false,
+  "params": 826812,
+  "steps": 2019,
+  "tokens_seen": 16539648,
+  "token_param_ratio": 20.0,
+  "epochs_over_data": 1.18,
+  "train_loss": 5.6913,
+  "val_loss": 5.3144,
+  "val_acc": 0.1958,
+  "val_ppl": 203.23,
+  "bits_per_char": 7.667,
+  "secs": 123.8,
+  "tau_mean": null,
+  "tau_per_block": [],
+  "eff_rows": [
+   1.623,
+   1.41
+  ],
+  "scaled_score_std": [
+   2.959,
+   3.196
+  ]
+ },
+ {
+  "r": 8,
+  "d": 64,
+  "sem_dim": 512,
+  "seed": 0,
+  "norm": "row",
+  "blocks": 2,
+  "p": 200,
+  "p_out": 256,
+  "mlp_hidden": 256,
+  "temp": false,
+  "params": 827096,
+  "steps": 2019,
+  "tokens_seen": 16539648,
+  "token_param_ratio": 20.0,
+  "epochs_over_data": 1.18,
+  "train_loss": 6.0478,
+  "val_loss": 5.7886,
+  "val_acc": 0.1654,
+  "val_ppl": 326.56,
+  "bits_per_char": 8.3512,
+  "secs": 242.6,
+  "tau_mean": null,
+  "tau_per_block": [],
+  "eff_rows": [
+   2.258,
+   1.947
+  ],
+  "scaled_score_std": [
+   4.15,
+   2.289
+  ]
+ }
+]

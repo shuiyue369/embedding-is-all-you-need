@@ -1,0 +1,71 @@
+{
+ "arch": "std_h1152",
+ "seed": 1234,
+ "steps": 1200,
+ "batch": 32,
+ "block": 256,
+ "lr": 0.0006,
+ "n_layer": 4,
+ "d_model": 512,
+ "n_slot": 4,
+ "params_total": 9086464,
+ "params_no_emb": 8922112,
+ "wall_s": 80.07437133789062,
+ "tokens_seen": 9830400,
+ "tok_per_s": 122765.87172340776,
+ "step_time_ms": 66.72864278157552,
+ "final_val_loss": 1.5126191306388241,
+ "best_val_loss": 1.5126191306388241,
+ "curve": [
+  {
+   "step": 150,
+   "val_loss": 2.3708739763018727,
+   "train_loss": 2.555169392093037,
+   "elapsed_s": 10.584688186645508
+  },
+  {
+   "step": 300,
+   "val_loss": 1.9292636175265256,
+   "train_loss": 1.9446459418718574,
+   "elapsed_s": 20.477967977523804
+  },
+  {
+   "step": 450,
+   "val_loss": 1.7353767118234744,
+   "train_loss": 1.624635525304285,
+   "elapsed_s": 30.342753410339355
+  },
+  {
+   "step": 600,
+   "val_loss": 1.6385111112704223,
+   "train_loss": 1.4599248510843912,
+   "elapsed_s": 40.22030067443848
+  },
+  {
+   "step": 750,
+   "val_loss": 1.5628602507470668,
+   "train_loss": 1.35456923504664,
+   "elapsed_s": 50.308913230895996
+  },
+  {
+   "step": 900,
+   "val_loss": 1.5328617032917067,
+   "train_loss": 1.2775437244197345,
+   "elapsed_s": 60.1855993270874
+  },
+  {
+   "step": 1050,
+   "val_loss": 1.515570052464803,
+   "train_loss": 1.218934345026971,
+   "elapsed_s": 70.13406229019165
+  },
+  {
+   "step": 1200,
+   "val_loss": 1.5126191306388241,
+   "train_loss": 1.1797900324781356,
+   "elapsed_s": 80.07431769371033
+  }
+ ],
+ "sample": "\nClaudio?\n\nCLAUDIO:\nI would the queen of those knees of Gloucester's.\n\nCAMILLO:\nWhat then? we have consuls too tongue both\nMust it be conceal, if I shall be have revere. The\nshall I, I am not study.\n\nLADY CAPULET:\nFar news.\n\nCAPULET:\nO more!\nI am right for no into me, yet me be spite\nTo bar. And trus",
+ "ckpt": "C:\\Users\\34318\\Desktop\\embedding is all you need\\axial_block_lab\\results\\std_h1152_s1234.pt"
+}

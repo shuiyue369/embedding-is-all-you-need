@@ -1,0 +1,42 @@
+{
+  "controlled_conditions_verified": true,
+  "baseline": {
+    "run_name": "gelu_baseline",
+    "activation": "gelu",
+    "initial_power": null,
+    "best_learned_power": null,
+    "final_learned_power": null,
+    "seed": 1337,
+    "parameters": 828672,
+    "max_iters": 3000,
+    "tokens_seen": 49152000,
+    "best_iter": 2500,
+    "best_val_loss": 1.512443826198578,
+    "final_train_loss": 1.2159038805961608,
+    "final_val_loss": 1.5180228114128114,
+    "elapsed_s": 93.72429871559143,
+    "max_gpu_memory_mb": 191.56787109375,
+    "checkpoint": "C:\\Users\\34318\\Desktop\\embedding is all you need\\odd_power_experiment\\runs\\gelu_baseline\\best.pt"
+  },
+  "experiment": {
+    "run_name": "odd_power_learnable",
+    "activation": "odd_power",
+    "initial_power": 2.0,
+    "best_learned_power": 3.0001351833343506,
+    "final_learned_power": 3.0019371509552,
+    "seed": 1337,
+    "parameters": 828673,
+    "max_iters": 3000,
+    "tokens_seen": 49152000,
+    "best_iter": 2500,
+    "best_val_loss": 1.5319272446632386,
+    "final_train_loss": 1.1667295145988463,
+    "final_val_loss": 1.5455925941467286,
+    "elapsed_s": 315.5412874221802,
+    "max_gpu_memory_mb": 557.32373046875,
+    "checkpoint": "C:\\Users\\34318\\Desktop\\embedding is all you need\\odd_power_experiment\\runs\\odd_power_learnable\\best.pt"
+  },
+  "best_val_loss_delta_experiment_minus_baseline": 0.019483418464660618,
+  "best_val_loss_relative_delta_percent": 1.2882077421434441,
+  "note": "Single-seed preliminary comparison; lower validation loss is better."
+}

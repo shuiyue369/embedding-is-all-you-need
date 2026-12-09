@@ -1,0 +1,5 @@
+tag,act,best_val,seconds
+phase-only (baseline),fourier_leaky_relu,1.5348733973503113,374.2
+per-channel amplitude,fourier_leaky_relu,1.5571539688110352,408.2
+per-block bases,fourier_tanh,1.5212678217887878,347.3
+per-block + amplitude,fourier_tanh,1.5177537178993226,409.8

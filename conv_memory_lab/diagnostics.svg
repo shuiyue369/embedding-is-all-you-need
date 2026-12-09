@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="760" font-family="monospace">
+<rect width="100%" height="100%" fill="white"/>
+<text x="70" y="28" font-size="20" font-weight="bold">TinyShakespeare: validation loss and retrieval strength</text>
+<text x="70" y="73" font-size="16" font-weight="bold">val loss (lower is better)</text>
+<line x1="70" y1="330" x2="900" y2="330" stroke="#333"/>
+<line x1="70" y1="90" x2="70" y2="330" stroke="#333"/>
+<line x1="70" y1="330.0" x2="900" y2="330.0" stroke="#eee"/>
+<text x="62" y="334.0" text-anchor="end" font-size="11">1.72</text>
+<line x1="70" y1="270.0" x2="900" y2="270.0" stroke="#eee"/>
+<text x="62" y="274.0" text-anchor="end" font-size="11">2.38</text>
+<line x1="70" y1="210.0" x2="900" y2="210.0" stroke="#eee"/>
+<text x="62" y="214.0" text-anchor="end" font-size="11">3.04</text>
+<line x1="70" y1="150.0" x2="900" y2="150.0" stroke="#eee"/>
+<text x="62" y="154.0" text-anchor="end" font-size="11">3.70</text>
+<line x1="70" y1="90.0" x2="900" y2="90.0" stroke="#eee"/>
+<text x="62" y="94.0" text-anchor="end" font-size="11">4.35</text>
+<text x="70.0" y="348" text-anchor="middle" font-size="11">0</text>
+<text x="173.75" y="348" text-anchor="middle" font-size="11">250</text>
+<text x="277.5" y="348" text-anchor="middle" font-size="11">500</text>
+<text x="381.25" y="348" text-anchor="middle" font-size="11">750</text>
+<text x="485.0" y="348" text-anchor="middle" font-size="11">1000</text>
+<text x="588.75" y="348" text-anchor="middle" font-size="11">1250</text>
+<text x="692.5" y="348" text-anchor="middle" font-size="11">1500</text>
+<text x="796.25" y="348" text-anchor="middle" font-size="11">1750</text>
+<text x="900.0" y="348" text-anchor="middle" font-size="11">2000</text>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="70.0,91.4 173.8,259.8 277.5,277.8 381.2,294.8 485.0,306.6 588.8,315.9 692.5,321.6 796.2,326.0 900.0,328.4"/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="70.0,91.4 173.8,259.7 277.5,277.0 381.2,292.5 485.0,302.9 588.8,311.0 692.5,315.9 796.2,319.7 900.0,322.0"/>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="70.0,92.8 173.8,259.2 277.5,274.2 381.2,286.9 485.0,295.7 588.8,304.0 692.5,309.5 796.2,313.8 900.0,316.3"/>
+<polyline fill="none" stroke="#9467bd" stroke-width="2" points="70.0,91.3 173.8,259.7 277.5,276.6 381.2,292.9 485.0,304.9 588.8,314.3 692.5,320.3 796.2,324.5 900.0,327.1"/>
+<polyline fill="none" stroke="#8c564b" stroke-width="2" points="70.0,93.0 173.8,259.9 277.5,277.5 381.2,293.8 485.0,304.0 588.8,311.2 692.5,317.1 796.2,321.3 900.0,323.5"/>
+<polyline fill="none" stroke="#e377c2" stroke-width="2" points="70.0,91.4 173.8,259.3 277.5,272.9 381.2,283.4 485.0,288.3 588.8,292.0 692.5,293.9 796.2,295.7 900.0,296.7"/>
+<polyline fill="none" stroke="#7f7f7f" stroke-width="2" points="70.0,99.3 173.8,263.7 277.5,288.0 381.2,299.7 485.0,308.2 588.8,313.5 692.5,316.9 796.2,319.6 900.0,321.3"/>
+<polyline fill="none" stroke="#bcbd22" stroke-width="2" points="70.0,104.4 173.8,263.8 277.5,287.7 381.2,300.6 485.0,308.6 588.8,314.8 692.5,318.4 796.2,321.6 900.0,323.2"/>
+<polyline fill="none" stroke="#17becf" stroke-width="2" points="70.0,91.4 173.8,259.8 277.5,276.9 381.2,292.6 485.0,304.3 588.8,314.1 692.5,319.7 796.2,324.1 900.0,326.7"/>
+<polyline fill="none" stroke="#000" stroke-width="2" points="70.0,94.1 173.8,260.8 277.5,280.3 381.2,298.7 485.0,309.9 588.8,318.1 692.5,323.0 796.2,327.0 900.0,329.2"/>
+<polyline fill="none" stroke="#000" stroke-width="2" points="70.0,94.2 173.8,260.3 277.5,279.8 381.2,297.0 485.0,309.5 588.8,317.3 692.5,323.3 796.2,327.5 900.0,330.0"/>
+<polyline fill="none" stroke="#000" stroke-width="2" points="70.0,90.0 173.8,259.6 277.5,275.3 381.2,288.0 485.0,296.9 588.8,303.7 692.5,309.1 796.2,313.6 900.0,316.2"/>
+<text x="70" y="408" font-size="16" font-weight="bold">max cosine before tau (mean over seeds)</text>
+<line x1="70" y1="665" x2="900" y2="665" stroke="#333"/>
+<line x1="70" y1="425" x2="70" y2="665" stroke="#333"/>
+<line x1="70" y1="665.0" x2="900" y2="665.0" stroke="#eee"/>
+<text x="62" y="669.0" text-anchor="end" font-size="11">0.23</text>
+<line x1="70" y1="605.0" x2="900" y2="605.0" stroke="#eee"/>
+<text x="62" y="609.0" text-anchor="end" font-size="11">0.30</text>
+<line x1="70" y1="545.0" x2="900" y2="545.0" stroke="#eee"/>
+<text x="62" y="549.0" text-anchor="end" font-size="11">0.36</text>
+<line x1="70" y1="485.0" x2="900" y2="485.0" stroke="#eee"/>
+<text x="62" y="489.0" text-anchor="end" font-size="11">0.43</text>
+<line x1="70" y1="425.0" x2="900" y2="425.0" stroke="#eee"/>
+<text x="62" y="429.0" text-anchor="end" font-size="11">0.50</text>
+<text x="70.0" y="683" text-anchor="middle" font-size="11">0</text>
+<text x="173.75" y="683" text-anchor="middle" font-size="11">250</text>
+<text x="277.5" y="683" text-anchor="middle" font-size="11">500</text>
+<text x="381.25" y="683" text-anchor="middle" font-size="11">750</text>
+<text x="485.0" y="683" text-anchor="middle" font-size="11">1000</text>
+<text x="588.75" y="683" text-anchor="middle" font-size="11">1250</text>
+<text x="692.5" y="683" text-anchor="middle" font-size="11">1500</text>
+<text x="796.25" y="683" text-anchor="middle" font-size="11">1750</text>
+<text x="900.0" y="683" text-anchor="middle" font-size="11">2000</text>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="70.0,651.0 173.8,576.5 277.5,551.8 381.2,554.5 485.0,557.6 588.8,559.8 692.5,560.9 796.2,561.8 900.0,562.5"/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="70.0,651.0 173.8,647.7 277.5,646.3 381.2,648.9 485.0,648.9 588.8,648.5 692.5,648.7 796.2,648.4 900.0,648.2"/>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="70.0,665.0 173.8,495.9 277.5,433.5 381.2,425.0 485.0,430.3 588.8,437.2 692.5,443.5 796.2,446.6 900.0,448.5"/>
+<polyline fill="none" stroke="#9467bd" stroke-width="2" points="70.0,651.0 173.8,554.3 277.5,531.1 381.2,542.5 485.0,547.0 588.8,552.1 692.5,553.0 796.2,555.4 900.0,555.8"/>
+<polyline fill="none" stroke="#8c564b" stroke-width="2" points="70.0,647.6 173.8,563.5 277.5,539.1 381.2,539.1 485.0,540.3 588.8,543.4 692.5,544.7 796.2,546.2 900.0,547.6"/>
+<polyline fill="none" stroke="#e377c2" stroke-width="2" points="70.0,651.0 173.8,647.8 277.5,645.8 381.2,648.7 485.0,648.3 588.8,648.5 692.5,649.2 796.2,649.1 900.0,649.4"/>
+<polyline fill="none" stroke="#17becf" stroke-width="2" points="70.0,651.0 173.8,563.2 277.5,534.6 381.2,541.0 485.0,550.5 588.8,553.9 692.5,554.4 796.2,555.9 900.0,557.2"/>
+<polyline fill="none" stroke="#000" stroke-width="2" points="70.0,652.1 173.8,573.6 277.5,552.2 381.2,551.9 485.0,553.6 588.8,554.2 692.5,554.8 796.2,554.8 900.0,555.6"/>
+<polyline fill="none" stroke="#000" stroke-width="2" points="70.0,652.1 173.8,485.6 277.5,470.2 381.2,480.7 485.0,490.7 588.8,504.1 692.5,508.6 796.2,512.4 900.0,514.2"/>
+<polyline fill="none" stroke="#000" stroke-width="2" points="70.0,650.6 173.8,587.8 277.5,552.9 381.2,535.0 485.0,544.7 588.8,551.2 692.5,551.4 796.2,553.7 900.0,554.8"/>
+<line x1="70" y1="735" x2="92" y2="735" stroke="#d62728" stroke-width="3"/>
+<text x="98" y="739" font-size="12">A0</text>
+<line x1="240" y1="735" x2="262" y2="735" stroke="#1f77b4" stroke-width="3"/>
+<text x="268" y="739" font-size="12">A4</text>
+<line x1="410" y1="735" x2="432" y2="735" stroke="#2ca02c" stroke-width="3"/>
+<text x="438" y="739" font-size="12">A1</text>
+<line x1="580" y1="735" x2="602" y2="735" stroke="#9467bd" stroke-width="3"/>
+<text x="608" y="739" font-size="12">A2</text>
+<line x1="750" y1="735" x2="772" y2="735" stroke="#8c564b" stroke-width="3"/>
+<text x="778" y="739" font-size="12">A3</text>
+<line x1="70" y1="755" x2="92" y2="755" stroke="#e377c2" stroke-width="3"/>
+<text x="98" y="759" font-size="12">A5</text>
+<line x1="240" y1="755" x2="262" y2="755" stroke="#7f7f7f" stroke-width="3"/>
+<text x="268" y="759" font-size="12">A6</text>
+<line x1="410" y1="755" x2="432" y2="755" stroke="#bcbd22" stroke-width="3"/>
+<text x="438" y="759" font-size="12">A6b</text>
+<line x1="580" y1="755" x2="602" y2="755" stroke="#17becf" stroke-width="3"/>
+<text x="608" y="759" font-size="12">A7</text>
+<line x1="750" y1="755" x2="772" y2="755" stroke="#000" stroke-width="3"/>
+<text x="778" y="759" font-size="12">B1</text>
+<line x1="70" y1="775" x2="92" y2="775" stroke="#000" stroke-width="3"/>
+<text x="98" y="779" font-size="12">B2</text>
+<line x1="240" y1="775" x2="262" y2="775" stroke="#000" stroke-width="3"/>
+<text x="268" y="779" font-size="12">B5b</text>
+</svg>

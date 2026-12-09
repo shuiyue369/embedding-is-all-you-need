@@ -1,0 +1,19 @@
+[
+ {
+  "r": 4,
+  "d": 256,
+  "heads": 4,
+  "nh": 64,
+  "sem_dim": 1024,
+  "params": 2045244,
+  "steps": 5005,
+  "tokens_seen": 41000960,
+  "token_param_ratio": 20.0,
+  "epochs_over_data": 2.86,
+  "train_loss": 2.916,
+  "val_loss": 3.0126,
+  "val_acc": 0.5676,
+  "val_ppl": 20.34,
+  "secs": 705.1
+ }
+]

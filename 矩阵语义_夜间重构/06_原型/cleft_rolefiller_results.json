@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "model": "LOOM-5 role/filler dual-address",
+    "task": "hard k=2,w=0",
+    "steps": 1000,
+    "seed": 0,
+    "n_slot": 8,
+    "r": 16,
+    "half": 8,
+    "chance": 0.125,
+    "trivial_set_shortcut": 0.5,
+    "time": "2026-11-21 01:10:48"
+  },
+  "arms": {
+    "independent_beta": {
+      "ans_acc": 0.3965,
+      "what_acc": 0.3623,
+      "which_acc": 0.4364,
+      "twin_acc": 0.3594,
+      "pair_acc": 0.1895,
+      "rename_acc": 0.3457,
+      "type_acc": 1.0,
+      "params": 9596,
+      "tied_beta": false,
+      "nan": false,
+      "max_cond": 15774.7,
+      "sec": 14.1
+    },
+    "tied_beta_control": {
+      "ans_acc": 0.3984,
+      "what_acc": 0.413,
+      "which_acc": 0.3814,
+      "twin_acc": 0.375,
+      "pair_acc": 0.1699,
+      "rename_acc": 0.3965,
+      "type_acc": 1.0,
+      "params": 9596,
+      "tied_beta": true,
+      "nan": false,
+      "max_cond": 1467.0,
+      "sec": 13.3
+    }
+  },
+  "verdict": {
+    "best": 0.3984,
+    "dual_address_binds": false,
+    "outer_product_route_dead": true,
+    "tied_beta_gap": -0.0019
+  }
+}

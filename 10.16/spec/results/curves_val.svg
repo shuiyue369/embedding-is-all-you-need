@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1000" height="620" fill="#ffffff"/>
+<text x="78" y="24" font-size="16" font-weight="600" fill="#222">val loss vs 训练 token（各自 cosine 调度长度不同，跨曲线不严格可比）</text>
+<line x1="78" y1="558.0" x2="790" y2="558.0" stroke="#e8e8e8"/>
+<text x="70" y="562.0" font-size="11" fill="#666" text-anchor="end">2.156</text>
+<line x1="78" y1="454.4" x2="790" y2="454.4" stroke="#e8e8e8"/>
+<text x="70" y="458.4" font-size="11" fill="#666" text-anchor="end">2.582</text>
+<line x1="78" y1="350.8" x2="790" y2="350.8" stroke="#e8e8e8"/>
+<text x="70" y="354.8" font-size="11" fill="#666" text-anchor="end">3.008</text>
+<line x1="78" y1="247.2" x2="790" y2="247.2" stroke="#e8e8e8"/>
+<text x="70" y="251.2" font-size="11" fill="#666" text-anchor="end">3.434</text>
+<line x1="78" y1="143.6" x2="790" y2="143.6" stroke="#e8e8e8"/>
+<text x="70" y="147.6" font-size="11" fill="#666" text-anchor="end">3.860</text>
+<line x1="78" y1="40.0" x2="790" y2="40.0" stroke="#e8e8e8"/>
+<text x="70" y="44.0" font-size="11" fill="#666" text-anchor="end">4.286</text>
+<line x1="78.0" y1="40" x2="78.0" y2="558" stroke="#e8e8e8"/>
+<text x="78.0" y="576" font-size="11" fill="#666" text-anchor="middle">0.0</text>
+<line x1="196.7" y1="40" x2="196.7" y2="558" stroke="#e8e8e8"/>
+<text x="196.7" y="576" font-size="11" fill="#666" text-anchor="middle">0.2</text>
+<line x1="315.3" y1="40" x2="315.3" y2="558" stroke="#e8e8e8"/>
+<text x="315.3" y="576" font-size="11" fill="#666" text-anchor="middle">0.4</text>
+<line x1="434.0" y1="40" x2="434.0" y2="558" stroke="#e8e8e8"/>
+<text x="434.0" y="576" font-size="11" fill="#666" text-anchor="middle">0.6</text>
+<line x1="552.7" y1="40" x2="552.7" y2="558" stroke="#e8e8e8"/>
+<text x="552.7" y="576" font-size="11" fill="#666" text-anchor="middle">0.8</text>
+<line x1="671.3" y1="40" x2="671.3" y2="558" stroke="#e8e8e8"/>
+<text x="671.3" y="576" font-size="11" fill="#666" text-anchor="middle">1.0</text>
+<line x1="790.0" y1="40" x2="790.0" y2="558" stroke="#e8e8e8"/>
+<text x="790.0" y="576" font-size="11" fill="#666" text-anchor="middle">1.2</text>
+<text x="434" y="604" font-size="12" fill="#444" text-anchor="middle">训练 token（十亿）</text>
+<text x="18" y="299" font-size="12" fill="#444" transform="rotate(-90 18 299)" text-anchor="middle">val loss</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="97.1,305.8 116.1,370.5 135.2,402.0 154.2,419.2 173.3,430.0 192.4,431.9 211.4,439.5 230.5,445.8 249.6,451.0 268.6,451.3 287.7,460.0 306.7,458.6 325.8,462.8 344.9,470.3 363.9,471.3 383.0,477.8 402.0,477.5 421.1,482.7 440.2,485.9 459.2,491.1 478.3,493.7 497.3,494.6 516.4,498.7 535.5,509.6 554.5,509.8 573.6,515.1 592.7,517.2 611.7,521.1 630.8,527.4 649.8,529.5 668.9,533.5 688.0,536.4 707.0,538.7 726.1,540.7 745.1,543.4 764.2,543.7 776.0,542.7"/>
+<circle cx="764.2" cy="543.7" r="3.5" fill="#1f77b4"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="97.1,298.7 116.1,369.6 135.2,400.5 154.2,420.6 173.3,431.5 192.4,435.8 211.4,438.5 230.5,450.2 249.6,455.4 268.6,458.0 287.7,461.6 306.7,461.9 325.8,466.9 344.9,473.4 363.9,474.4 383.0,481.2 402.0,482.5 421.1,487.7 440.2,489.2 459.2,493.4 478.3,498.6 497.3,500.5 516.4,506.7 535.5,513.2 554.5,516.4 573.6,520.7 592.7,523.8 611.7,525.1 630.8,531.8 649.8,535.2 668.9,539.5 688.0,542.0 707.0,545.3 726.1,547.8 745.1,549.0 764.2,550.0 776.0,549.4"/>
+<circle cx="764.2" cy="550.0" r="3.5" fill="#d62728"/>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="97.1,45.2 116.1,96.4 135.2,134.3 154.2,144.9 173.3,154.7 192.4,159.6 211.4,165.1 230.5,168.9 249.6,169.8 268.6,168.2 287.7,169.0 306.7,175.0 325.8,176.0 344.9,175.4 363.9,176.6 383.0,174.0 402.0,179.6 421.1,180.5"/>
+<circle cx="421.1" cy="180.5" r="3.5" fill="#2ca02c"/>
+<line x1="808" y1="46" x2="834" y2="46" stroke="#1f77b4" stroke-width="3"/>
+<text x="840" y="50" font-size="11" fill="#222">r=1 d=256 b=5 (旧)</text>
+<text x="840" y="63" font-size="10" fill="#777">best 2.2146</text>
+<line x1="808" y1="86" x2="834" y2="86" stroke="#d62728" stroke-width="3"/>
+<text x="840" y="90" font-size="11" fill="#222">r=2 d=256 b=5 (旧)</text>
+<text x="840" y="103" font-size="10" fill="#777">best 2.1885</text>
+<line x1="808" y1="126" x2="834" y2="126" stroke="#2ca02c" stroke-width="3"/>
+<text x="840" y="130" font-size="11" fill="#222">c2 r=1 d=512 b=2</text>
+<text x="840" y="143" font-size="10" fill="#777">best 3.7085</text>
+</svg>

@@ -1,0 +1,64 @@
+config,label,params,macs_per_token,ms_per_step,tok_per_s,wall_s,final_val_loss,best_val_loss,val@150,val@300,val@450,val@600,val@750,val@900,val@1050,val@1200,sample
+std,"standard, mlp 2048",12756480,13140480,81.3,100802,97.5,1.5092,1.5092,2.35,1.9065,1.7262,1.6229,1.5541,1.5234,1.5153,1.5092,"
+Claudio?
+
+LEONTES:
+Doth that she had been made spend to mine own?
+Is now bades you thinking forth, and truth?
+To speak so deceive me conceived? I proved
+For a word of a time nine: I'll send your case,
+Yet she will ancient deep you can you shall write.
+
+QUEEN MARGARET:
+Ay, my lord, I trunk, good mada"
+std_h1152,"standard, mlp 1152 (param-matched)",9086464,9470464,66.7,122766,80.1,1.5126,1.5126,2.3709,1.9293,1.7354,1.6385,1.5629,1.5329,1.5156,1.5126,"
+Claudio?
+
+CLAUDIO:
+I would the queen of those knees of Gloucester's.
+
+CAMILLO:
+What then? we have consuls too tongue both
+Must it be conceal, if I shall be have revere. The
+shall I, I am not study.
+
+LADY CAPULET:
+Far news.
+
+CAPULET:
+O more!
+I am right for no into me, yet me be spite
+To bar. And trus"
+axial_split,"axial, per-block proj",9870912,10260992,125.1,65500,150.1,1.6423,1.6423,2.4604,2.2535,2.0668,1.9179,1.796,1.7175,1.667,1.6423,"
+Citizen:
+Is think of the hates follows Gremand,
+That how thousand as be seed steel hath royal,
+There may atter them too speak a fame
+Where boy in his fair what here aw. There's daughters
+And unders and stongue bear with kidle him,
+So my hour say the aume and in ot.
+
+ROMEO:
+Well, what's name we curcu"
+axial_shared,"axial, shared proj",9084480,10260992,120.2,68164,144.2,1.6325,1.6325,2.4715,2.2853,2.1159,1.9273,1.7897,1.7088,1.6595,1.6325,"
+Citizen:
+Is think of the hath suglland reson,
+Dight of God, to shame be sendesness laws ruse
+With call trator, the blood be the fame
+Where boy my pay fair than erroof,. There's daught
+as not unders, and to her bear with king the reck:
+Something writher to no reast.
+
+ROMEO:
+Well, where love. Dow thos"
+axial_lean,"axial, shared + slot-MLP",1217088,3969536,103.7,78977,124.5,1.8648,1.8648,2.471,2.343,2.2056,2.0603,1.9811,1.9286,1.8872,1.8648,"
+COMADIO:
+Is this more.
+
+JUEEN:
+I love drown this canfort to estry as be sead
+And proven ruse to plood stroth the dispess be their,
+To shall of in has faint the seemp had this and:
+Besperen your that than of heapin, when kid
+Dist the have him say riese counnoon a the
+rue withers cheike losme wead mos"

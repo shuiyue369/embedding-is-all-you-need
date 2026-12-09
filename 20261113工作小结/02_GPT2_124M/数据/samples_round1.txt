@@ -1,0 +1,45 @@
+/usr/local/lib/python3.10/dist-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+  检查点 step 18400   读出权重 w = [0.7439, 0.2561]
+==============================================================================
+【逻辑】提示词（68 tokens）
+  Three boxes are labelled Apples, Oranges, and Mixed, but every label is wrong. You may take one fruit out of one box without looking inside, and then you must relabel all three boxes correctly. Which box should you pick from, and how do you then work out the other two? Explain your reasoning step by step.
+
+  —— 样本 1 ——
+  
+  So you are in a new world of having a house and everything is all in one box. To create a house, you need to move out of your house. To create a house you need to move out of your house. To create a house you need to move out of your house. Which box is right for you? I am going to write a little about the house and the house I am currently living in. So I will write a little about my house and the house I am currently living in. I am going to write about my house and the house I am currently living in. I am going to write about my house and the house I am currently living in. I am going to write about my house and the house I am currently living in. And I am going to
+
+  —— 样本 2 ——
+  
+  3. You might take a box from the list of three boxes that you would like to create. This is one of the two boxes. You may need to look up a box on the list of boxes, but in the first case, you should look up the box of three boxes. If you are not able to see them, you might not even need to look up the box.
+  If you want to use the three boxes, you must first look up the box. If you want to change the box to the one you are looking for, you must look up the box for it. In the first case, you need to look up the box. If you are not able to see the box, you need to look up the box for it. In the second case, you
+
+==============================================================================
+【常识】提示词（72 tokens）
+  On a hot summer day, a boy takes a cold bottle of water out of the fridge and puts it on the kitchen table. After ten minutes the outside of the bottle is covered in water droplets, even though the bottle is not leaking. His little sister asks him where the water came from. Explain what is happening in a way a child could understand.
+
+  —— 样本 1 ——
+   What is the difference between a water leak and a leak? What do you think about this topic?
+  This is a simple way to explain the difference between a water leak and a leak. A water leak is something that happens because of a chemical or a water leak. A leak can occur because of something that has been caused by a chemical or a water leak. A water leak is something that happens because of a chemical or water leak. A water leak is something that has been caused by something that has been caused by something that has been caused by something that has been caused by something that has been caused by something that has been caused by something that has been caused by something that has been caused by something that has been caused by something that has been caused by something that has been caused by something that
+
+  —— 样本 2 ——
+  
+  At first, the children are pretty excited when they see the image of a baby drinking from the bottle. But now they have noticed that they have no idea how to look. What they are doing is confusing the little person and they have to work through the whole thing. They have to work through the whole thing together. The problem is that the bottle is covered in water, and the water is still floating around in the bottle.
+  The water has a lot of bubbles in it, but it seems to be floating in the bottle. It seems that the water is not floating around. When it is too large, it is floating on the floor of the bottle. They have to work with it, and they have to work with it.
+  Another boy goes for a walk, and the water
+
+==============================================================================
+【数学】提示词（51 tokens）
+  A train travels from city A to city B at sixty kilometres per hour, and then returns along the same track at forty kilometres per hour. The whole trip takes five hours. What is the distance between the two cities? Show every step of the calculation.
+
+  —— 样本 1 ——
+  <|endoftext|>
+
+  —— 样本 2 ——
+  
+  I wonder if the speed of the train might be different at every station? What is the distance between the two cities?
+  My car will not start on a new track, it will start on a different track.
+  The first time I travelled through the city, I was amazed at the speed of the train and the rate of change. The train had almost made a right turn. I was in the wrong direction and the car was headed in the wrong direction.
+  I had to make the wrong turn and the train was headed in the wrong direction.
+  The second time, the speed was a good 3.5 km/h, the rate of change was 5 km/h. The change was a good 4.5 km/h. The rate of change was 4.5 km
+

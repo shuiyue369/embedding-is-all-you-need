@@ -41,8 +41,8 @@
 
 ## 相关仓库
 
-- [matrix-semantic-architecture](https://github.com/shuiyue369/matrix-semantic-architecture) — r×d 矩阵语义的完整实验数据册与论文
-- [convolutional-memory-architecture](https://github.com/shuiyue369/convolutional-memory-architecture) — 卷积记忆架构的核心实现与报告
+- [Matrix-Semantic-Architecture](https://github.com/shuiyue369/Matrix-Semantic-Architecture) — r×d 矩阵语义的完整实验数据册与论文
+- [Convolutional-Memory-Architecture](https://github.com/shuiyue369/Convolutional-Memory-Architecture) — 卷积记忆架构的核心实现与报告
 
 ## License
 
